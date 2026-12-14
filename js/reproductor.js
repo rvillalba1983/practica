@@ -282,7 +282,7 @@
     try {
       const r = await M.db.uno('canciones', c.id);
       if (!r) return;
-      Object.assign(r, { bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], rate: E.rate, semis: E.semis, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
+      Object.assign(r, { tonica: c.tonica != null ? c.tonica : null, bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], rate: E.rate, semis: E.semis, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
       await M.db.guardar('canciones', r);
     } catch (e) { console.warn(e); }
   };
@@ -329,7 +329,7 @@
   function poner(reg, buf, guardable) {
     P.pausa();
     cargada = null;
-    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], guardable };
+    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], tonica: reg.tonica != null ? reg.tonica : null, guardable };
     E.pos = reg.pos && reg.pos < buf.duration - 1 ? reg.pos : 0;
     E.a = reg.a != null ? reg.a : null; E.b = reg.b != null ? reg.b : null; E.bucle = false;
     E.rate = reg.rate || 1; E.semis = reg.semis || 0;
@@ -369,6 +369,34 @@
 
   // ---------- interfaz ----------
   let ui = {};
+
+  // ---------- tono de la canción (lo marca quien practica: no se detecta) ----------
+  // Con el tono cambiado, la canción suena en otra nota: esa es la que se lleva al bordón de Afina.
+  function suenaEn() {
+    const c = P.cancion;
+    if (!c || c.tonica == null) return null;
+    return (((c.tonica + Math.round(E.semis)) % 12) + 12) % 12;
+  }
+  function pintarTonicas() {
+    if (!ui.tonica) return;
+    const v = ui.tonica.value;
+    ui.tonica.innerHTML = '<option value="">' + tr('Sin marcar') + '</option>'
+      + Array.from({ length: 12 }, (_, i) => '<option value="' + i + '" translate="no">' + M.notas.clase(i) + '</option>').join('');
+    ui.tonica.value = v;
+  }
+  function pintarTonica() {
+    if (!ui.tonica) return;
+    const c = P.cancion;
+    ui.tonica.disabled = !c;
+    ui.tonica.value = c && c.tonica != null ? String(c.tonica) : '';
+    const pc = suenaEn();
+    ui.bordon.hidden = pc == null;
+    if (pc == null) { ui.tonicaTxt.textContent = tr('Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.'); return; }
+    ui.tonicaTxt.textContent = Math.round(E.semis)
+      ? tr('Con el cambio de tono suena en') + ': ' + M.notas.clase(pc)
+      : tr('El bordón de Afina sonará en') + ': ' + M.notas.clase(pc);
+  }
+  M.on('notacion', () => { pintarTonicas(); pintarTonica(); });
   function estadoCarga(t) { if (ui.carga) { ui.carga.textContent = t; ui.carga.hidden = !t; } }
 
   const ICO = {
@@ -429,6 +457,12 @@
         <output id="finoTxt" translate="no">0 ¢</output>
       </div>
       <button type="button" class="enlace" id="tonoCero">Tono original</button>
+      <div class="tonica">
+        <label for="tonica">Tono de la canción</label>
+        <select id="tonica"></select>
+        <button type="button" class="boton" id="bBordon" hidden>Bordón en Afina</button>
+        <p class="nota" id="tonicaTxt">Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.</p>
+      </div>
     </div>
   </div>
 
@@ -473,7 +507,8 @@
       zona: $('zonaBucle'), cabeza: $('cabeza'), tiempo: $('tiempo'), total: $('total'), tocar: $('bTocar'),
       bucle: $('bBucle'), vel: $('velocidad'), velTxt: $('velocidadTxt'), tono: $('tono'), tonoTxt: $('tonoTxt'),
       fino: $('fino'), finoTxt: $('finoTxt'), abTxt: $('abTxt'), abFino: $('abFino'), lista: $('listaCanciones'),
-      misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), bpmAhora: $('bpmAhora')
+      misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), bpmAhora: $('bpmAhora'),
+      tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), bordon: $('bBordon')
     };
 
     $('archivo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; M.ctx(); abrirArchivo(f); });
@@ -500,6 +535,17 @@
     ui.fino.addEventListener('input', ponT);
     cuerpo.querySelectorAll('[data-t]').forEach(b => { if (b.classList.contains('paso')) b.addEventListener('click', () => P.ponerTono(E.semis + +b.dataset.t)); });
     $('tonoCero').addEventListener('click', () => P.ponerTono(0));
+    pintarTonicas();
+    ui.tonica.addEventListener('change', () => {
+      if (!P.cancion) return;
+      P.cancion.tonica = ui.tonica.value === '' ? null : +ui.tonica.value;
+      pintarTonica(); P.guardarCancion();
+    });
+    ui.bordon.addEventListener('click', () => {
+      const pc = suenaEn(); if (pc == null) return;
+      if (window.Enlaces) Enlaces.abrir('afina', { nota: pc }, 'h-bordon');
+      else location.href = '/afina/?nota=' + pc + '#h-bordon';
+    });
 
     $('bA').addEventListener('click', () => marcar('a', E.pos));
     $('bB').addEventListener('click', () => marcar('b', E.pos));
@@ -723,6 +769,7 @@
     verTodo();
     pintarOnda(); pintarBucles(); textoVel();
   });
+  M.on('cancion', pintarTonica);
   M.on('pos', pintarPos);
   M.on('bucle', pintarZona);
   M.on('velocidad', textoVel);
@@ -732,6 +779,7 @@
     ui.tono.value = ent; ui.fino.value = fino;
     ui.tonoTxt.textContent = (ent > 0 ? '+' : '') + ent + (Math.abs(ent) === 1 ? ' ' + tr('semitono') : ' ' + tr('semitonos'));
     ui.finoTxt.textContent = (fino > 0 ? '+' : '') + fino + ' ¢';
+    pintarTonica();
   });
   M.on('sonando', si => {
     ui.tocar.innerHTML = si ? ICO.pausa : ICO.tocar;

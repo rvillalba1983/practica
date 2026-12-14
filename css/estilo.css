@@ -215,3 +215,9 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 
 /* idiomas de derecha a izquierda: onda y mandos siempre de izquierda a derecha */
 [dir="rtl"] .casete { right: auto; left: 18px; }
+
+/* Tono de la canción → bordón de Afina (14-dic) */
+.tonica { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.tonica label { font-weight: 600; }
+.tonica select { min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel); color: var(--crema); font: inherit; }
+.tonica .nota { flex-basis: 100%; margin: 0; }

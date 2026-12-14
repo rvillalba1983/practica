@@ -148,6 +148,7 @@
       <button type="button" class="boton" id="bpmRepetir">Volver a calcular</button>
     </div>
     <p class="bpm-ahora" id="bpmVel" hidden></p>
+    <p class="fila-botones"><button type="button" class="boton primario" id="bpmMetro" aria-haspopup="menu" aria-expanded="false" hidden>Practicar con metrónomo</button></p>
   </div>
   <div class="tempo-toques">
     <p class="etiqueta">Tempo con toques</p>
@@ -157,10 +158,15 @@
   </div>
 </div>`;
     const $ = id => cuerpo.querySelector('#' + id);
-    ui = { bpm: $('bpmCancion'), estado: $('bpmEstado'), alt: $('bpmAlt'), vel: $('bpmVel'), toque: $('toque'), toqueBpm: $('toqueBpm'), usar: $('toqueUsar') };
+    ui = { metro: $('bpmMetro'), bpm: $('bpmCancion'), estado: $('bpmEstado'), alt: $('bpmAlt'), vel: $('bpmVel'), toque: $('toque'), toqueBpm: $('toqueBpm'), usar: $('toqueUsar') };
     ui.alt.addEventListener('click', e => {
       const b = e.target.closest('[data-x]'); if (!b || !P.cancion || !P.cancion.bpm) return;
       ponerBpm(P.cancion.bpm * +b.dataset.x, P.cancion.beat0, true);
+    });
+    // el tempo a la velocidad que suena (o el de los toques, sin canción) se lleva al metrónomo
+    ui.metro.addEventListener('click', () => {
+      const v = P.cancion && P.cancion.bpm ? P.cancion.bpm * P.estado.rate : bpmToque;
+      if (window.Enlaces) Enlaces.menuMetronomos(ui.metro, v);
     });
     $('bpmRepetir').addEventListener('click', () => { if (P.cancion) calcular(P.cancion, true); });
     ui.toque.addEventListener('pointerdown', e => { e.preventDefault(); tocar(); });
@@ -203,7 +209,8 @@
 
   function pintar() {
     const c = P.cancion;
-    if (!c || !c.bpm) { ui.bpm.textContent = '–'; ui.alt.hidden = true; ui.vel.hidden = true; return; }
+    if (!c || !c.bpm) { ui.bpm.textContent = '–'; ui.alt.hidden = true; ui.vel.hidden = true; ui.metro.hidden = !bpmToque; return; }
+    ui.metro.hidden = !window.Enlaces;
     ui.bpm.textContent = String(Math.round(c.bpm));
     ui.estado.textContent = c.dudoso ? tr('El pulso no está muy claro: compruébalo con los toques.') : tr('Si no te cuadra, prueba con la mitad o el doble, o con los toques.');
     ui.alt.hidden = false;
@@ -230,6 +237,7 @@
     bpmToque = 60000 / media;
     ui.toqueBpm.textContent = String(Math.round(bpmToque));
     ui.usar.hidden = !P.cancion || toques.length < 4;
+    if (!P.cancion || !P.cancion.bpm) ui.metro.hidden = !window.Enlaces || toques.length < 4;
   }
 
   M.on('cancion', c => { if (c) calcular(c); else { trabajo++; if (ui.bpm) { ui.bpm.textContent = '–'; ui.alt.hidden = true; ui.vel.hidden = true; ui.estado.textContent = tr('Abre una canción en el reproductor y aquí sale su tempo.'); } } });
