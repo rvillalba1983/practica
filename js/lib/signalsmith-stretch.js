@@ -308,21 +308,20 @@ function registerWorkletProcessor(Module, audioNodeKey) {
 					inputSamples = audioSamples;
 				}
 				while (audioBufferIndex < this.audioBuffers.length && audioSamples < inputSamplesEnd) {
+					// Practica: arreglado para varios buffers seguidos (el original no avanzaba inputSamples)
 					let audioBuffer = this.audioBuffers[audioBufferIndex];
+					let bufferLength = audioBuffer[0].length;
 					let startIndex = inputSamples - audioSamples; // start index within the audio buffer
-					let bufferEnd = audioSamples + audioBuffer[0].length;
-					// how many samples to copy: min(how many left in the buffer, how many more we need)
-					let count = Math.min(audioBuffer[0].length - startIndex, inputSamplesEnd - inputSamples);
-					if (count > 0) {
+					let count = Math.min(bufferLength - startIndex, inputSamplesEnd - inputSamples);
+					if (startIndex >= 0 && count > 0) {
 						buffers.forEach((buffer, c) => {
 							let channelBuffer = audioBuffer[c%audioBuffer.length];
 							buffer.subarray(blockSamples).set(channelBuffer.subarray(startIndex, startIndex + count));
 						});
-						audioSamples += count;
+						inputSamples += count;
 						blockSamples += count;
-					} else { // we're already past this buffer - skip it
-						audioSamples += audioBuffer[0].length;
 					}
+					audioSamples += bufferLength;
 					++audioBufferIndex;
 				}
 				if (blockSamples < this.bufferLength) {

@@ -226,10 +226,17 @@
 
   // ---------- onda ----------
   let picos = null;
-  const NPICOS = 4000;
+  const vista = { i: 0, f: 1, cerca: false };
+  const fx = t => (t - vista.i) / ((vista.f - vista.i) || 1);
+  function verTodo() { vista.cerca = false; vista.i = 0; vista.f = P.cancion ? P.cancion.dur : 1; }
+  function acercar() {
+    if (E.a == null || E.b == null) { verTodo(); return; }
+    const pad = Math.max(0.5, (E.b - E.a) * 0.25);
+    vista.cerca = true; vista.i = Math.max(0, E.a - pad); vista.f = Math.min(P.cancion.dur, E.b + pad);
+  }
   function calcularPicos(buf) {
     const a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
-    const n = Math.min(NPICOS, a.length), paso = a.length / n, out = new Float32Array(n);
+    const n = Math.min(Math.max(4000, Math.round(buf.duration * 100)), 60000, a.length), paso = a.length / n, out = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       let mx = 0;
       const i0 = Math.floor(i * paso), i1 = Math.floor((i + 1) * paso);
@@ -262,7 +269,7 @@
 </div>
 <p class="carga" id="carga" hidden></p>
 <div class="deck" id="deck" hidden>
-  <p class="titulo-cancion" id="tituloCancion" dir="auto"></p>
+  <p class="titulo-cancion" id="tituloCancion" dir="auto" translate="no"></p>
   <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <canvas id="ondaLienzo"></canvas>
     <div class="zona-bucle" id="zonaBucle" hidden><span class="tirador ta" data-t="a">A</span><span class="tirador tb" data-t="b">B</span></div>
@@ -308,13 +315,14 @@
 
   <div class="bucles">
     <div class="ab">
-      <button type="button" class="boton" id="bA">Marcar A</button>
       <span class="ab-txt" id="abTxt" translate="no">A –:–– · B –:––</span>
+      <button type="button" class="boton" id="bA">Marcar A</button>
       <button type="button" class="boton" id="bB">Marcar B</button>
+      <button type="button" class="boton" id="bZoom" hidden>Acercar al trozo</button>
     </div>
     <div class="ab-fino" id="abFino" hidden>
-      <span>A</span><button type="button" data-m="a" data-d="-0.1">−0,1 s</button><button type="button" data-m="a" data-d="0.1">+0,1 s</button>
-      <span>B</span><button type="button" data-m="b" data-d="-0.1">−0,1 s</button><button type="button" data-m="b" data-d="0.1">+0,1 s</button>
+      <span class="grupo" translate="no"><b>A</b><button type="button" data-m="a" data-d="-0.1" aria-label="A −0,1 s">−0,1</button><button type="button" data-m="a" data-d="0.1" aria-label="A +0,1 s">+0,1</button></span>
+      <span class="grupo" translate="no"><b>B</b><button type="button" data-m="b" data-d="-0.1" aria-label="B −0,1 s">−0,1</button><button type="button" data-m="b" data-d="0.1" aria-label="B +0,1 s">+0,1</button></span>
       <button type="button" data-quitar="1" class="enlace">Quitar el trozo</button>
     </div>
     <details class="acelerar">
@@ -322,9 +330,9 @@
       <p class="nota">Empieza lento y la velocidad sube sola mientras se repite el trozo.</p>
       <label class="si"><input type="checkbox" id="acSi"> <span>Subir la velocidad</span></label>
       <div class="ac-fila">
-        <label>Cada <input type="number" id="acCada" min="1" max="20" value="2" inputmode="numeric"> vueltas</label>
-        <label>subir <input type="number" id="acPaso" min="1" max="25" value="5" inputmode="numeric"> %</label>
-        <label>hasta <input type="number" id="acHasta" min="30" max="150" value="100" inputmode="numeric"> %</label>
+        <label><span>Vueltas entre subidas</span> <input type="number" id="acCada" min="1" max="20" value="2" inputmode="numeric"></label>
+        <label><span>Cuánto sube (%)</span> <input type="number" id="acPaso" min="1" max="25" value="5" inputmode="numeric"></label>
+        <label><span>Velocidad final (%)</span> <input type="number" id="acHasta" min="30" max="150" value="100" inputmode="numeric"></label>
       </div>
     </details>
     <div class="guardados">
@@ -346,7 +354,7 @@
       zona: $('zonaBucle'), cabeza: $('cabeza'), tiempo: $('tiempo'), total: $('total'), tocar: $('bTocar'),
       bucle: $('bBucle'), vel: $('velocidad'), velTxt: $('velocidadTxt'), tono: $('tono'), tonoTxt: $('tonoTxt'),
       fino: $('fino'), finoTxt: $('finoTxt'), abTxt: $('abTxt'), abFino: $('abFino'), lista: $('listaCanciones'),
-      misN: $('misN'), mis: $('mis'), bucles: $('listaBucles'), bpmAhora: $('bpmAhora')
+      misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), bpmAhora: $('bpmAhora')
     };
 
     $('archivo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; M.ctx(); abrirArchivo(f); });
@@ -376,6 +384,7 @@
 
     $('bA').addEventListener('click', () => marcar('a', E.pos));
     $('bB').addEventListener('click', () => marcar('b', E.pos));
+    ui.zoom.addEventListener('click', () => { if (vista.cerca) verTodo(); else acercar(); pintarOnda(); });
     ui.abFino.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.quitar) { E.a = E.b = null; E.bucle = false; aplicarBucle(); guardarAjustes(); return; }
@@ -470,7 +479,7 @@
     ui.bucles.innerHTML = '';
     if (!c) return;
     c.bucles.forEach((b, i) => {
-      const li = M.el(`<li data-i="${i}"><button type="button" class="ir"><b dir="auto"></b><span translate="no">${M.tiempo(b.a)} – ${M.tiempo(b.b)}</span></button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
+      const li = M.el(`<li data-i="${i}"><button type="button" class="ir"><b dir="auto" translate="no"></b><span translate="no">${M.tiempo(b.a)} – ${M.tiempo(b.b)}</span></button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
       li.querySelector('b').textContent = b.nombre;
       ui.bucles.appendChild(li);
     });
@@ -483,7 +492,7 @@
     if (!ui.lista) return todas.length;
     ui.lista.innerHTML = '';
     todas.forEach(c => {
-      const li = M.el(`<li data-id="${c.id}"><button type="button" class="ir"><b dir="auto"></b><span translate="no">${M.tiempo(c.dur || 0).replace(/\.\d$/, '')}${c.bpm ? ' · ' + Math.round(c.bpm) + ' BPM' : ''}</span></button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
+      const li = M.el(`<li data-id="${c.id}"><button type="button" class="ir"><b dir="auto" translate="no"></b><span translate="no">${M.tiempo(c.dur || 0).replace(/\.\d$/, '')}${c.bpm ? ' · ' + Math.round(c.bpm) + ' BPM' : ''}</span></button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
       li.querySelector('b').textContent = c.nombre;
       if (P.cancion && P.cancion.id === c.id) li.classList.add('actual');
       ui.lista.appendChild(li);
@@ -508,7 +517,8 @@
     g.fillStyle = col;
     const bar = Math.max(2, Math.round(2 * dpr)), hueco = Math.max(1, Math.round(dpr));
     for (let x = 0; x < w; x += bar + hueco) {
-      const i0 = Math.floor(x / w * picos.length), i1 = Math.max(i0 + 1, Math.floor((x + bar) / w * picos.length));
+      const span = (vista.f - vista.i) / P.cancion.dur, ini = vista.i / P.cancion.dur;
+      const i0 = Math.floor((ini + x / w * span) * picos.length), i1 = Math.max(i0 + 1, Math.floor((ini + (x + bar) / w * span) * picos.length));
       let mx = 0; for (let i = i0; i < i1 && i < picos.length; i++) if (picos[i] > mx) mx = picos[i];
       const a = Math.max(1, Math.sqrt(mx) * (h * 0.46));
       g.fillRect(x, mid - a, bar, a * 2);
@@ -517,7 +527,8 @@
   }
   function pintarPos() {
     if (!P.cancion) return;
-    const f = P.cancion.dur ? E.pos / P.cancion.dur : 0;
+    const f = fx(E.pos);
+    ui.cabeza.hidden = f < 0 || f > 1;
     ui.cabeza.style.left = (Math.min(1, f) * 100) + '%';
     ui.tiempo.textContent = M.tiempo(E.pos);
     ui.onda.setAttribute('aria-valuenow', Math.round(f * 100));
@@ -529,18 +540,21 @@
     ui.zona.hidden = !hay;
     ui.abFino.hidden = !hay;
     if (hay) {
-      ui.zona.style.left = (E.a / c.dur * 100) + '%';
-      ui.zona.style.width = ((E.b - E.a) / c.dur * 100) + '%';
+      ui.zona.style.left = (fx(E.a) * 100) + '%';
+      ui.zona.style.width = ((fx(E.b) - fx(E.a)) * 100) + '%';
       ui.zona.classList.toggle('apagada', !E.bucle);
     }
     ui.abTxt.textContent = 'A ' + (E.a != null ? M.tiempo(E.a) : '–:––') + ' · B ' + (E.b != null ? M.tiempo(E.b) : '–:––');
     ui.bucle.setAttribute('aria-pressed', E.bucle ? 'true' : 'false');
+    ui.zoom.hidden = !hay && !vista.cerca;
+    ui.zoom.textContent = tr(vista.cerca ? 'Ver toda la canción' : 'Acercar al trozo');
+    if (!hay && vista.cerca) { verTodo(); pintarOnda(); }
   }
 
   function ondaGestos() {
     const o = ui.onda;
     let ini = null, x0 = 0, mueve = false, tirador = null;
-    const tDe = ev => { const r = o.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (P.cancion ? P.cancion.dur : 0); };
+    const tDe = ev => { const r = o.getBoundingClientRect(); return vista.i + Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (vista.f - vista.i); };
     o.addEventListener('pointerdown', ev => {
       if (!P.cancion) return;
       o.setPointerCapture(ev.pointerId);
@@ -587,6 +601,7 @@
     if (!c) return;
     ui.titulo.textContent = c.nombre;
     ui.total.textContent = M.tiempo(c.dur);
+    verTodo();
     pintarOnda(); pintarBucles(); textoVel();
   });
   M.on('pos', pintarPos);

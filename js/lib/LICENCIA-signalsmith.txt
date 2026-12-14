@@ -9,3 +9,7 @@ copies of the Software, and to permit persons to whom the Software is furnished 
 following conditions: The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
 ANY KIND.
+
+Cambio de Practica (14-dic-2026): en process(), el bucle que copia la entrada de varios buffers no
+avanzaba inputSamples y rompía el procesador al pasar de un buffer al siguiente (con addBuffers por
+tramos el sonido se paraba). Se corrigió ese bucle; el resto queda igual.
