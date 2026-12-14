@@ -1,0 +1,616 @@
+/*
+ * reproductor.js — Practica: reproductor para practicar (nivel 3, propio de esta app).
+ *
+ * Abre un archivo de audio (o vídeo) del aparato, lo guarda en IndexedDB (no se sube a ningún sitio) y lo
+ * toca con Signalsmith Stretch (WASM en un AudioWorklet): velocidad sin cambiar el tono y tono sin cambiar
+ * la velocidad. La canción se le pasa al motor por tramos de 10 s (addBuffers) para no mover de golpe
+ * cientos de MB entre hilos. Bucle A-B, bucles guardados por canción y «acelerar en cada vuelta».
+ *
+ * window.Practica (lo usan tempo.js y grabar.js):
+ *   cancion           {id, nombre, buffer, dur, bpm, bucles, ...} o null
+ *   estado            {sonando, pos, rate, semis, a, b, bucle}
+ *   salida            GainNode por el que sale la canción (grabar.js la escucha)
+ *   tocar(desde?), pausa(), ir(t), alternar(), ponerVelocidad(r), ponerTono(s)
+ *   guardarCancion()  guarda bpm, bucles y ajustes de la canción actual
+ * Eventos (Musica.on): 'cancion', 'pos', 'velocidad', 'sonando', 'bucle'
+ */
+(function () {
+  'use strict';
+  const M = window.Musica, APP = M.APP;
+  const tr = t => (window.I18N && t ? I18N.t(t) : t);
+  const VMIN = APP.velocidadMin || 0.25, VMAX = APP.velocidadMax || 1.5, TMAX = APP.tonoMax || 12;
+  const TRAMO = 10;          // segundos por tramo que se le pasan al motor
+
+  const P = window.Practica = {
+    cancion: null,
+    estado: { sonando: false, pos: 0, rate: 1, semis: 0, a: null, b: null, bucle: false },
+    salida: null
+  };
+  const E = P.estado;
+
+  // ---------- motor (Signalsmith Stretch) ----------
+  let nodo = null, creando = null, cargada = null;
+  function motor() {
+    if (nodo) return Promise.resolve(nodo);
+    if (creando) return creando;
+    const ctx = M.ctx();
+    if (!ctx.audioWorklet || typeof window.SignalsmithStretch !== 'function') {
+      return Promise.reject(new Error('Este navegador no puede frenar ni cambiar el tono. Actualízalo o prueba con Chrome, Safari o Firefox.'));
+    }
+    creando = window.SignalsmithStretch(ctx).then(n => {
+      nodo = n;
+      P.salida = ctx.createGain();
+      P.salida.gain.value = M.ajustes.get('volumen', 1);
+      nodo.connect(P.salida);
+      P.salida.connect(M.salida);
+      nodo.setUpdateInterval(0.05, t => alTiempo(t));
+      return nodo;
+    });
+    return creando;
+  }
+
+  // Pasa la canción al motor por tramos (cada tramo: un Float32Array por canal, transferidos sin copiar)
+  async function cargarEnMotor(buf) {
+    const n = await motor();
+    if (cargada === buf) return n;
+    await n.stop();
+    await n.dropBuffers();
+    const sr = buf.sampleRate, largo = buf.length, paso = Math.round(TRAMO * sr);
+    const can = [buf.getChannelData(0), buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0)];
+    // el motor trabaja a la frecuencia del AudioContext: decodeAudioData ya la iguala
+    for (let i = 0; i < largo; i += paso) {
+      const trozo = can.map(c => c.slice(i, Math.min(largo, i + paso)));
+      await n.addBuffers(trozo, trozo.map(t => t.buffer));
+    }
+    cargada = buf;
+    return n;
+  }
+
+  // ---------- posición ----------
+  let ultimo = 0;
+  function alTiempo(t) {
+    if (!P.cancion) return;
+    const antes = E.pos;
+    E.pos = Math.max(0, t);
+    if (E.sonando) {
+      // vuelta del bucle
+      if (E.bucle && E.a != null && E.b != null && E.pos < antes - 0.2 && antes > E.b - 0.6) dioLaVuelta();
+      // fin de la canción
+      if (!E.bucle && E.pos >= P.cancion.dur) { P.pausa(); E.pos = 0; P.ir(0); }
+    }
+    const ahora = performance.now();
+    if (ahora - ultimo > 40) { ultimo = ahora; M.emitir('pos', E.pos); }
+  }
+
+  P.tocar = async function (desde) {
+    if (!P.cancion) { M.aviso(tr('Abre antes una canción')); return; }
+    const ctx = M.ctx();
+    if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
+    let n;
+    try { n = await cargarEnMotor(P.cancion.buffer); }
+    catch (e) { M.aviso(tr(e.message), 6000); return; }
+    let pos = desde != null ? desde : E.pos;
+    if (pos >= P.cancion.dur - 0.05) pos = 0;
+    if (E.bucle && E.a != null && E.b != null && (pos < E.a - 0.01 || pos >= E.b)) pos = E.a;
+    vueltas = 0;
+    n.schedule(Object.assign({ active: true, input: pos, rate: E.rate, semitones: E.semis }, bucleMotor()));
+    E.pos = pos;
+    E.sonando = true;
+    M.despierto(true);
+    if (window.Movil) Movil.sonando(true, P.cancion.nombre);
+    M.emitir('sonando', true);
+  };
+  P.pausa = function () {
+    if (!E.sonando) return;
+    E.sonando = false;
+    if (nodo) nodo.stop();
+    M.despierto(false);
+    if (window.Movil) Movil.sonando(false);
+    M.emitir('sonando', false);
+  };
+  P.alternar = () => (E.sonando ? P.pausa() : P.tocar());
+  P.ir = function (t) {
+    if (!P.cancion) return;
+    t = Math.max(0, Math.min(P.cancion.dur, t));
+    E.pos = t;
+    if (nodo && E.sonando) nodo.schedule({ input: t });
+    M.emitir('pos', t);
+  };
+  M.on('parar-todo', () => P.pausa());
+  M.on('oculta', () => {});
+
+  function bucleMotor() {
+    if (E.bucle && E.a != null && E.b != null && E.b - E.a > 0.05) return { loopStart: E.a, loopEnd: E.b };
+    return { loopStart: 0, loopEnd: 0 };
+  }
+  function aplicarBucle() { if (nodo && E.sonando) nodo.schedule(bucleMotor()); M.emitir('bucle', E); }
+
+  P.ponerVelocidad = function (r, sinGuardar) {
+    E.rate = Math.max(VMIN, Math.min(VMAX, Math.round(r * 100) / 100));
+    if (nodo && E.sonando) nodo.schedule({ rate: E.rate });
+    M.emitir('velocidad', E.rate);
+    if (!sinGuardar) guardarAjustes();
+  };
+  P.ponerTono = function (s) {
+    E.semis = Math.max(-TMAX, Math.min(TMAX, Math.round(s * 100) / 100));
+    if (nodo && E.sonando) nodo.schedule({ semitones: E.semis });
+    M.emitir('tono', E.semis);
+    guardarAjustes();
+  };
+
+  // ---------- acelerar en cada vuelta ----------
+  let vueltas = 0;
+  function dioLaVuelta() {
+    vueltas++;
+    const ac = M.ajustes.get('acelerar', { si: false, cada: 2, paso: 5, hasta: 100 });
+    if (!ac.si || vueltas % Math.max(1, ac.cada)) return;
+    const meta = ac.hasta / 100;
+    if (E.rate >= meta - 0.001) return;
+    P.ponerVelocidad(Math.min(meta, E.rate + ac.paso / 100), true);
+    M.aviso(tr('Velocidad') + ' ' + Math.round(E.rate * 100) + ' %', 1500);
+  }
+
+  // ---------- canciones guardadas ----------
+  function idDe(f) { return 'c' + (f.name + '|' + f.size + '|' + (f.lastModified || 0)).split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7).toString(36).replace('-', 'n'); }
+  let guardarT = 0;
+  function guardarAjustes() {
+    clearTimeout(guardarT);
+    guardarT = setTimeout(P.guardarCancion, 600);
+  }
+  P.guardarCancion = async function () {
+    const c = P.cancion;
+    if (!c || !c.guardable) return;
+    try {
+      const r = await M.db.uno('canciones', c.id);
+      if (!r) return;
+      Object.assign(r, { bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], rate: E.rate, semis: E.semis, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
+      await M.db.guardar('canciones', r);
+    } catch (e) { console.warn(e); }
+  };
+
+  function decodificar(ab) {
+    const ctx = M.ctx();
+    return new Promise((ok, mal) => {
+      const p = ctx.decodeAudioData(ab, ok, mal);
+      if (p && p.then) p.then(ok, mal);
+    });
+  }
+
+  async function abrirArchivo(f) {
+    if (!f) return;
+    estadoCarga(tr('Abriendo') + ' «' + f.name + '»…');
+    let buf;
+    try { buf = await decodificar(await f.arrayBuffer()); }
+    catch (e) { estadoCarga(''); M.aviso(tr('No se puede abrir ese archivo. Prueba con MP3, M4A, WAV, OGG o FLAC.'), 6000); return; }
+    const id = idDe(f);
+    let reg = null;
+    try { reg = await M.db.uno('canciones', id); } catch (e) {}
+    const nombre = f.name.replace(/\.[a-z0-9]{2,5}$/i, '');
+    const nuevo = !reg;
+    if (!reg) reg = { id, nombre, tipo: f.type, tam: f.size, archivo: f, fecha: Date.now(), bucles: [], rate: 1, semis: 0 };
+    let guardable = true;
+    try { await M.db.guardar('canciones', Object.assign(reg, { usada: Date.now(), dur: buf.duration })); }
+    catch (e) { guardable = false; M.aviso(tr('No queda sitio para guardar la canción en este aparato: suena, pero no se queda en Mis canciones.'), 6000); }
+    if (nuevo && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    poner(reg, buf, guardable);
+  }
+
+  async function abrirGuardada(id) {
+    const reg = await M.db.uno('canciones', id);
+    if (!reg) return;
+    estadoCarga(tr('Abriendo') + ' «' + reg.nombre + '»…');
+    let buf;
+    try { buf = await decodificar(await reg.archivo.arrayBuffer()); }
+    catch (e) { estadoCarga(''); M.aviso(tr('No se puede abrir ese archivo. Prueba con MP3, M4A, WAV, OGG o FLAC.'), 6000); return; }
+    reg.usada = Date.now();
+    M.db.guardar('canciones', reg).catch(() => {});
+    poner(reg, buf, true);
+  }
+
+  function poner(reg, buf, guardable) {
+    P.pausa();
+    cargada = null;
+    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], guardable };
+    E.pos = reg.pos && reg.pos < buf.duration - 1 ? reg.pos : 0;
+    E.a = reg.a != null ? reg.a : null; E.b = reg.b != null ? reg.b : null; E.bucle = false;
+    E.rate = reg.rate || 1; E.semis = reg.semis || 0;
+    M.ajustes.set('ultima', reg.id);
+    estadoCarga('');
+    picos = calcularPicos(buf);
+    M.emitir('cancion', P.cancion);
+    M.emitir('velocidad', E.rate); M.emitir('tono', E.semis); M.emitir('bucle', E); M.emitir('pos', E.pos);
+    // se va pasando al motor ya, para que «Tocar» suene al momento
+    if (nodo) cargarEnMotor(buf).catch(() => {});
+    listar();
+  }
+
+  // ---------- onda ----------
+  let picos = null;
+  const NPICOS = 4000;
+  function calcularPicos(buf) {
+    const a = buf.getChannelData(0), b = buf.numberOfChannels > 1 ? buf.getChannelData(1) : a;
+    const n = Math.min(NPICOS, a.length), paso = a.length / n, out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let mx = 0;
+      const i0 = Math.floor(i * paso), i1 = Math.floor((i + 1) * paso);
+      for (let j = i0; j < i1; j += 4) { const v = Math.abs(a[j]) + Math.abs(b[j]); if (v > mx) mx = v; }
+      out[i] = mx / 2;
+    }
+    let tope = 0; for (let i = 0; i < n; i++) if (out[i] > tope) tope = out[i];
+    if (tope > 0) for (let i = 0; i < n; i++) out[i] /= tope;
+    return out;
+  }
+
+  // ---------- interfaz ----------
+  let ui = {};
+  function estadoCarga(t) { if (ui.carga) { ui.carga.textContent = t; ui.carga.hidden = !t; } }
+
+  const ICO = {
+    tocar: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+    pausa: '<svg viewBox="0 0 24 24"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg>',
+    atras: '<svg viewBox="0 0 24 24"><path d="M11.5 6v12L3 12zM20.5 6v12L12 12z"/></svg>',
+    alante: '<svg viewBox="0 0 24 24"><path d="M12.5 6v12L21 12zM3.5 6v12L12 12z"/></svg>',
+    inicio: '<svg viewBox="0 0 24 24"><path d="M5 5h2.5v14H5zM19 5v14L8.5 12z"/></svg>'
+  };
+
+  function crear(cuerpo) {
+    cuerpo.innerHTML = `
+<div class="abrir">
+  <label class="boton grande primario"><input type="file" id="archivo" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.mp4,.webm" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3.5h16V16"/></svg><span>Abrir canción</span></label>
+  <p class="nota">MP3, M4A, WAV, OGG, FLAC o un vídeo. También puedes soltar el archivo aquí. No se sube: se queda en tu aparato.</p>
+</div>
+<p class="carga" id="carga" hidden></p>
+<div class="deck" id="deck" hidden>
+  <p class="titulo-cancion" id="tituloCancion" dir="auto"></p>
+  <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <canvas id="ondaLienzo"></canvas>
+    <div class="zona-bucle" id="zonaBucle" hidden><span class="tirador ta" data-t="a">A</span><span class="tirador tb" data-t="b">B</span></div>
+    <div class="cabeza" id="cabeza"></div>
+  </div>
+  <div class="contador"><span id="tiempo" translate="no">0:00.0</span><span class="total" id="total" translate="no">0:00.0</span></div>
+  <p class="ayuda-onda">Toca la onda para ir a ese punto; arrastra para marcar un trozo y repetirlo.</p>
+
+  <div class="mandos">
+    <button type="button" class="redondo" id="bInicio" aria-label="Al principio">${ICO.inicio}</button>
+    <button type="button" class="redondo" id="bAtras" aria-label="Atrás 5 segundos">${ICO.atras}</button>
+    <button type="button" class="redondo tocar" id="bTocar" aria-label="Tocar">${ICO.tocar}</button>
+    <button type="button" class="redondo" id="bAlante" aria-label="Adelante 5 segundos">${ICO.alante}</button>
+    <button type="button" class="redondo bucle" id="bBucle" aria-pressed="false" aria-label="Repetir el trozo A-B"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg></button>
+  </div>
+
+  <div class="ajustes">
+    <div class="perilla">
+      <div class="perilla-cab"><label for="velocidad">Velocidad</label><output id="velocidadTxt" translate="no">100 %</output></div>
+      <div class="fila-rango">
+        <button type="button" class="paso" data-v="-5" aria-label="Más lenta">−</button>
+        <input type="range" id="velocidad" min="${Math.round(VMIN * 100)}" max="${Math.round(VMAX * 100)}" step="1" value="100">
+        <button type="button" class="paso" data-v="5" aria-label="Más rápida">+</button>
+      </div>
+      <div class="atajos" id="atajosV">${[50, 60, 70, 75, 80, 90, 100].map(v => `<button type="button" data-r="${v}" translate="no">${v}%</button>`).join('')}</div>
+      <p class="nota" id="bpmAhora" hidden></p>
+    </div>
+    <div class="perilla">
+      <div class="perilla-cab"><label for="tono">Tono</label><output id="tonoTxt" translate="no">0</output></div>
+      <div class="fila-rango">
+        <button type="button" class="paso" data-t="-1" aria-label="Medio tono abajo">♭</button>
+        <input type="range" id="tono" min="${-TMAX}" max="${TMAX}" step="1" value="0">
+        <button type="button" class="paso" data-t="1" aria-label="Medio tono arriba">♯</button>
+      </div>
+      <div class="fila-fina">
+        <label for="fino">Ajuste fino</label>
+        <input type="range" id="fino" min="-50" max="50" step="1" value="0">
+        <output id="finoTxt" translate="no">0 ¢</output>
+      </div>
+      <button type="button" class="enlace" id="tonoCero">Tono original</button>
+    </div>
+  </div>
+
+  <div class="bucles">
+    <div class="ab">
+      <button type="button" class="boton" id="bA">Marcar A</button>
+      <span class="ab-txt" id="abTxt" translate="no">A –:–– · B –:––</span>
+      <button type="button" class="boton" id="bB">Marcar B</button>
+    </div>
+    <div class="ab-fino" id="abFino" hidden>
+      <span>A</span><button type="button" data-m="a" data-d="-0.1">−0,1 s</button><button type="button" data-m="a" data-d="0.1">+0,1 s</button>
+      <span>B</span><button type="button" data-m="b" data-d="-0.1">−0,1 s</button><button type="button" data-m="b" data-d="0.1">+0,1 s</button>
+      <button type="button" data-quitar="1" class="enlace">Quitar el trozo</button>
+    </div>
+    <details class="acelerar">
+      <summary>Acelerar en cada vuelta</summary>
+      <p class="nota">Empieza lento y la velocidad sube sola mientras se repite el trozo.</p>
+      <label class="si"><input type="checkbox" id="acSi"> <span>Subir la velocidad</span></label>
+      <div class="ac-fila">
+        <label>Cada <input type="number" id="acCada" min="1" max="20" value="2" inputmode="numeric"> vueltas</label>
+        <label>subir <input type="number" id="acPaso" min="1" max="25" value="5" inputmode="numeric"> %</label>
+        <label>hasta <input type="number" id="acHasta" min="30" max="150" value="100" inputmode="numeric"> %</label>
+      </div>
+    </details>
+    <div class="guardados">
+      <button type="button" class="boton" id="bGuardarBucle">Guardar este trozo</button>
+      <ul class="lista-bucles" id="listaBucles"></ul>
+    </div>
+  </div>
+</div>
+<details class="mis" id="mis">
+  <summary>Mis canciones <span id="misN" translate="no"></span></summary>
+  <ul class="lista" id="listaCanciones"></ul>
+  <p class="nota">Se guardan solo en este aparato, con sus trozos, su velocidad y su tono.</p>
+</details>
+<p class="nota teclas">Teclado: espacio tocar o parar · ← → 5 s · [ y ] marcar A y B · L repetir · ↑ ↓ velocidad</p>`;
+
+    const $ = id => cuerpo.querySelector('#' + id);
+    ui = {
+      carga: $('carga'), deck: $('deck'), titulo: $('tituloCancion'), onda: $('onda'), lienzo: $('ondaLienzo'),
+      zona: $('zonaBucle'), cabeza: $('cabeza'), tiempo: $('tiempo'), total: $('total'), tocar: $('bTocar'),
+      bucle: $('bBucle'), vel: $('velocidad'), velTxt: $('velocidadTxt'), tono: $('tono'), tonoTxt: $('tonoTxt'),
+      fino: $('fino'), finoTxt: $('finoTxt'), abTxt: $('abTxt'), abFino: $('abFino'), lista: $('listaCanciones'),
+      misN: $('misN'), mis: $('mis'), bucles: $('listaBucles'), bpmAhora: $('bpmAhora')
+    };
+
+    $('archivo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; M.ctx(); abrirArchivo(f); });
+    // soltar archivo en cualquier parte
+    ['dragover', 'drop'].forEach(t => document.addEventListener(t, e => {
+      if (!e.dataTransfer || ![...(e.dataTransfer.types || [])].includes('Files')) return;
+      e.preventDefault();
+      if (t === 'drop') { const f = e.dataTransfer.files[0]; if (f) { M.ctx(); abrirArchivo(f); document.getElementById('h-reproductor').scrollIntoView({ behavior: 'smooth' }); } }
+    }));
+    // abrir con… (PWA instalada en el ordenador)
+    if ('launchQueue' in window) window.launchQueue.setConsumer(async p => { if (p.files && p.files[0]) abrirArchivo(await p.files[0].getFile()); });
+
+    ui.tocar.addEventListener('click', P.alternar);
+    $('bInicio').addEventListener('click', () => P.ir(E.bucle && E.a != null ? E.a : 0));
+    $('bAtras').addEventListener('click', () => P.ir(E.pos - 5));
+    $('bAlante').addEventListener('click', () => P.ir(E.pos + 5));
+    ui.bucle.addEventListener('click', alternarBucle);
+
+    ui.vel.addEventListener('input', () => P.ponerVelocidad(ui.vel.value / 100));
+    cuerpo.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => P.ponerVelocidad(Math.round(E.rate * 100 + +b.dataset.v) / 100)));
+    $('atajosV').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) P.ponerVelocidad(b.dataset.r / 100); });
+    const ponT = () => P.ponerTono(+ui.tono.value + ui.fino.value / 100);
+    ui.tono.addEventListener('input', ponT);
+    ui.fino.addEventListener('input', ponT);
+    cuerpo.querySelectorAll('[data-t]').forEach(b => { if (b.classList.contains('paso')) b.addEventListener('click', () => P.ponerTono(E.semis + +b.dataset.t)); });
+    $('tonoCero').addEventListener('click', () => P.ponerTono(0));
+
+    $('bA').addEventListener('click', () => marcar('a', E.pos));
+    $('bB').addEventListener('click', () => marcar('b', E.pos));
+    ui.abFino.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.quitar) { E.a = E.b = null; E.bucle = false; aplicarBucle(); guardarAjustes(); return; }
+      marcar(b.dataset.m, (E[b.dataset.m] || 0) + +b.dataset.d);
+    });
+
+    // acelerar
+    const ac = M.ajustes.get('acelerar', { si: false, cada: 2, paso: 5, hasta: 100 });
+    $('acSi').checked = ac.si; $('acCada').value = ac.cada; $('acPaso').value = ac.paso; $('acHasta').value = ac.hasta;
+    const guardarAc = () => M.ajustes.set('acelerar', { si: $('acSi').checked, cada: +$('acCada').value || 2, paso: +$('acPaso').value || 5, hasta: +$('acHasta').value || 100 });
+    ['acSi', 'acCada', 'acPaso', 'acHasta'].forEach(i => $(i).addEventListener('change', guardarAc));
+
+    $('bGuardarBucle').addEventListener('click', guardarBucle);
+    ui.bucles.addEventListener('click', e => {
+      const li = e.target.closest('li'); if (!li || !P.cancion) return;
+      const i = +li.dataset.i, b = P.cancion.bucles[i];
+      if (e.target.closest('.borrar')) { P.cancion.bucles.splice(i, 1); pintarBucles(); P.guardarCancion(); return; }
+      E.a = b.a; E.b = b.b; E.bucle = true; aplicarBucle(); guardarAjustes();
+      P.tocar(b.a);
+    });
+
+    ui.lista.addEventListener('click', async e => {
+      const li = e.target.closest('li'); if (!li) return;
+      if (e.target.closest('.borrar')) {
+        if (!confirm(tr('¿Borrar esta canción de este aparato? Sus tomas también se borran.'))) return;
+        await M.db.borrar('canciones', li.dataset.id);
+        M.emitir('cancion-borrada', li.dataset.id);
+        if (P.cancion && P.cancion.id === li.dataset.id) { P.pausa(); P.cancion = null; ui.deck.hidden = true; M.emitir('cancion', null); }
+        listar();
+        return;
+      }
+      M.ctx(); abrirGuardada(li.dataset.id);
+    });
+
+    ondaGestos();
+    new ResizeObserver(() => pintarOnda()).observe(ui.onda);
+    document.addEventListener('keydown', teclas);
+    listar().then(n => {
+      // al volver, la última canción queda preparada (sin sonar)
+      const ult = M.ajustes.get('ultima', null);
+      if (ult && n) abrirGuardada(ult).catch(() => {});
+    });
+  }
+
+  function teclas(e) {
+    if (!P.cancion || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    const k = e.key;
+    if (k === ' ' && !(t && t.tagName === 'BUTTON')) { e.preventDefault(); P.alternar(); }
+    else if (t && t.type === 'range') return;
+    else if (k === 'ArrowLeft') { e.preventDefault(); P.ir(E.pos - 5); }
+    else if (k === 'ArrowRight') { e.preventDefault(); P.ir(E.pos + 5); }
+    else if (k === 'ArrowUp') { e.preventDefault(); P.ponerVelocidad(E.rate + 0.05); }
+    else if (k === 'ArrowDown') { e.preventDefault(); P.ponerVelocidad(E.rate - 0.05); }
+    else if (k === '[') marcar('a', E.pos);
+    else if (k === ']') marcar('b', E.pos);
+    else if (k === 'l' || k === 'L') alternarBucle();
+  }
+
+  function alternarBucle() {
+    if (!P.cancion) return;
+    if (E.a == null || E.b == null) { M.aviso(tr('Marca antes el trozo: arrastra sobre la onda o usa Marcar A y Marcar B')); return; }
+    E.bucle = !E.bucle;
+    aplicarBucle();
+    if (E.bucle && E.sonando && (E.pos < E.a || E.pos > E.b)) P.ir(E.a);
+  }
+
+  function marcar(cual, t) {
+    if (!P.cancion) return;
+    t = Math.max(0, Math.min(P.cancion.dur, Math.round(t * 100) / 100));
+    E[cual] = t;
+    if (E.a != null && E.b != null && E.b < E.a) { const x = E.a; E.a = E.b; E.b = x; }
+    if (E.a != null && E.b != null && E.b - E.a < 0.1) { if (cual === 'a') E.a = Math.max(0, E.b - 0.1); else E.b = Math.min(P.cancion.dur, E.a + 0.1); }
+    if (E.a != null && E.b != null && !E.bucle) E.bucle = true;
+    aplicarBucle();
+    guardarAjustes();
+  }
+
+  function guardarBucle() {
+    if (!P.cancion || E.a == null || E.b == null) { M.aviso(tr('Marca antes el trozo: arrastra sobre la onda o usa Marcar A y Marcar B')); return; }
+    let nombre = prompt(tr('Nombre del trozo (por ejemplo: «Solo», «Estribillo»)'), tr('Trozo') + ' ' + (P.cancion.bucles.length + 1));
+    if (nombre == null) return;
+    nombre = nombre.trim() || (tr('Trozo') + ' ' + (P.cancion.bucles.length + 1));
+    P.cancion.bucles.push({ nombre, a: E.a, b: E.b, rate: E.rate });
+    pintarBucles();
+    P.guardarCancion();
+  }
+
+  function pintarBucles() {
+    const c = P.cancion;
+    ui.bucles.innerHTML = '';
+    if (!c) return;
+    c.bucles.forEach((b, i) => {
+      const li = M.el(`<li data-i="${i}"><button type="button" class="ir"><b dir="auto"></b><span translate="no">${M.tiempo(b.a)} – ${M.tiempo(b.b)}</span></button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
+      li.querySelector('b').textContent = b.nombre;
+      ui.bucles.appendChild(li);
+    });
+  }
+
+  async function listar() {
+    let todas = [];
+    try { todas = await M.db.todos('canciones'); } catch (e) {}
+    todas.sort((x, y) => (y.usada || 0) - (x.usada || 0));
+    if (!ui.lista) return todas.length;
+    ui.lista.innerHTML = '';
+    todas.forEach(c => {
+      const li = M.el(`<li data-id="${c.id}"><button type="button" class="ir"><b dir="auto"></b><span translate="no">${M.tiempo(c.dur || 0).replace(/\.\d$/, '')}${c.bpm ? ' · ' + Math.round(c.bpm) + ' BPM' : ''}</span></button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
+      li.querySelector('b').textContent = c.nombre;
+      if (P.cancion && P.cancion.id === c.id) li.classList.add('actual');
+      ui.lista.appendChild(li);
+    });
+    ui.misN.textContent = todas.length ? '(' + todas.length + ')' : '';
+    ui.mis.hidden = !todas.length;
+    return todas.length;
+  }
+  P.listar = listar;
+
+  // ---------- pintar ----------
+  function pintarOnda() {
+    const cv = ui.lienzo; if (!cv || !picos) return;
+    const r = ui.onda.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    const g = cv.getContext('2d');
+    const w = cv.width, h = cv.height, mid = h / 2;
+    g.clearRect(0, 0, w, h);
+    const est = getComputedStyle(ui.onda);
+    const col = est.getPropertyValue('--onda').trim() || '#E9DFC9';
+    g.fillStyle = col;
+    const bar = Math.max(2, Math.round(2 * dpr)), hueco = Math.max(1, Math.round(dpr));
+    for (let x = 0; x < w; x += bar + hueco) {
+      const i0 = Math.floor(x / w * picos.length), i1 = Math.max(i0 + 1, Math.floor((x + bar) / w * picos.length));
+      let mx = 0; for (let i = i0; i < i1 && i < picos.length; i++) if (picos[i] > mx) mx = picos[i];
+      const a = Math.max(1, Math.sqrt(mx) * (h * 0.46));
+      g.fillRect(x, mid - a, bar, a * 2);
+    }
+    pintarPos(); pintarZona();
+  }
+  function pintarPos() {
+    if (!P.cancion) return;
+    const f = P.cancion.dur ? E.pos / P.cancion.dur : 0;
+    ui.cabeza.style.left = (Math.min(1, f) * 100) + '%';
+    ui.tiempo.textContent = M.tiempo(E.pos);
+    ui.onda.setAttribute('aria-valuenow', Math.round(f * 100));
+    ui.onda.setAttribute('aria-valuetext', M.tiempo(E.pos));
+  }
+  function pintarZona() {
+    const c = P.cancion; if (!c) return;
+    const hay = E.a != null && E.b != null;
+    ui.zona.hidden = !hay;
+    ui.abFino.hidden = !hay;
+    if (hay) {
+      ui.zona.style.left = (E.a / c.dur * 100) + '%';
+      ui.zona.style.width = ((E.b - E.a) / c.dur * 100) + '%';
+      ui.zona.classList.toggle('apagada', !E.bucle);
+    }
+    ui.abTxt.textContent = 'A ' + (E.a != null ? M.tiempo(E.a) : '–:––') + ' · B ' + (E.b != null ? M.tiempo(E.b) : '–:––');
+    ui.bucle.setAttribute('aria-pressed', E.bucle ? 'true' : 'false');
+  }
+
+  function ondaGestos() {
+    const o = ui.onda;
+    let ini = null, x0 = 0, mueve = false, tirador = null;
+    const tDe = ev => { const r = o.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (P.cancion ? P.cancion.dur : 0); };
+    o.addEventListener('pointerdown', ev => {
+      if (!P.cancion) return;
+      o.setPointerCapture(ev.pointerId);
+      const t = ev.target.closest('.tirador');
+      tirador = t ? t.dataset.t : null;
+      ini = tDe(ev); x0 = ev.clientX; mueve = false;
+    });
+    o.addEventListener('pointermove', ev => {
+      if (ini == null) return;
+      if (!mueve && Math.abs(ev.clientX - x0) < 8) return;
+      mueve = true;
+      const t = tDe(ev);
+      if (tirador) { E[tirador] = Math.round(t * 100) / 100; if (E.a > E.b) { const x = E.a; E.a = E.b; E.b = x; tirador = tirador === 'a' ? 'b' : 'a'; } }
+      else { E.a = Math.min(ini, t); E.b = Math.max(ini, t); }
+      pintarZona();
+    });
+    const fin = ev => {
+      if (ini == null) return;
+      if (mueve) { if (E.b - E.a < 0.1) E.b = Math.min(P.cancion.dur, E.a + 0.1); E.bucle = true; aplicarBucle(); guardarAjustes(); if (!tirador) P.ir(E.a); }
+      else P.ir(tDe(ev));
+      ini = null; tirador = null;
+    };
+    o.addEventListener('pointerup', fin);
+    o.addEventListener('pointercancel', () => { ini = null; tirador = null; });
+    o.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); P.ir(E.pos - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); P.ir(E.pos + 1); }
+    });
+  }
+
+  function textoVel() {
+    const c = P.cancion;
+    ui.vel.value = Math.round(E.rate * 100);
+    ui.velTxt.textContent = Math.round(E.rate * 100) + ' %';
+    ui.deck.querySelectorAll('#atajosV [data-r]').forEach(b => b.classList.toggle('activo', +b.dataset.r === Math.round(E.rate * 100)));
+    if (c && c.bpm) { ui.bpmAhora.hidden = false; ui.bpmAhora.textContent = tr('Tempo ahora') + ': ' + Math.round(c.bpm * E.rate) + ' BPM'; }
+    else ui.bpmAhora.hidden = true;
+    document.documentElement.style.setProperty('--giro', (2.4 / Math.max(0.25, E.rate)).toFixed(2) + 's');
+  }
+
+  M.on('cancion', c => {
+    if (!ui.deck) return;
+    ui.deck.hidden = !c;
+    if (!c) return;
+    ui.titulo.textContent = c.nombre;
+    ui.total.textContent = M.tiempo(c.dur);
+    pintarOnda(); pintarBucles(); textoVel();
+  });
+  M.on('pos', pintarPos);
+  M.on('bucle', pintarZona);
+  M.on('velocidad', textoVel);
+  M.on('bpm', textoVel);
+  M.on('tono', s => {
+    const ent = Math.round(s), fino = Math.round((s - ent) * 100);
+    ui.tono.value = ent; ui.fino.value = fino;
+    ui.tonoTxt.textContent = (ent > 0 ? '+' : '') + ent + (Math.abs(ent) === 1 ? ' ' + tr('semitono') : ' ' + tr('semitonos'));
+    ui.finoTxt.textContent = (fino > 0 ? '+' : '') + fino + ' ¢';
+  });
+  M.on('sonando', si => {
+    ui.tocar.innerHTML = si ? ICO.pausa : ICO.tocar;
+    ui.tocar.setAttribute('aria-label', tr(si ? 'Parar' : 'Tocar'));
+    document.documentElement.classList.toggle('sonando', si);
+  });
+  window.addEventListener('pagehide', () => P.guardarCancion());
+
+  M.registrar({
+    id: 'reproductor',
+    titulo: 'Reproductor',
+    icono: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke-width="1.8"/><circle cx="8.5" cy="11.5" r="2.4" fill="none" stroke-width="1.8"/><circle cx="15.5" cy="11.5" r="2.4" fill="none" stroke-width="1.8"/></svg>',
+    resumen: 'Frena sin cambiar el tono, cambia el tono sin cambiar la velocidad y repite el trozo que quieras.',
+    crear
+  });
+})();

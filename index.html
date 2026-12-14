@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Practica · frena, cambia el tono, haz bucles y graba encima</title>
+<meta name="description" content="Reproductor para practicar con tus canciones: frena sin cambiar el tono, sube o baja el tono sin cambiar la velocidad, repite un trozo en bucle, saca el tempo y graba encima. Tus archivos no salen de tu aparato. Funciona sin conexión en el móvil y el ordenador.">
+<meta name="theme-color" content="#14181F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practica">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="img/iconos/icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@500&display=swap">
+<script src="js/config.js?v=1"></script>
+<script charset="utf-8" src="/musica-comun/v1/base/i18n.js"></script>
+<script charset="utf-8" src="/musica-comun/v1/base/sello.js"></script>
+<link rel="stylesheet" href="css/estilo.css?v=1">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-texto">
+    <p class="kicker">Utilidades para músicos</p>
+    <h1><span translate="no">Practica</span></h1>
+    <p class="lema">Frena sin cambiar el tono, cambia el tono sin cambiar la velocidad, repite el trozo difícil, saca el tempo y graba encima. <em>Tus canciones no salen de tu aparato.</em></p>
+  </div>
+  <div class="casete" aria-hidden="true">
+    <svg viewBox="0 0 320 200" width="320" height="200">
+      <rect x="6" y="6" width="308" height="188" rx="16" class="cas-cuerpo"/>
+      <rect x="28" y="24" width="264" height="104" rx="10" class="cas-etiqueta"/>
+      <path d="M40 44h240M40 58h170" class="cas-linea"/>
+      <rect x="78" y="72" width="164" height="44" rx="22" class="cas-ventana"/>
+      <g class="bobina b1" transform="translate(110 94)"><circle r="17" class="bob"/><path d="M0-17V-8M14.7 8.5 7 4M-14.7 8.5-7 4" class="dientes"/><circle r="6" class="eje"/></g>
+      <g class="bobina b2" transform="translate(210 94)"><circle r="17" class="bob"/><path d="M0-17V-8M14.7 8.5 7 4M-14.7 8.5-7 4" class="dientes"/><circle r="6" class="eje"/></g>
+      <path d="M70 194l14-44h152l14 44" class="cas-base"/>
+      <circle cx="104" cy="176" r="5" class="cas-agujero"/><circle cx="216" cy="176" r="5" class="cas-agujero"/>
+    </svg>
+  </div>
+  <nav class="indice wrap" id="indice" aria-label="Utilidades"></nav>
+</header>
+
+<main class="wrap" id="utilidades"></main>
+
+<footer class="pie wrap">
+  <p>Tus canciones y tus tomas se quedan en este aparato: no se suben a ningún sitio. Instálala como app y funciona sin conexión.</p>
+  <p class="creditos">Frenar y cambiar el tono: <a href="https://signalsmith-audio.co.uk/code/stretch/" rel="noopener">Signalsmith Stretch</a> (MIT).</p>
+</footer>
+
+<script src="/musica-comun/v1/base/nucleo.js"></script>
+<script src="/musica-comun/v1/base/movil.js"></script>
+<script src="js/lib/signalsmith-stretch.js?v=1"></script>
+<script src="js/reproductor.js?v=1"></script>
+<script src="js/tempo.js?v=1"></script>
+<script src="js/grabar.js?v=1"></script>
+<script src="/musica-comun/v1/utilidades/montar.js"></script>
+<script src="/musica-comun/v1/base/pwa.js"></script>
+</body>
+</html>
