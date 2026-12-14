@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "ama-semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Susa le ngoma kule divayisi? Okuthathayo nakho kuzosuswa.",
-"¿Borrar esta toma?": "Susa lokhu kuthathwa?"
+"¿Borrar esta toma?": "Susa lokhu kuthathwa?",
+"Tono de la canción": "Ukhiye wengoma",
+"Sin marcar": "Akusethiwe",
+"Bordón en Afina": "Umsindo oqhubekayo ku-Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Wusethe bese uwuyisa kumsindo oqhubekayo we-Afina ukuze ucule noma ufudumeze izwi kulowo khiye.",
+"Con el cambio de tono suena en": "Ngokushintsha ukhiye izwakala ku",
+"El bordón de Afina sonará en": "Umsindo oqhubekayo we-Afina uzozwakala ku",
+"Practicar con metrónomo": "Zijwayeze ngemethronomu"
 });

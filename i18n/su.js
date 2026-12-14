@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Pupus lagu ieu tina alat ieu? Pangabutuhna ogé bakal dipupus.",
-"¿Borrar esta toma?": "Hapus catetan ieu?"
+"¿Borrar esta toma?": "Hapus catetan ieu?",
+"Tono de la canción": "Nada dasar lagu",
+"Sin marcar": "Teu acan disetel",
+"Bordón en Afina": "Bordun di Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Setel tur bawa ka bordun Afina pikeun nyanyi atawa pemanasan dina nada éta.",
+"Con el cambio de tono suena en": "Kalayan robahan nada, disada dina",
+"El bordón de Afina sonará en": "Bordun Afina bakal disada dina",
+"Practicar con metrónomo": "Latihan nganggo métronom"
 });

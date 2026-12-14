@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Share wannan waƙa daga wannan na'urar? Hakanan za'a share abubuwan da ake ɗauka.",
-"¿Borrar esta toma?": "Share wannan daukar?"
+"¿Borrar esta toma?": "Share wannan daukar?",
+"Tono de la canción": "Murya na waƙar",
+"Sin marcar": "Ba a saita ba",
+"Bordón en Afina": "Ci gaba da sauti a Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Saita shi ka kai shi ga ci gaba da sautin Afina don rera ko ɗumama murya a wannan muryar.",
+"Con el cambio de tono suena en": "Tare da canjin murya yana kara a",
+"El bordón de Afina sonará en": "Ci gaba da sautin Afina zai kara a",
+"Practicar con metrónomo": "Yi atisaye da metronome"
 });

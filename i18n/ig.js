@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Hichapụ egwu a na ngwaọrụ a? A ga-ehichapụkwa ihe ọ na-ewe.",
-"¿Borrar esta toma?": "Hichapụ ihe a?"
+"¿Borrar esta toma?": "Hichapụ ihe a?",
+"Tono de la canción": "Ụda egwu ahụ",
+"Sin marcar": "Edobeghị",
+"Bordón en Afina": "Drone na Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Dozie ya ma buga ya na drone Afina iji bụọ abụ ma ọ bụ kpoo olu na ụda ahụ.",
+"Con el cambio de tono suena en": "Site na mgbanwe ụda ọ na-ada na",
+"El bordón de Afina sonará en": "Drone Afina ga-ada na",
+"Practicar con metrónomo": "Mee omume na metronome"
 });

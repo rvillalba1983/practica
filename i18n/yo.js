@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "awọn semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Pa orin yi lati ẹrọ yi bi? Awọn gbigba rẹ yoo paarẹ paapaa.",
-"¿Borrar esta toma?": "Pa gbigba yii rẹ bi?"
+"¿Borrar esta toma?": "Pa gbigba yii rẹ bi?",
+"Tono de la canción": "Ohùn orin náà",
+"Sin marcar": "A kò tíì ṣètò",
+"Bordón en Afina": "Ohùn ìdúró nínú Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Ṣètò rẹ̀ kí o sì gbé e lọ sí ohùn ìdúró Afina láti kọrin tàbí múra ohùn sílẹ̀ ní ohùn yẹn.",
+"Con el cambio de tono suena en": "Pẹ̀lú ìyípadà ohùn ó ń dún ní",
+"El bordón de Afina sonará en": "Ohùn ìdúró Afina yóò dún ní",
+"Practicar con metrónomo": "Ṣe àṣà pẹ̀lú mẹtironomu"
 });

@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "సెమిటోన్స్",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "ఈ పరికరం నుండి ఈ పాటను తొలగించాలా? దాని టేక్‌లు కూడా తొలగించబడతాయి.",
-"¿Borrar esta toma?": "ఈ టేక్‌ని తొలగించాలా?"
+"¿Borrar esta toma?": "ఈ టేక్‌ని తొలగించాలా?",
+"Tono de la canción": "పాట శ్రుతి",
+"Sin marcar": "సెట్ చేయలేదు",
+"Bordón en Afina": "Afina లో శ్రుతి నాదం",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "దాన్ని సెట్ చేసి, ఆ శ్రుతిలో పాడటానికి లేదా సాధన చేయడానికి Afina శ్రుతి నాదానికి తీసుకెళ్లండి.",
+"Con el cambio de tono suena en": "శ్రుతి మార్పుతో ఇది వినిపించేది",
+"El bordón de Afina sonará en": "Afina శ్రుతి నాదం వినిపించేది",
+"Practicar con metrónomo": "మెట్రోనోమ్‌తో సాధన చేయండి"
 });

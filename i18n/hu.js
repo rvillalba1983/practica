@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "félhangok",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Törli ezt a dalt erről az eszközről? A felvételei is törlésre kerülnek.",
-"¿Borrar esta toma?": "Törli ezt a felvételt?"
+"¿Borrar esta toma?": "Törli ezt a felvételt?",
+"Tono de la canción": "A dal hangneme",
+"Sin marcar": "Nincs beállítva",
+"Bordón en Afina": "Bordó hang az Afinában",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Állítsd be, és vidd át az Afina bordó hangjához, hogy abban a hangnemben énekelj vagy bemelegíts.",
+"Con el cambio de tono suena en": "A hangnemváltás után ebben szól",
+"El bordón de Afina sonará en": "Az Afina bordó hangja ebben szól majd",
+"Practicar con metrónomo": "Gyakorlás metronómmal"
 });

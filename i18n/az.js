@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "yarımtonlar",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Bu mahnı bu cihazdan silinsin? Onun çəkilişləri də silinəcək.",
-"¿Borrar esta toma?": "Bu çəkiliş silinsin?"
+"¿Borrar esta toma?": "Bu çəkiliş silinsin?",
+"Tono de la canción": "Mahnının tonallığı",
+"Sin marcar": "Seçilməyib",
+"Bordón en Afina": "Afina-da burdon",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Onu seçin və həmin tonda oxumaq və ya isinmək üçün Afina burdonuna aparın.",
+"Con el cambio de tono suena en": "Ton dəyişikliyi ilə bu tonda səslənir",
+"El bordón de Afina sonará en": "Afina burdonu bu tonda səslənəcək",
+"Practicar con metrónomo": "Metronomla məşq edin"
 });

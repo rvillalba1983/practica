@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "חצאי טונים",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "למחוק את השיר הזה מהמכשיר הזה? גם הבדיקות שלו יימחקו.",
-"¿Borrar esta toma?": "למחוק את הטייק הזה?"
+"¿Borrar esta toma?": "למחוק את הטייק הזה?",
+"Tono de la canción": "הסולם של השיר",
+"Sin marcar": "לא נקבע",
+"Bordón en Afina": "צליל מתמשך ב-Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "קבעו אותו וקחו אותו לצליל המתמשך של Afina כדי לשיר או להתחמם בסולם הזה.",
+"Con el cambio de tono suena en": "אחרי שינוי הטון הוא נשמע ב",
+"El bordón de Afina sonará en": "הצליל המתמשך של Afina יישמע ב",
+"Practicar con metrónomo": "תרגול עם מטרונום"
 });

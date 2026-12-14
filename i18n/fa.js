@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "نیمه صداها",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "این آهنگ از این دستگاه حذف شود؟ برداشت های آن نیز حذف خواهد شد.",
-"¿Borrar esta toma?": "این برداشت حذف شود؟"
+"¿Borrar esta toma?": "این برداشت حذف شود؟",
+"Tono de la canción": "گام آهنگ",
+"Sin marcar": "تعیین نشده",
+"Bordón en Afina": "صدای پایه در Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "آن را تعیین کنید و به صدای پایه Afina ببرید تا در همان گام بخوانید یا صدا را گرم کنید.",
+"Con el cambio de tono suena en": "با تغییر گام صدا می‌دهد در",
+"El bordón de Afina sonará en": "صدای پایه Afina به صدا درمی‌آید در",
+"Practicar con metrónomo": "تمرین با مترونوم"
 });

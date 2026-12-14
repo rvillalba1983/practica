@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "halvtoner",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Vil du slette denne sang fra denne enhed? Dens take vil også blive slettet.",
-"¿Borrar esta toma?": "Vil du slette dette tag?"
+"¿Borrar esta toma?": "Vil du slette dette tag?",
+"Tono de la canción": "Sangens toneart",
+"Sin marcar": "Ikke valgt",
+"Bordón en Afina": "Bordun i Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Vælg den og tag den med til bordunen i Afina for at synge eller varme op i den toneart.",
+"Con el cambio de tono suena en": "Med toneartsskiftet klinger den i",
+"El bordón de Afina sonará en": "Bordunen i Afina vil klinge i",
+"Practicar con metrónomo": "Øv med metronom"
 });

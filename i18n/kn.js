@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "ಸೆಮಿಟೋನ್ಗಳು",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "ಈ ಸಾಧನದಿಂದ ಈ ಹಾಡನ್ನು ಅಳಿಸುವುದೇ? ಅದರ ಟೇಕ್‌ಗಳನ್ನು ಸಹ ಅಳಿಸಲಾಗುತ್ತದೆ.",
-"¿Borrar esta toma?": "ಈ ಟೇಕ್ ಅನ್ನು ಅಳಿಸುವುದೇ?"
+"¿Borrar esta toma?": "ಈ ಟೇಕ್ ಅನ್ನು ಅಳಿಸುವುದೇ?",
+"Tono de la canción": "ಹಾಡಿನ ಶ್ರುತಿ",
+"Sin marcar": "ಹೊಂದಿಸಿಲ್ಲ",
+"Bordón en Afina": "Afina ದಲ್ಲಿ ಶ್ರುತಿ ನಾದ",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ಅದನ್ನು ಹೊಂದಿಸಿ, ಆ ಶ್ರುತಿಯಲ್ಲಿ ಹಾಡಲು ಅಥವಾ ಅಭ್ಯಾಸಕ್ಕೆ Afina ದ ಶ್ರುತಿ ನಾದಕ್ಕೆ ಕಳುಹಿಸಿ.",
+"Con el cambio de tono suena en": "ಶ್ರುತಿ ಬದಲಾವಣೆಯೊಂದಿಗೆ ಇದು ಕೇಳಿಸುವುದು",
+"El bordón de Afina sonará en": "Afina ದ ಶ್ರುತಿ ನಾದ ಕೇಳಿಸುವುದು",
+"Practicar con metrónomo": "ಮೆಟ್ರೋನೋಮ್‌ನೊಂದಿಗೆ ಅಭ್ಯಾಸ ಮಾಡಿ"
 });

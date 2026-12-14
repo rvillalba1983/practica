@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "半音",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "從此裝置中刪除這首歌曲嗎？它的鏡頭也將被刪除。",
-"¿Borrar esta toma?": "刪除這個鏡頭嗎？"
+"¿Borrar esta toma?": "刪除這個鏡頭嗎？",
+"Tono de la canción": "歌曲的調",
+"Sin marcar": "未設定",
+"Bordón en Afina": "Afina 中的持續音",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "設定好後帶到 Afina 的持續音，用這個調唱歌或暖身。",
+"Con el cambio de tono suena en": "變調後的音為",
+"El bordón de Afina sonará en": "Afina 持續音將響起",
+"Practicar con metrónomo": "用節拍器練習"
 });

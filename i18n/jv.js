@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitone",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Busak lagu iki saka piranti iki? Sawijining njupuk uga bakal dibusak.",
-"¿Borrar esta toma?": "Mbusak njupuk iki?"
+"¿Borrar esta toma?": "Mbusak njupuk iki?",
+"Tono de la canción": "Nada dhasar lagu",
+"Sin marcar": "Durung disetel",
+"Bordón en Afina": "Bordun ing Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Setel lan gawa menyang bordun Afina kanggo nyanyi utawa pemanasan ing nada kuwi.",
+"Con el cambio de tono suena en": "Kanthi owah-owahan nada, muni ing",
+"El bordón de Afina sonará en": "Bordun Afina bakal muni ing",
+"Practicar con metrónomo": "Latihan nganggo metronom"
 });

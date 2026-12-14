@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "سیمیٹونز",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "اس آلے سے اس گانے کو حذف کریں؟ اس کے لیز بھی حذف کر دیے جائیں گے۔",
-"¿Borrar esta toma?": "اس ٹیک کو حذف کریں؟"
+"¿Borrar esta toma?": "اس ٹیک کو حذف کریں؟",
+"Tono de la canción": "گانے کا سُر",
+"Sin marcar": "مقرر نہیں",
+"Bordón en Afina": "Afina میں ڈرون",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "اسے مقرر کریں اور اس سُر میں گانے یا ریاض کے لیے Afina کے ڈرون تک لے جائیں۔",
+"Con el cambio de tono suena en": "سُر بدلنے کے بعد یہ بجتا ہے",
+"El bordón de Afina sonará en": "Afina کا ڈرون بجے گا",
+"Practicar con metrónomo": "میٹرونوم کے ساتھ مشق کریں"
 });

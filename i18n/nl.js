@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "halve tonen",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Dit nummer van dit apparaat verwijderen? De opnames ervan worden ook verwijderd.",
-"¿Borrar esta toma?": "Deze take verwijderen?"
+"¿Borrar esta toma?": "Deze take verwijderen?",
+"Tono de la canción": "Toonsoort van het nummer",
+"Sin marcar": "Niet ingesteld",
+"Bordón en Afina": "Bourdon in Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Stel hem in en neem hem mee naar de bourdon van Afina om in die toonsoort te zingen of op te warmen.",
+"Con el cambio de tono suena en": "Met de toonsoortwijziging klinkt het in",
+"El bordón de Afina sonará en": "De bourdon van Afina klinkt in",
+"Practicar con metrónomo": "Oefenen met metronoom"
 });

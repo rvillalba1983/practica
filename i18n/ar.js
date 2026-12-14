@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "نغمات نصفية",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "هل تريد حذف هذه الأغنية من هذا الجهاز؟ سيتم حذف ما يأخذها أيضا.",
-"¿Borrar esta toma?": "هل تريد حذف هذا المقطع؟"
+"¿Borrar esta toma?": "هل تريد حذف هذا المقطع؟",
+"Tono de la canción": "مقام الأغنية",
+"Sin marcar": "غير محدد",
+"Bordón en Afina": "الصوت الممتد في Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "حدده وانقله إلى الصوت الممتد في Afina لتغني أو تسخّن صوتك في ذلك المقام.",
+"Con el cambio de tono suena en": "مع تغيير الطبقة تصدح في",
+"El bordón de Afina sonará en": "سيصدح الصوت الممتد في Afina على",
+"Practicar con metrónomo": "تدرّب مع المترونوم"
 });

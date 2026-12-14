@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "ਸੈਮੀਟੋਨਸ",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "ਕੀ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਇਸ ਗੀਤ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ? ਇਸ ਦੇ ਟੇਕਸ ਵੀ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ।",
-"¿Borrar esta toma?": "ਕੀ ਇਸ ਟੇਕ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?"
+"¿Borrar esta toma?": "ਕੀ ਇਸ ਟੇਕ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?",
+"Tono de la canción": "ਗੀਤ ਦਾ ਸੁਰ",
+"Sin marcar": "ਚੁਣਿਆ ਨਹੀਂ",
+"Bordón en Afina": "Afina ਵਿੱਚ ਡਰੋਨ",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ਇਸਨੂੰ ਚੁਣੋ ਅਤੇ ਉਸ ਸੁਰ ਵਿੱਚ ਗਾਉਣ ਜਾਂ ਰਿਆਜ਼ ਲਈ Afina ਦੇ ਡਰੋਨ ਤੱਕ ਲੈ ਜਾਓ।",
+"Con el cambio de tono suena en": "ਸੁਰ ਬਦਲਣ ਨਾਲ ਇਹ ਵੱਜਦਾ ਹੈ",
+"El bordón de Afina sonará en": "Afina ਦਾ ਡਰੋਨ ਵੱਜੇਗਾ",
+"Practicar con metrónomo": "ਮੈਟਰੋਨੋਮ ਨਾਲ ਅਭਿਆਸ ਕਰੋ"
 });

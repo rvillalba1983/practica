@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Poistetaanko tämä kappale tältä laitteelta? Myös sen otteet poistetaan.",
-"¿Borrar esta toma?": "Poistetaanko tämä kuva?"
+"¿Borrar esta toma?": "Poistetaanko tämä kuva?",
+"Tono de la canción": "Kappaleen sävellaji",
+"Sin marcar": "Ei asetettu",
+"Bordón en Afina": "Burdoni Afinassa",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Aseta se ja vie se Afinan burdoniin laulaaksesi tai lämmitelläksesi siinä sävellajissa.",
+"Con el cambio de tono suena en": "Sävellajin muutoksen jälkeen soi",
+"El bordón de Afina sonará en": "Afinan burdoni soi",
+"Practicar con metrónomo": "Harjoittele metronomin kanssa"
 });

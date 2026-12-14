@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitonuri",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Ștergeți această melodie de pe acest dispozitiv? Preluările sale vor fi și ele șterse.",
-"¿Borrar esta toma?": "Ștergeți această preluare?"
+"¿Borrar esta toma?": "Ștergeți această preluare?",
+"Tono de la canción": "Tonalitatea melodiei",
+"Sin marcar": "Nesetat",
+"Bordón en Afina": "Burdon în Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Setează-o și du-o la burdonul din Afina ca să cânți sau să te încălzești în acea tonalitate.",
+"Con el cambio de tono suena en": "Cu schimbarea de ton sună în",
+"El bordón de Afina sonará en": "Burdonul din Afina va suna în",
+"Practicar con metrónomo": "Exersează cu metronomul"
 });
