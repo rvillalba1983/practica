@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "अर्धस्वर के बा",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "एह डिवाइस से ई गाना हटा दीं? एकर टेक भी डिलीट हो जाई।",
-"¿Borrar esta toma?": "ई ले के हटा दीं?"
+"¿Borrar esta toma?": "ई ले के हटा दीं?",
+"Tono de la canción": "गाना के सुर",
+"Sin marcar": "तय नइखे",
+"Bordón en Afina": "Afina में बोर्डन",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "एकरा के तय करीं आ ओह सुर में गावे भा अभ्यास करे खातिर Afina के बोर्डन ले ले जाईं।",
+"Con el cambio de tono suena en": "सुर बदलला पर ई बाजेला",
+"El bordón de Afina sonará en": "Afina के बोर्डन बाजी",
+"Practicar con metrónomo": "मेट्रोनोम के साथे अभ्यास करीं"
 });

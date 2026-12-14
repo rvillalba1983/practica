@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "nửa cung",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Xóa bài hát này khỏi thiết bị này? Mất của nó cũng sẽ bị xóa.",
-"¿Borrar esta toma?": "Xóa cảnh này?"
+"¿Borrar esta toma?": "Xóa cảnh này?",
+"Tono de la canción": "Giọng của bài hát",
+"Sin marcar": "Chưa đặt",
+"Bordón en Afina": "Âm nền trong Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Đặt giọng rồi mang sang âm nền của Afina để hát hoặc khởi động ở giọng đó.",
+"Con el cambio de tono suena en": "Khi đổi giọng, bài hát ở",
+"El bordón de Afina sonará en": "Âm nền của Afina sẽ vang ở",
+"Practicar con metrónomo": "Luyện tập với máy đếm nhịp"
 });

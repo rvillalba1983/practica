@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitons",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Vols suprimir aquesta cançó d'aquest dispositiu? Les seves preses també se suprimiran.",
-"¿Borrar esta toma?": "Vols suprimir aquesta presa?"
+"¿Borrar esta toma?": "Vols suprimir aquesta presa?",
+"Tono de la canción": "To de la cançó",
+"Sin marcar": "Sense marcar",
+"Bordón en Afina": "Bordó a Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Marca'l i porta'l al bordó d'Afina per cantar o escalfar en aquest to.",
+"Con el cambio de tono suena en": "Amb el canvi de to sona en",
+"El bordón de Afina sonará en": "El bordó d'Afina sonarà en",
+"Practicar con metrónomo": "Practicar amb metrònom"
 });

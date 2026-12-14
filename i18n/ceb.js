@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "I-delete kini nga kanta gikan niini nga device? Ang mga gikinahanglan niini mapapas usab.",
-"¿Borrar esta toma?": "I-delete kini nga take?"
+"¿Borrar esta toma?": "I-delete kini nga take?",
+"Tono de la canción": "Tono sa kanta",
+"Sin marcar": "Wala gitakda",
+"Bordón en Afina": "Drone sa Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Itakda kini ug dad-a sa drone sa Afina aron mokanta o mag-warm up niana nga tono.",
+"Con el cambio de tono suena en": "Uban sa pag-ilis sa tono, motingog kini sa",
+"El bordón de Afina sonará en": "Ang drone sa Afina motingog sa",
+"Practicar con metrónomo": "Pagpraktis uban ang metronome"
 });

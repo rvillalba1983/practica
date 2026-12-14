@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "ครึ่งเสียง",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "ลบเพลงนี้ออกจากอุปกรณ์นี้ใช่ไหม เทคของมันก็จะถูกลบเช่นกัน",
-"¿Borrar esta toma?": "ลบเทคนี้ใช่ไหม"
+"¿Borrar esta toma?": "ลบเทคนี้ใช่ไหม",
+"Tono de la canción": "คีย์ของเพลง",
+"Sin marcar": "ยังไม่ได้ตั้ง",
+"Bordón en Afina": "เสียงโดรนใน Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ตั้งคีย์แล้วส่งไปที่เสียงโดรนของ Afina เพื่อร้องหรือวอร์มเสียงในคีย์นั้น",
+"Con el cambio de tono suena en": "เมื่อเปลี่ยนคีย์แล้วจะเป็นเสียง",
+"El bordón de Afina sonará en": "เสียงโดรนของ Afina จะเป็นเสียง",
+"Practicar con metrónomo": "ฝึกกับเมโทรนอม"
 });

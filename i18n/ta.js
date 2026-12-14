@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "செமிடோன்கள்",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "இந்தச் சாதனத்திலிருந்து இந்தப் பாடலை நீக்கவா? அதன் தேவைகளும் நீக்கப்படும்.",
-"¿Borrar esta toma?": "இதை நீக்கவா?"
+"¿Borrar esta toma?": "இதை நீக்கவா?",
+"Tono de la canción": "பாடலின் சுருதி",
+"Sin marcar": "அமைக்கவில்லை",
+"Bordón en Afina": "Afina-வில் சுருதி நாதம்",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "அதை அமைத்து, அந்தச் சுருதியில் பாட அல்லது பயிற்சி செய்ய Afina சுருதி நாதத்திற்கு எடுத்துச் செல்லுங்கள்.",
+"Con el cambio de tono suena en": "சுருதி மாற்றத்துடன் ஒலிப்பது",
+"El bordón de Afina sonará en": "Afina சுருதி நாதம் ஒலிப்பது",
+"Practicar con metrónomo": "மெட்ரோனோமுடன் பயிற்சி செய்யுங்கள்"
 });

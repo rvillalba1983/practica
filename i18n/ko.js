@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "반음",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "이 기기에서 이 노래를 삭제하시겠습니까? 해당 테이크도 삭제됩니다.",
-"¿Borrar esta toma?": "이 테이크를 삭제하시겠습니까?"
+"¿Borrar esta toma?": "이 테이크를 삭제하시겠습니까?",
+"Tono de la canción": "노래의 키",
+"Sin marcar": "설정 안 함",
+"Bordón en Afina": "Afina의 드론",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "키를 정하고 Afina 드론으로 보내 그 키로 노래하거나 워밍업하세요.",
+"Con el cambio de tono suena en": "키 변경 후 울리는 음",
+"El bordón de Afina sonará en": "Afina 드론이 울릴 음",
+"Practicar con metrónomo": "메트로놈으로 연습하기"
 });

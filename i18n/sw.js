@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Je, ungependa kufuta wimbo huu kwenye kifaa hiki? Inayochukua itafutwa pia.",
-"¿Borrar esta toma?": "Ungependa kufuta mwito huu?"
+"¿Borrar esta toma?": "Ungependa kufuta mwito huu?",
+"Tono de la canción": "Ufunguo wa wimbo",
+"Sin marcar": "Haijawekwa",
+"Bordón en Afina": "Sauti endelevu katika Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Uweke na uupeleke kwenye sauti endelevu ya Afina ili kuimba au kupasha sauti katika ufunguo huo.",
+"Con el cambio de tono suena en": "Baada ya kubadilisha ufunguo inasikika katika",
+"El bordón de Afina sonará en": "Sauti endelevu ya Afina itasikika katika",
+"Practicar con metrónomo": "Fanya mazoezi na metronomu"
 });

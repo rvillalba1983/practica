@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "yarim ohanglar",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Bu qoʻshiq ushbu qurilmadan oʻchirilsinmi? Uning suratlari ham o'chiriladi.",
-"¿Borrar esta toma?": "Bu surat oʻchirilsinmi?"
+"¿Borrar esta toma?": "Bu surat oʻchirilsinmi?",
+"Tono de la canción": "Qo'shiq tonalligi",
+"Sin marcar": "Belgilanmagan",
+"Bordón en Afina": "Afina'dagi burdon",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Uni belgilang va shu tonallikda kuylash yoki qizish uchun Afina burdoniga olib o'ting.",
+"Con el cambio de tono suena en": "Ton o'zgargach, u shu tonda yangraydi",
+"El bordón de Afina sonará en": "Afina burdoni shu tonda yangraydi",
+"Practicar con metrónomo": "Metronom bilan mashq qiling"
 });

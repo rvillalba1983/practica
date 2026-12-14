@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "tonu erdiak",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Abesti hau gailu honetatik ezabatu nahi duzu? Bere hartu-emanak ere ezabatu egingo dira.",
-"¿Borrar esta toma?": "Hartu hau ezabatu nahi duzu?"
+"¿Borrar esta toma?": "Hartu hau ezabatu nahi duzu?",
+"Tono de la canción": "Abestiaren tonua",
+"Sin marcar": "Markatu gabe",
+"Bordón en Afina": "Burdoia Afinan",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Markatu eta eraman Afinaren burdoira tonu horretan abesteko edo berotzeko.",
+"Con el cambio de tono suena en": "Tonu aldaketarekin honela entzuten da",
+"El bordón de Afina sonará en": "Afinaren burdoiak honela joko du",
+"Practicar con metrónomo": "Metronomoarekin landu"
 });

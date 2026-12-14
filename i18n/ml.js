@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "സെമിറ്റോണുകൾ",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "ഈ ഉപകരണത്തിൽ നിന്ന് ഈ ഗാനം ഇല്ലാതാക്കണോ? അതിൻ്റെ ടേക്കുകളും ഇല്ലാതാക്കപ്പെടും.",
-"¿Borrar esta toma?": "ഈ ടേക്ക് ഇല്ലാതാക്കണോ?"
+"¿Borrar esta toma?": "ഈ ടേക്ക് ഇല്ലാതാക്കണോ?",
+"Tono de la canción": "പാട്ടിന്റെ ശ്രുതി",
+"Sin marcar": "സജ്ജമാക്കിയിട്ടില്ല",
+"Bordón en Afina": "Afina-യിലെ ശ്രുതിനാദം",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "അത് സജ്ജമാക്കി ആ ശ്രുതിയിൽ പാടാനോ വാം അപ്പ് ചെയ്യാനോ Afina-യുടെ ശ്രുതിനാദത്തിലേക്ക് കൊണ്ടുപോകൂ.",
+"Con el cambio de tono suena en": "ശ്രുതി മാറ്റത്തോടെ ഇത് മുഴങ്ങുന്നത്",
+"El bordón de Afina sonará en": "Afina-യുടെ ശ്രുതിനാദം മുഴങ്ങുന്നത്",
+"Practicar con metrónomo": "മെട്രോനോമിനൊപ്പം പരിശീലിക്കുക"
 });

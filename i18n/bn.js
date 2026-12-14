@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "সেমিটোন",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "এই ডিভাইস থেকে এই গানটি মুছবেন? এটির গ্রহণগুলিও মুছে ফেলা হবে।",
-"¿Borrar esta toma?": "এই নিতে মুছে ফেলবেন?"
+"¿Borrar esta toma?": "এই নিতে মুছে ফেলবেন?",
+"Tono de la canción": "গানের স্কেল",
+"Sin marcar": "নির্ধারিত নয়",
+"Bordón en Afina": "Afina-তে ড্রোন",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "এটি ঠিক করুন এবং সেই স্কেলে গাইতে বা রেওয়াজ করতে Afina-র ড্রোনে নিয়ে যান।",
+"Con el cambio de tono suena en": "স্কেল বদলের পর এটি বাজে",
+"El bordón de Afina sonará en": "Afina-র ড্রোন বাজবে",
+"Practicar con metrónomo": "মেট্রোনোম দিয়ে অনুশীলন করুন"
 });

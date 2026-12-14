@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "полутона",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Удалить эту песню с этого устройства? Его дубли также будут удалены.",
-"¿Borrar esta toma?": "Удалить этот дубль?"
+"¿Borrar esta toma?": "Удалить этот дубль?",
+"Tono de la canción": "Тональность песни",
+"Sin marcar": "Не задана",
+"Bordón en Afina": "Бурдон в Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Задайте её и передайте в бурдон Afina, чтобы петь или распеваться в этой тональности.",
+"Con el cambio de tono suena en": "После смены тональности звучит в",
+"El bordón de Afina sonará en": "Бурдон Afina зазвучит в",
+"Practicar con metrónomo": "Заниматься с метрономом"
 });

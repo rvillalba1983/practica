@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "سیمیټونز",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "له دې وسیلې څخه دا سندره حذف کړئ؟ د هغې اخیستل به هم حذف شي.",
-"¿Borrar esta toma?": "دا ټیک ړنګ کړئ؟"
+"¿Borrar esta toma?": "دا ټیک ړنګ کړئ؟",
+"Tono de la canción": "د سندرې سُر",
+"Sin marcar": "نه دی ټاکل شوی",
+"Bordón en Afina": "په Afina کې ډرون",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ویې ټاکئ او Afina ډرون ته یې یوسئ ترڅو په هغه سُر کې سندرې ووایئ یا تمرین وکړئ.",
+"Con el cambio de tono suena en": "د سُر بدلون سره په دې کې غږیږي",
+"El bordón de Afina sonará en": "د Afina ډرون به په دې کې وغږیږي",
+"Practicar con metrónomo": "د میترونوم سره تمرین وکړئ"
 });

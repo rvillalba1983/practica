@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "půltóny",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Smazat tuto skladbu z tohoto zařízení? Jeho záběry budou také smazány.",
-"¿Borrar esta toma?": "Smazat tento záběr?"
+"¿Borrar esta toma?": "Smazat tento záběr?",
+"Tono de la canción": "Tónina písně",
+"Sin marcar": "Nenastaveno",
+"Bordón en Afina": "Bourdon v Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Nastavte ji a přeneste do bourdonu v Afina, abyste v té tónině zpívali nebo se rozezpívali.",
+"Con el cambio de tono suena en": "Po změně tóniny zní v",
+"El bordón de Afina sonará en": "Bourdon v Afina zazní v",
+"Practicar con metrónomo": "Cvičit s metronomem"
 });

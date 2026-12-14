@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "seminada",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Hapus lagu ini dari perangkat ini? Pengambilannya juga akan dihapus.",
-"¿Borrar esta toma?": "Hapus pengambilan ini?"
+"¿Borrar esta toma?": "Hapus pengambilan ini?",
+"Tono de la canción": "Nada dasar lagu",
+"Sin marcar": "Belum diatur",
+"Bordón en Afina": "Bordun di Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Atur dan bawa ke bordun Afina untuk bernyanyi atau pemanasan di nada itu.",
+"Con el cambio de tono suena en": "Dengan perubahan nada, lagu berbunyi di",
+"El bordón de Afina sonará en": "Bordun Afina akan berbunyi di",
+"Practicar con metrónomo": "Berlatih dengan metronom"
 });

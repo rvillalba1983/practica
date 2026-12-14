@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "半音",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "この曲をこのデバイスから削除しますか?そのテイクも削除されます。",
-"¿Borrar esta toma?": "このテイクを削除しますか?"
+"¿Borrar esta toma?": "このテイクを削除しますか?",
+"Tono de la canción": "曲のキー",
+"Sin marcar": "未設定",
+"Bordón en Afina": "Afinaのドローン",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "キーを設定してAfinaのドローンに送り、そのキーで歌ったりウォームアップしたりできます。",
+"Con el cambio de tono suena en": "キー変更後に鳴るキー",
+"El bordón de Afina sonará en": "Afinaのドローンが鳴る音",
+"Practicar con metrónomo": "メトロノームで練習"
 });

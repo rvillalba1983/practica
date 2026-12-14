@@ -15,3 +15,4 @@ window.MusicaApp = {
   velocidadMax: 1.5,                // más rápida (150 %)
   tonoMax: 12                       // semitonos arriba y abajo
 };
+window.MusicaApp.version = ((document.currentScript && document.currentScript.src) || '').split('v=')[1] || '1';   // los diccionarios i18n/ van con la versión de config.js

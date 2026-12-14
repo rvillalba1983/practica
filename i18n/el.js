@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "ημιτόνια",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Διαγραφή αυτού του τραγουδιού από αυτήν τη συσκευή; Θα διαγραφούν και τα στοιχεία του.",
-"¿Borrar esta toma?": "Διαγραφή αυτής της λήψης;"
+"¿Borrar esta toma?": "Διαγραφή αυτής της λήψης;",
+"Tono de la canción": "Τονικότητα του τραγουδιού",
+"Sin marcar": "Δεν έχει οριστεί",
+"Bordón en Afina": "Ισοκράτης στο Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Ορίστε την και πάρτε τη στον ισοκράτη του Afina για να τραγουδήσετε ή να ζεσταθείτε σε αυτή την τονικότητα.",
+"Con el cambio de tono suena en": "Με την αλλαγή τόνου ακούγεται σε",
+"El bordón de Afina sonará en": "Ο ισοκράτης του Afina θα ακουστεί σε",
+"Practicar con metrónomo": "Εξάσκηση με μετρονόμο"
 });

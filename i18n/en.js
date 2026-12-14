@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "Delete this song from this device? Its takes will be deleted too.",
-"¿Borrar esta toma?": "Delete this take?"
+"¿Borrar esta toma?": "Delete this take?",
+"Tono de la canción": "Key of the song",
+"Sin marcar": "Not set",
+"Bordón en Afina": "Drone in Afina",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Set it and take it to the Afina drone to sing or warm up in that key.",
+"Con el cambio de tono suena en": "With the key change it sounds in",
+"El bordón de Afina sonará en": "The Afina drone will sound in",
+"Practicar con metrónomo": "Practice with a metronome"
 });

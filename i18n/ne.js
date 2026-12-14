@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "semitones",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "यो यन्त्रबाट यो गीत मेट्ने हो? यसका लगहरू पनि मेटिनेछन्।",
-"¿Borrar esta toma?": "यो टेक मेट्ने हो?"
+"¿Borrar esta toma?": "यो टेक मेट्ने हो?",
+"Tono de la canción": "गीतको सुर",
+"Sin marcar": "सेट गरिएको छैन",
+"Bordón en Afina": "Afina मा ड्रोन",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "यसलाई सेट गर्नुहोस् र त्यो सुरमा गाउन वा अभ्यास गर्न Afina को ड्रोनमा लैजानुहोस्।",
+"Con el cambio de tono suena en": "सुर परिवर्तनपछि यो बज्छ",
+"El bordón de Afina sonará en": "Afina को ड्रोन बज्नेछ",
+"Practicar con metrónomo": "मेट्रोनोमसँग अभ्यास गर्नुहोस्"
 });

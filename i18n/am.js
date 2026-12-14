@@ -114,5 +114,12 @@ I18N.add({
 "semitonos": "ሴሚቶኖች",
 "{0} BPM": "{0} BPM",
 "¿Borrar esta canción de este aparato? Sus tomas también se borran.": "ይህ ዘፈን ከዚህ መሳሪያ ይሰረዝ? የሚወሰደው እርምጃም ይሰረዛል።",
-"¿Borrar esta toma?": "ይህ መውሰድ ይሰረዝ?"
+"¿Borrar esta toma?": "ይህ መውሰድ ይሰረዝ?",
+"Tono de la canción": "የዘፈኑ ቁልፍ",
+"Sin marcar": "አልተወሰነም",
+"Bordón en Afina": "በAfina ያለ ቀጣይ ድምፅ",
+"Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ይወስኑትና በዚያ ቁልፍ ለመዘመር ወይም ድምፅ ለማሞቅ ወደ Afina ቀጣይ ድምፅ ይውሰዱት።",
+"Con el cambio de tono suena en": "ከቁልፍ ለውጡ በኋላ የሚሰማው በ",
+"El bordón de Afina sonará en": "የAfina ቀጣይ ድምፅ የሚሰማው በ",
+"Practicar con metrónomo": "በሜትሮኖም ይለማመዱ"
 });
