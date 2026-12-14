@@ -158,7 +158,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     }
     let c;
     try {
-      if (conCancion && !P.salida) { await P.tocar(); P.pausa(); }
+      if (conCancion) P.prepararSalida();
       c = await capturar(flujo, conCancion);
     } catch (e) { M.microfono.soltar('grabar'); M.aviso(tr('No se puede grabar en este navegador.'), 6000); return; }
     // oírse (con auriculares)
