@@ -28,8 +28,60 @@
   };
   const E = P.estado;
 
-  // ---------- motor (Signalsmith Stretch) ----------
-  let nodo = null, creando = null, cargada = null;
+  // ---------- salida ----------
+  // La canción va directa a los altavoces (sin el recorte suave común de Musica.salida, que en una canción
+  // ya masterizada ensucia los fuertes). P.salida es el punto que escucha grabar.js.
+  function salida() {
+    if (P.salida) return P.salida;
+    const ctx = M.ctx();
+    P.salida = ctx.createGain();
+    P.salida.gain.value = M.ajustes.get('volumen', 1);
+    P.salida.connect(ctx.destination);
+    return P.salida;
+  }
+
+  // Dos motores: al 100 % y sin cambiar el tono suena el archivo tal cual (AudioBufferSourceNode: calidad
+  // original y casi sin gasto); para frenar o cambiar el tono, Signalsmith Stretch. Se pasa de uno a otro
+  // al vuelo, con un fundido corto.
+  const natural = () => Math.abs(E.rate - 1) < 0.001 && Math.abs(E.semis) < 0.001;
+  let activo = null;          // 'directo' | 'stretch' | null
+  P.prepararSalida = salida;
+
+  // ---------- motor directo ----------
+  let dir = null, reloj = 0;
+  function directoTocar(pos) {
+    const ctx = M.ctx(), c = P.cancion;
+    const g = ctx.createGain(), src = ctx.createBufferSource();
+    src.buffer = c.buffer;
+    const b = bucleMotor();
+    if (b.loopEnd > b.loopStart) { src.loop = true; src.loopStart = b.loopStart; src.loopEnd = b.loopEnd; }
+    const t0 = ctx.currentTime + 0.03;
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + 0.02);
+    src.connect(g); g.connect(salida());
+    src.start(t0, pos);
+    dir = { src, g, t0, off: pos };
+    clearInterval(reloj);
+    reloj = setInterval(() => { if (dir) alTiempo(directoPos()); }, 40);
+  }
+  function directoPos() {
+    if (!dir) return E.pos;
+    const ctx = M.ctx();
+    let p = dir.off + Math.max(0, ctx.currentTime - dir.t0);
+    const s = dir.src;
+    if (s.loop && s.loopEnd > s.loopStart && p >= s.loopEnd) p = s.loopStart + (p - s.loopEnd) % (s.loopEnd - s.loopStart);
+    return p;
+  }
+  function directoParar() {
+    clearInterval(reloj);
+    const d = dir; dir = null;
+    if (!d) return;
+    const ctx = M.ctx(), t = ctx.currentTime;
+    try { d.g.gain.cancelScheduledValues(t); d.g.gain.setValueAtTime(d.g.gain.value, t); d.g.gain.linearRampToValueAtTime(0, t + 0.02); d.src.stop(t + 0.03); } catch (e) {}
+    setTimeout(() => { try { d.g.disconnect(); } catch (e) {} }, 200);
+  }
+
+  // ---------- motor Signalsmith Stretch ----------
+  let nodo = null, creando = null, cargada = null, limite = null;
   function motor() {
     if (nodo) return Promise.resolve(nodo);
     if (creando) return creando;
@@ -39,31 +91,73 @@
     }
     creando = window.SignalsmithStretch(ctx).then(n => {
       nodo = n;
-      P.salida = ctx.createGain();
-      P.salida.gain.value = M.ajustes.get('volumen', 1);
-      nodo.connect(P.salida);
-      P.salida.connect(M.salida);
-      nodo.setUpdateInterval(0.05, t => alTiempo(t));
+      // mismo bloque que el preset normal (120 ms), pero con el cálculo repartido: menos tirones en móviles
+      try { nodo.configure({ blockMs: 120, intervalMs: 30, splitComputation: true }); } catch (e) {}
+      // al estirar, algún golpe puede pasar de 1: se redondea solo lo que pasa de 0,9 (lo demás, intacto)
+      limite = ctx.createWaveShaper();
+      const N = 4096, curva = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        const x = (i / (N - 1)) * 4 - 2, ax = Math.abs(x);   // la curva cubre de −2 a 2
+        curva[i] = Math.sign(x) * (ax <= 0.9 ? ax : 0.9 + 0.1 * Math.tanh((ax - 0.9) / 0.1));
+      }
+      limite.curve = curva;
+      // el WaveShaper lee la curva de −1 a 1: se entra a la mitad (la curva ya da el valor real)
+      const ent = ctx.createGain(); ent.gain.value = 0.5;
+      nodo.connect(ent); ent.connect(limite); limite.connect(salida());
+      nodo.setUpdateInterval(0.05, t => { if (activo === 'stretch') alTiempo(t); });
       return nodo;
     });
     return creando;
   }
 
   // Pasa la canción al motor por tramos (cada tramo: un Float32Array por canal, transferidos sin copiar)
-  async function cargarEnMotor(buf) {
-    const n = await motor();
-    if (cargada === buf) return n;
-    await n.stop();
-    await n.dropBuffers();
-    const sr = buf.sampleRate, largo = buf.length, paso = Math.round(TRAMO * sr);
-    const can = [buf.getChannelData(0), buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0)];
-    // el motor trabaja a la frecuencia del AudioContext: decodeAudioData ya la iguala
-    for (let i = 0; i < largo; i += paso) {
-      const trozo = can.map(c => c.slice(i, Math.min(largo, i + paso)));
-      await n.addBuffers(trozo, trozo.map(t => t.buffer));
+  let cargando = null;
+  function cargarEnMotor(buf) {
+    if (cargada === buf) return motor();
+    if (cargando && cargando.buf === buf) return cargando.p;
+    const p = (async () => {
+      const n = await motor();
+      await n.stop();
+      await n.dropBuffers();
+      const largo = buf.length, paso = Math.round(TRAMO * buf.sampleRate);
+      const can = [buf.getChannelData(0), buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0)];
+      // el motor trabaja a la frecuencia del AudioContext: decodeAudioData ya la iguala
+      for (let i = 0; i < largo; i += paso) {
+        if (P.cancion && P.cancion.buffer !== buf) throw new Error('otra');
+        const trozo = can.map(c => c.slice(i, Math.min(largo, i + paso)));
+        await n.addBuffers(trozo, trozo.map(t => t.buffer));
+      }
+      cargada = buf;
+      return n;
+    })();
+    cargando = { buf, p };
+    p.finally(() => { if (cargando && cargando.p === p) cargando = null; }).catch(() => {});
+    return p;
+  }
+
+  // ---------- arrancar / parar el motor que toque ----------
+  let turno = 0;
+  async function arrancar(pos) {
+    const yo = ++turno;
+    if (natural()) {
+      parar();
+      activo = 'directo';
+      directoTocar(pos);
+      return true;
     }
-    cargada = buf;
-    return n;
+    let n;
+    try { n = await cargarEnMotor(P.cancion.buffer); }
+    catch (e) { if (e.message !== 'otra') M.aviso(tr(e.message), 6000); return false; }
+    if (yo !== turno || !E.sonando) return false;
+    parar();
+    activo = 'stretch';
+    n.schedule(Object.assign({ active: true, input: pos, rate: E.rate, semitones: E.semis }, bucleMotor()));
+    return true;
+  }
+  function parar() {
+    if (activo === 'directo') directoParar();
+    if (activo === 'stretch' && nodo) nodo.stop();
+    activo = null;
   }
 
   // ---------- posición ----------
@@ -76,7 +170,7 @@
       // vuelta del bucle
       if (E.bucle && E.a != null && E.b != null && E.pos < antes - 0.2 && antes > E.b - 0.6) dioLaVuelta();
       // fin de la canción
-      if (!E.bucle && E.pos >= P.cancion.dur) { P.pausa(); E.pos = 0; P.ir(0); }
+      if (!E.bucle && E.pos >= P.cancion.dur) { P.pausa(); E.pos = 0; M.emitir('pos', 0); return; }
     }
     const ahora = performance.now();
     if (ahora - ultimo > 40) { ultimo = ahora; M.emitir('pos', E.pos); }
@@ -86,24 +180,24 @@
     if (!P.cancion) { M.aviso(tr('Abre antes una canción')); return; }
     const ctx = M.ctx();
     if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
-    let n;
-    try { n = await cargarEnMotor(P.cancion.buffer); }
-    catch (e) { M.aviso(tr(e.message), 6000); return; }
+    salida();
     let pos = desde != null ? desde : E.pos;
     if (pos >= P.cancion.dur - 0.05) pos = 0;
     if (E.bucle && E.a != null && E.b != null && (pos < E.a - 0.01 || pos >= E.b)) pos = E.a;
     vueltas = 0;
-    n.schedule(Object.assign({ active: true, input: pos, rate: E.rate, semitones: E.semis }, bucleMotor()));
     E.pos = pos;
     E.sonando = true;
+    if (!(await arrancar(pos))) { if (!activo) { E.sonando = false; M.emitir('sonando', false); } return; }
     M.despierto(true);
     if (window.Movil) Movil.sonando(true, P.cancion.nombre);
     M.emitir('sonando', true);
   };
   P.pausa = function () {
     if (!E.sonando) return;
+    if (activo === 'directo') E.pos = directoPos();
     E.sonando = false;
-    if (nodo) nodo.stop();
+    turno++;
+    parar();
     M.despierto(false);
     if (window.Movil) Movil.sonando(false);
     M.emitir('sonando', false);
@@ -113,27 +207,52 @@
     if (!P.cancion) return;
     t = Math.max(0, Math.min(P.cancion.dur, t));
     E.pos = t;
-    if (nodo && E.sonando) nodo.schedule({ input: t });
+    if (E.sonando) {
+      if (activo === 'stretch' && nodo) nodo.schedule({ input: t });
+      else if (activo === 'directo') { directoParar(); directoTocar(t); }
+    }
     M.emitir('pos', t);
   };
   M.on('parar-todo', () => P.pausa());
-  M.on('oculta', () => {});
 
   function bucleMotor() {
     if (E.bucle && E.a != null && E.b != null && E.b - E.a > 0.05) return { loopStart: E.a, loopEnd: E.b };
     return { loopStart: 0, loopEnd: 0 };
   }
-  function aplicarBucle() { if (nodo && E.sonando) nodo.schedule(bucleMotor()); M.emitir('bucle', E); }
+  function aplicarBucle() {
+    if (E.sonando) {
+      const b = bucleMotor();
+      if (activo === 'stretch' && nodo) nodo.schedule(b);
+      else if (activo === 'directo' && dir) {
+        const pos = directoPos();
+        dir.src.loop = b.loopEnd > b.loopStart;
+        if (dir.src.loop) { dir.src.loopStart = b.loopStart; dir.src.loopEnd = b.loopEnd; }
+        // la posición se cuenta desde aquí con el bucle nuevo
+        dir.off = pos; dir.t0 = M.ctx().currentTime;
+        if (dir.src.loop && pos >= b.loopEnd) P.ir(b.loopStart);
+      }
+    }
+    M.emitir('bucle', E);
+  }
 
+  // Cambia de velocidad o tono: si hay que pasar de un motor a otro, se rearranca en la posición actual
+  function cambio(sobre) {
+    if (!E.sonando) return;
+    const quiere = natural() ? 'directo' : 'stretch';
+    if (quiere === activo) { if (activo === 'stretch' && nodo) nodo.schedule(sobre); return; }
+    const pos = activo === 'directo' ? directoPos() : E.pos;
+    E.pos = pos;
+    arrancar(pos);
+  }
   P.ponerVelocidad = function (r, sinGuardar) {
     E.rate = Math.max(VMIN, Math.min(VMAX, Math.round(r * 100) / 100));
-    if (nodo && E.sonando) nodo.schedule({ rate: E.rate });
+    cambio({ rate: E.rate });
     M.emitir('velocidad', E.rate);
     if (!sinGuardar) guardarAjustes();
   };
   P.ponerTono = function (s) {
     E.semis = Math.max(-TMAX, Math.min(TMAX, Math.round(s * 100) / 100));
-    if (nodo && E.sonando) nodo.schedule({ semitones: E.semis });
+    cambio({ semitones: E.semis });
     M.emitir('tono', E.semis);
     guardarAjustes();
   };
@@ -220,7 +339,7 @@
     M.emitir('cancion', P.cancion);
     M.emitir('velocidad', E.rate); M.emitir('tono', E.semis); M.emitir('bucle', E); M.emitir('pos', E.pos);
     // se va pasando al motor ya, para que «Tocar» suene al momento
-    if (nodo) cargarEnMotor(buf).catch(() => {});
+    if (nodo || !natural()) cargarEnMotor(buf).catch(() => {});
     listar();
   }
 
