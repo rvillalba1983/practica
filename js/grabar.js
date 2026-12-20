@@ -288,6 +288,16 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     return M.aWav([L, R], bm.sampleRate);
   }
 
+  // Lito, 20-dic: la toma (con la canción, como suena la mezcla) pasa a «Mis grabaciones», que ven
+  // todas las apps: cantar encima en Afina, mandarla por WhatsApp… Allí se guarda en mono.
+  async function aMisGrabaciones(t) {
+    const b = await decodificar(t.cancion ? await mezcla(t) : t.mic);
+    const pcm = new Float32Array(b.length);
+    for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) pcm[i] += d[i] / b.numberOfChannels; }
+    return window.Grabacion.biblioteca.guardar({ nombre: (t.cancionNombre ? t.cancionNombre + ' · ' : '') + t.nombre, pcm, sr: b.sampleRate,
+      datos: t.cancionNombre ? { cancion: t.cancionNombre } : null });
+  }
+
   async function listar() {
     if (!ui.lista) return;
     let todas = [];
@@ -305,6 +315,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
           <button type="button" class="boton oir">Escuchar</button>
           <button type="button" class="boton bajar-yo">Tu toma (WAV)</button>
           ${t.cancion ? '<button type="button" class="boton bajar-mezcla">Mezcla (WAV)</button>' : ''}
+          ${window.Grabacion ? '<button type="button" class="boton a-mis">A Mis grabaciones</button>' : ''}
           <button type="button" class="borrar" aria-label="Borrar">×</button>
         </div></li>`);
       li.querySelector('b').textContent = t.nombre;
@@ -312,6 +323,12 @@ registerProcessor('practica-captura', PracticaCaptura);`;
       li.querySelector('.bajar-yo').addEventListener('click', () => M.descargar(t.mic, nombreArchivo(t) + '.wav'));
       const bm = li.querySelector('.bajar-mezcla');
       if (bm) bm.addEventListener('click', async () => { bm.disabled = true; try { M.descargar(await mezcla(t), nombreArchivo(t) + ' (' + tr('mezcla') + ').wav'); } finally { bm.disabled = false; } });
+      const am = li.querySelector('.a-mis');
+      if (am) am.addEventListener('click', async () => {
+        am.disabled = true;
+        try { await aMisGrabaciones(t); M.aviso(tr('Guardada en Mis grabaciones')); am.textContent = '✓ ' + tr('A Mis grabaciones'); }
+        catch (e) { console.error(e); am.disabled = false; M.aviso(tr('No queda sitio en este aparato para guardar la toma: se descarga.'), 6000); M.descargar(t.mic, nombreArchivo(t) + '.wav'); }
+      });
       li.querySelector('.borrar').addEventListener('click', async () => {
         if (!confirm(tr('¿Borrar esta toma?'))) return;
         if (sonandoToma && sonandoToma.li === li) pararToma();

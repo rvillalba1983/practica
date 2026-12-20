@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "With the key change it sounds in",
 "El bordón de Afina sonará en": "The Afina drone will sound in",
 "Practicar con metrónomo": "Practice with a metronome",
-"Queda medio minuto": "Half a minute left"
+"Queda medio minuto": "Half a minute left",
+"A Mis grabaciones": "To My recordings",
+"Guardada en Mis grabaciones": "Saved in My recordings",
+"Abrir de Mis grabaciones": "Open from My recordings",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Pick one to slow it down, change its key or loop a part."
 });

@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Kalayan robahan nada, disada dina",
 "El bordón de Afina sonará en": "Bordun Afina bakal disada dina",
 "Practicar con metrónomo": "Latihan nganggo métronom",
-"Queda medio minuto": "Kari satengah menit"
+"Queda medio minuto": "Kari satengah menit",
+"A Mis grabaciones": "Ka Rekaman abdi",
+"Guardada en Mis grabaciones": "Disimpen dina Rekaman abdi",
+"Abrir de Mis grabaciones": "Buka tina Rekaman abdi",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Pilih hiji pikeun dilaunan, dirobah nadana atawa malikan sabagian."
 });

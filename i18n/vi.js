@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Khi đổi giọng, bài hát ở",
 "El bordón de Afina sonará en": "Âm nền của Afina sẽ vang ở",
 "Practicar con metrónomo": "Luyện tập với máy đếm nhịp",
-"Queda medio minuto": "Còn nửa phút"
+"Queda medio minuto": "Còn nửa phút",
+"A Mis grabaciones": "Vào Bản ghi của tôi",
+"Guardada en Mis grabaciones": "Đã lưu vào Bản ghi của tôi",
+"Abrir de Mis grabaciones": "Mở từ Bản ghi của tôi",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Chọn một bản để làm chậm, đổi giọng hoặc lặp lại một đoạn."
 });

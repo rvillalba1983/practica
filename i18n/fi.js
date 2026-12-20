@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Sävellajin muutoksen jälkeen soi",
 "El bordón de Afina sonará en": "Afinan burdoni soi",
 "Practicar con metrónomo": "Harjoittele metronomin kanssa",
-"Queda medio minuto": "Puoli minuuttia jäljellä"
+"Queda medio minuto": "Puoli minuuttia jäljellä",
+"A Mis grabaciones": "Omiin tallenteisiin",
+"Guardada en Mis grabaciones": "Tallennettu Omiin tallenteisiin",
+"Abrir de Mis grabaciones": "Avaa Omista tallenteista",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Valitse yksi hidastaaksesi sitä, vaihtaaksesi sävellajia tai toistaaksesi pätkää."
 });

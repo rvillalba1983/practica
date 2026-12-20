@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "சுருதி மாற்றத்துடன் ஒலிப்பது",
 "El bordón de Afina sonará en": "Afina சுருதி நாதம் ஒலிப்பது",
 "Practicar con metrónomo": "மெட்ரோனோமுடன் பயிற்சி செய்யுங்கள்",
-"Queda medio minuto": "அரை நிமிடம் உள்ளது"
+"Queda medio minuto": "அரை நிமிடம் உள்ளது",
+"A Mis grabaciones": "என் பதிவுகளுக்கு",
+"Guardada en Mis grabaciones": "என் பதிவுகளில் சேமிக்கப்பட்டது",
+"Abrir de Mis grabaciones": "என் பதிவுகளிலிருந்து திற",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "மெதுவாக்க, சுருதி மாற்ற அல்லது ஒரு பகுதியைத் திரும்ப வாசிக்க ஒன்றைத் தேர்ந்தெடுங்கள்."
 });

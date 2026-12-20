@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Dengan perubahan nada, ia berbunyi dalam",
 "El bordón de Afina sonará en": "Bordun Afina akan berbunyi dalam",
 "Practicar con metrónomo": "Berlatih dengan metronom",
-"Queda medio minuto": "Tinggal setengah minit"
+"Queda medio minuto": "Tinggal setengah minit",
+"A Mis grabaciones": "Ke Rakaman saya",
+"Guardada en Mis grabaciones": "Disimpan dalam Rakaman saya",
+"Abrir de Mis grabaciones": "Buka daripada Rakaman saya",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Pilih satu untuk diperlahankan, ditukar nada atau diulang sebahagian."
 });

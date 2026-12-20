@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Uban sa pag-ilis sa tono, motingog kini sa",
 "El bordón de Afina sonará en": "Ang drone sa Afina motingog sa",
 "Practicar con metrónomo": "Pagpraktis uban ang metronome",
-"Queda medio minuto": "Tunga sa minuto na lang ang nahabilin"
+"Queda medio minuto": "Tunga sa minuto na lang ang nahabilin",
+"A Mis grabaciones": "Ngadto sa Akong mga rekording",
+"Guardada en Mis grabaciones": "Natipig sa Akong mga rekording",
+"Abrir de Mis grabaciones": "Ablihi gikan sa Akong mga rekording",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Pili og usa aron hinayan, usbon ang tono o balikbalikon ang usa ka bahin."
 });

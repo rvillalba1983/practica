@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "مع تغيير الطبقة تصدح في",
 "El bordón de Afina sonará en": "سيصدح الصوت الممتد في Afina على",
 "Practicar con metrónomo": "تدرّب مع المترونوم",
-"Queda medio minuto": "بقي نصف دقيقة"
+"Queda medio minuto": "بقي نصف دقيقة",
+"A Mis grabaciones": "إلى تسجيلاتي",
+"Guardada en Mis grabaciones": "حُفظ في تسجيلاتي",
+"Abrir de Mis grabaciones": "فتح من تسجيلاتي",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "اختر واحدًا لإبطائه أو تغيير طبقته أو تكرار جزء منه."
 });

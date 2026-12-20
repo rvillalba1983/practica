@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "سُر بدلنے کے بعد یہ بجتا ہے",
 "El bordón de Afina sonará en": "Afina کا ڈرون بجے گا",
 "Practicar con metrónomo": "میٹرونوم کے ساتھ مشق کریں",
-"Queda medio minuto": "آدھا منٹ باقی ہے"
+"Queda medio minuto": "آدھا منٹ باقی ہے",
+"A Mis grabaciones": "میری ریکارڈنگز میں",
+"Guardada en Mis grabaciones": "میری ریکارڈنگز میں محفوظ ہو گئی",
+"Abrir de Mis grabaciones": "میری ریکارڈنگز سے کھولیں",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "آہستہ کرنے، سُر بدلنے یا کوئی حصہ دہرانے کے لیے ایک چنیں۔"
 });

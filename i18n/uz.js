@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Ton o'zgargach, u shu tonda yangraydi",
 "El bordón de Afina sonará en": "Afina burdoni shu tonda yangraydi",
 "Practicar con metrónomo": "Metronom bilan mashq qiling",
-"Queda medio minuto": "Yarim daqiqa qoldi"
+"Queda medio minuto": "Yarim daqiqa qoldi",
+"A Mis grabaciones": "Yozuvlarimga",
+"Guardada en Mis grabaciones": "Yozuvlarimga saqlandi",
+"Abrir de Mis grabaciones": "Yozuvlarimdan ochish",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Sekinlashtirish, tonini o‘zgartirish yoki bir qismini takrorlash uchun birini tanlang."
 });

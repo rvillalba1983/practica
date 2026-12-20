@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "శ్రుతి మార్పుతో ఇది వినిపించేది",
 "El bordón de Afina sonará en": "Afina శ్రుతి నాదం వినిపించేది",
 "Practicar con metrónomo": "మెట్రోనోమ్‌తో సాధన చేయండి",
-"Queda medio minuto": "ఇంకా అర నిమిషం ఉంది"
+"Queda medio minuto": "ఇంకా అర నిమిషం ఉంది",
+"A Mis grabaciones": "నా రికార్డింగ్‌లకు",
+"Guardada en Mis grabaciones": "నా రికార్డింగ్‌లలో సేవ్ అయింది",
+"Abrir de Mis grabaciones": "నా రికార్డింగ్‌ల నుండి తెరవండి",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "నెమ్మదించడానికి, శ్రుతి మార్చడానికి లేదా ఒక భాగాన్ని మళ్లీ వాయించడానికి ఒకటి ఎంచుకోండి."
 });

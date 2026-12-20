@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Med toneartsskiftet klinger den i",
 "El bordón de Afina sonará en": "Bordunen i Afina vil klinge i",
 "Practicar con metrónomo": "Øv med metronom",
-"Queda medio minuto": "Et halvt minut tilbage"
+"Queda medio minuto": "Et halvt minut tilbage",
+"A Mis grabaciones": "Til Mine optagelser",
+"Guardada en Mis grabaciones": "Gemt i Mine optagelser",
+"Abrir de Mis grabaciones": "Åbn fra Mine optagelser",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Vælg en for at sænke tempoet, skifte toneart eller gentage et stykke."
 });

@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Ngokushintsha ukhiye izwakala ku",
 "El bordón de Afina sonará en": "Umsindo oqhubekayo we-Afina uzozwakala ku",
 "Practicar con metrónomo": "Zijwayeze ngemethronomu",
-"Queda medio minuto": "Kusele uhhafu womzuzu"
+"Queda medio minuto": "Kusele uhhafu womzuzu",
+"A Mis grabaciones": "Kokuqoshiwe kwami",
+"Guardada en Mis grabaciones": "Kugcinwe kokuqoshiwe kwami",
+"Abrir de Mis grabaciones": "Vula kokuqoshiwe kwami",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Khetha okukodwa ukuze ukwehlise ijubane, ushintshe ithoni noma uphinde ingxenye."
 });

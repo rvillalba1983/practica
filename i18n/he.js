@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "אחרי שינוי הטון הוא נשמע ב",
 "El bordón de Afina sonará en": "הצליל המתמשך של Afina יישמע ב",
 "Practicar con metrónomo": "תרגול עם מטרונום",
-"Queda medio minuto": "נשארה חצי דקה"
+"Queda medio minuto": "נשארה חצי דקה",
+"A Mis grabaciones": "להקלטות שלי",
+"Guardada en Mis grabaciones": "נשמר בהקלטות שלי",
+"Abrir de Mis grabaciones": "פתיחה מההקלטות שלי",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "בחרו אחת כדי להאט אותה, לשנות סולם או לחזור על קטע."
 });

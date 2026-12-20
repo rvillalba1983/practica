@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Ton değişikliğiyle şu tonda çalar",
 "El bordón de Afina sonará en": "Afina'nın dem sesi şu tonda çalacak",
 "Practicar con metrónomo": "Metronomla çalış",
-"Queda medio minuto": "Yarım dakika kaldı"
+"Queda medio minuto": "Yarım dakika kaldı",
+"A Mis grabaciones": "Kayıtlarıma",
+"Guardada en Mis grabaciones": "Kayıtlarıma kaydedildi",
+"Abrir de Mis grabaciones": "Kayıtlarımdan aç",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Yavaşlatmak, tonunu değiştirmek veya bir bölümü tekrarlamak için birini seç."
 });

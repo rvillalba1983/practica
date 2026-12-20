@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Pẹ̀lú ìyípadà ohùn ó ń dún ní",
 "El bordón de Afina sonará en": "Ohùn ìdúró Afina yóò dún ní",
 "Practicar con metrónomo": "Ṣe àṣà pẹ̀lú mẹtironomu",
-"Queda medio minuto": "Ìdajì ìṣẹ́jú ló kù"
+"Queda medio minuto": "Ìdajì ìṣẹ́jú ló kù",
+"A Mis grabaciones": "Sí Àwọn gbígbàsílẹ̀ mi",
+"Guardada en Mis grabaciones": "A ti fi pamọ́ sí Àwọn gbígbàsílẹ̀ mi",
+"Abrir de Mis grabaciones": "Ṣí láti Àwọn gbígbàsílẹ̀ mi",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Yan ọ̀kan láti dín ìyára rẹ̀ kù, yí ohùn rẹ̀ padà tàbí tún apá kan ṣe."
 });

@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Po změně tóniny zní v",
 "El bordón de Afina sonará en": "Bourdon v Afina zazní v",
 "Practicar con metrónomo": "Cvičit s metronomem",
-"Queda medio minuto": "Zbývá půl minuty"
+"Queda medio minuto": "Zbývá půl minuty",
+"A Mis grabaciones": "Do Mých nahrávek",
+"Guardada en Mis grabaciones": "Uloženo v Mých nahrávkách",
+"Abrir de Mis grabaciones": "Otevřít z Mých nahrávek",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Vyber jednu, abys ji zpomalil, změnil tóninu nebo opakoval kousek."
 });

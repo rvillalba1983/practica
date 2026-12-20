@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Після зміни тональності звучить у",
 "El bordón de Afina sonará en": "Бурдон Afina звучатиме в",
 "Practicar con metrónomo": "Займатися з метрономом",
-"Queda medio minuto": "Залишилося пів хвилини"
+"Queda medio minuto": "Залишилося пів хвилини",
+"A Mis grabaciones": "До Моїх записів",
+"Guardada en Mis grabaciones": "Збережено в Моїх записах",
+"Abrir de Mis grabaciones": "Відкрити з Моїх записів",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Виберіть запис, щоб сповільнити його, змінити тональність або повторювати фрагмент."
 });

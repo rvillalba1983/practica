@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "အသံပြောင်းပြီးနောက် မြည်သည့်အသံ",
 "El bordón de Afina sonará en": "Afina ဒရုန်းသံ မြည်မည့်အသံ",
 "Practicar con metrónomo": "မက်ထရိုနုမ်းနှင့် လေ့ကျင့်ရန်",
-"Queda medio minuto": "စက္ကန့် ၃၀ ကျန်သည်"
+"Queda medio minuto": "စက္ကန့် ၃၀ ကျန်သည်",
+"A Mis grabaciones": "ကျွန်ုပ်၏ အသံဖမ်းများသို့",
+"Guardada en Mis grabaciones": "ကျွန်ုပ်၏ အသံဖမ်းများတွင် သိမ်းပြီး",
+"Abrir de Mis grabaciones": "ကျွန်ုပ်၏ အသံဖမ်းများမှ ဖွင့်ရန်",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "နှေးစေရန်၊ အသံအနိမ့်အမြင့် ပြောင်းရန် သို့မဟုတ် အပိုင်းတစ်ခု ထပ်ဖွင့်ရန် တစ်ခု ရွေးပါ။"
 });
