@@ -10,7 +10,7 @@ jobs:
   auditoria:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Obtener el auditor del kit
         run: |
           if [ -f .opensource-kit/audit-project.sh ]; then cp .opensource-kit/audit-project.sh /tmp/audit.sh
