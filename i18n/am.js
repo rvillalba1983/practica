@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ይወስኑትና በዚያ ቁልፍ ለመዘመር ወይም ድምፅ ለማሞቅ ወደ Afina ቀጣይ ድምፅ ይውሰዱት።",
 "Con el cambio de tono suena en": "ከቁልፍ ለውጡ በኋላ የሚሰማው በ",
 "El bordón de Afina sonará en": "የAfina ቀጣይ ድምፅ የሚሰማው በ",
-"Practicar con metrónomo": "በሜትሮኖም ይለማመዱ"
+"Practicar con metrónomo": "በሜትሮኖም ይለማመዱ",
+"Queda medio minuto": "ግማሽ ደቂቃ ቀርቷል"
 });

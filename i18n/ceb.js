@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Itakda kini ug dad-a sa drone sa Afina aron mokanta o mag-warm up niana nga tono.",
 "Con el cambio de tono suena en": "Uban sa pag-ilis sa tono, motingog kini sa",
 "El bordón de Afina sonará en": "Ang drone sa Afina motingog sa",
-"Practicar con metrónomo": "Pagpraktis uban ang metronome"
+"Practicar con metrónomo": "Pagpraktis uban ang metronome",
+"Queda medio minuto": "Tunga sa minuto na lang ang nahabilin"
 });

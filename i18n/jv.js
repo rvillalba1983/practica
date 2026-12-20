@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Setel lan gawa menyang bordun Afina kanggo nyanyi utawa pemanasan ing nada kuwi.",
 "Con el cambio de tono suena en": "Kanthi owah-owahan nada, muni ing",
 "El bordón de Afina sonará en": "Bordun Afina bakal muni ing",
-"Practicar con metrónomo": "Latihan nganggo metronom"
+"Practicar con metrónomo": "Latihan nganggo metronom",
+"Queda medio minuto": "Kari setengah menit"
 });

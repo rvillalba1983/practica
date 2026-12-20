@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "அதை அமைத்து, அந்தச் சுருதியில் பாட அல்லது பயிற்சி செய்ய Afina சுருதி நாதத்திற்கு எடுத்துச் செல்லுங்கள்.",
 "Con el cambio de tono suena en": "சுருதி மாற்றத்துடன் ஒலிப்பது",
 "El bordón de Afina sonará en": "Afina சுருதி நாதம் ஒலிப்பது",
-"Practicar con metrónomo": "மெட்ரோனோமுடன் பயிற்சி செய்யுங்கள்"
+"Practicar con metrónomo": "மெட்ரோனோமுடன் பயிற்சி செய்யுங்கள்",
+"Queda medio minuto": "அரை நிமிடம் உள்ளது"
 });

@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ಅದನ್ನು ಹೊಂದಿಸಿ, ಆ ಶ್ರುತಿಯಲ್ಲಿ ಹಾಡಲು ಅಥವಾ ಅಭ್ಯಾಸಕ್ಕೆ Afina ದ ಶ್ರುತಿ ನಾದಕ್ಕೆ ಕಳುಹಿಸಿ.",
 "Con el cambio de tono suena en": "ಶ್ರುತಿ ಬದಲಾವಣೆಯೊಂದಿಗೆ ಇದು ಕೇಳಿಸುವುದು",
 "El bordón de Afina sonará en": "Afina ದ ಶ್ರುತಿ ನಾದ ಕೇಳಿಸುವುದು",
-"Practicar con metrónomo": "ಮೆಟ್ರೋನೋಮ್‌ನೊಂದಿಗೆ ಅಭ್ಯಾಸ ಮಾಡಿ"
+"Practicar con metrónomo": "ಮೆಟ್ರೋನೋಮ್‌ನೊಂದಿಗೆ ಅಭ್ಯಾಸ ಮಾಡಿ",
+"Queda medio minuto": "ಅರ್ಧ ನಿಮಿಷ ಉಳಿದಿದೆ"
 });

@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "حدده وانقله إلى الصوت الممتد في Afina لتغني أو تسخّن صوتك في ذلك المقام.",
 "Con el cambio de tono suena en": "مع تغيير الطبقة تصدح في",
 "El bordón de Afina sonará en": "سيصدح الصوت الممتد في Afina على",
-"Practicar con metrónomo": "تدرّب مع المترونوم"
+"Practicar con metrónomo": "تدرّب مع المترونوم",
+"Queda medio minuto": "بقي نصف دقيقة"
 });

@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Dozie ya ma buga ya na drone Afina iji bụọ abụ ma ọ bụ kpoo olu na ụda ahụ.",
 "Con el cambio de tono suena en": "Site na mgbanwe ụda ọ na-ada na",
 "El bordón de Afina sonará en": "Drone Afina ga-ada na",
-"Practicar con metrónomo": "Mee omume na metronome"
+"Practicar con metrónomo": "Mee omume na metronome",
+"Queda medio minuto": "Ọkara nkeji fọdụrụ"
 });

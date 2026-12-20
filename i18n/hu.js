@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Állítsd be, és vidd át az Afina bordó hangjához, hogy abban a hangnemben énekelj vagy bemelegíts.",
 "Con el cambio de tono suena en": "A hangnemváltás után ebben szól",
 "El bordón de Afina sonará en": "Az Afina bordó hangja ebben szól majd",
-"Practicar con metrónomo": "Gyakorlás metronómmal"
+"Practicar con metrónomo": "Gyakorlás metronómmal",
+"Queda medio minuto": "Fél perc van hátra"
 });

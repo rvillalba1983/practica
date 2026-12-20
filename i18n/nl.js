@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Stel hem in en neem hem mee naar de bourdon van Afina om in die toonsoort te zingen of op te warmen.",
 "Con el cambio de tono suena en": "Met de toonsoortwijziging klinkt het in",
 "El bordón de Afina sonará en": "De bourdon van Afina klinkt in",
-"Practicar con metrónomo": "Oefenen met metronoom"
+"Practicar con metrónomo": "Oefenen met metronoom",
+"Queda medio minuto": "Nog een halve minuut"
 });

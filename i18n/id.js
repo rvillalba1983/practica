@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Atur dan bawa ke bordun Afina untuk bernyanyi atau pemanasan di nada itu.",
 "Con el cambio de tono suena en": "Dengan perubahan nada, lagu berbunyi di",
 "El bordón de Afina sonará en": "Bordun Afina akan berbunyi di",
-"Practicar con metrónomo": "Berlatih dengan metronom"
+"Practicar con metrónomo": "Berlatih dengan metronom",
+"Queda medio minuto": "Tinggal setengah menit"
 });

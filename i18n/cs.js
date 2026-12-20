@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Nastavte ji a přeneste do bourdonu v Afina, abyste v té tónině zpívali nebo se rozezpívali.",
 "Con el cambio de tono suena en": "Po změně tóniny zní v",
 "El bordón de Afina sonará en": "Bourdon v Afina zazní v",
-"Practicar con metrónomo": "Cvičit s metronomem"
+"Practicar con metrónomo": "Cvičit s metronomem",
+"Queda medio minuto": "Zbývá půl minuty"
 });

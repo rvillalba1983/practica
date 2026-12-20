@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Set it and take it to the Afina drone to sing or warm up in that key.",
 "Con el cambio de tono suena en": "With the key change it sounds in",
 "El bordón de Afina sonará en": "The Afina drone will sound in",
-"Practicar con metrónomo": "Practice with a metronome"
+"Practicar con metrónomo": "Practice with a metronome",
+"Queda medio minuto": "Half a minute left"
 });

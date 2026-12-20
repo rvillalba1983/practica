@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Ορίστε την και πάρτε τη στον ισοκράτη του Afina για να τραγουδήσετε ή να ζεσταθείτε σε αυτή την τονικότητα.",
 "Con el cambio de tono suena en": "Με την αλλαγή τόνου ακούγεται σε",
 "El bordón de Afina sonará en": "Ο ισοκράτης του Afina θα ακουστεί σε",
-"Practicar con metrónomo": "Εξάσκηση με μετρονόμο"
+"Practicar con metrónomo": "Εξάσκηση με μετρονόμο",
+"Queda medio minuto": "Μένει μισό λεπτό"
 });

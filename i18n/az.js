@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Onu seçin və həmin tonda oxumaq və ya isinmək üçün Afina burdonuna aparın.",
 "Con el cambio de tono suena en": "Ton dəyişikliyi ilə bu tonda səslənir",
 "El bordón de Afina sonará en": "Afina burdonu bu tonda səslənəcək",
-"Practicar con metrónomo": "Metronomla məşq edin"
+"Practicar con metrónomo": "Metronomla məşq edin",
+"Queda medio minuto": "Yarım dəqiqə qaldı"
 });

@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "设置好后带到 Afina 的持续音，用这个调唱歌或热身。",
 "Con el cambio de tono suena en": "变调后的音为",
 "El bordón de Afina sonará en": "Afina 持续音将响起",
-"Practicar con metrónomo": "用节拍器练习"
+"Practicar con metrónomo": "用节拍器练习",
+"Queda medio minuto": "还剩半分钟"
 });
