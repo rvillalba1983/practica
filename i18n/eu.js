@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Tonu aldaketarekin honela entzuten da",
 "El bordón de Afina sonará en": "Afinaren burdoiak honela joko du",
 "Practicar con metrónomo": "Metronomoarekin landu",
-"Queda medio minuto": "Minutu erdi falta da"
+"Queda medio minuto": "Minutu erdi falta da",
+"A Mis grabaciones": "Nire grabazioetara",
+"Guardada en Mis grabaciones": "Nire grabazioetan gordeta",
+"Abrir de Mis grabaciones": "Ireki Nire grabazioetatik",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Aukeratu bat moteltzeko, tonua aldatzeko edo zati bat errepikatzeko."
 });

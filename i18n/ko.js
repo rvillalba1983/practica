@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "키 변경 후 울리는 음",
 "El bordón de Afina sonará en": "Afina 드론이 울릴 음",
 "Practicar con metrónomo": "메트로놈으로 연습하기",
-"Queda medio minuto": "30초 남았습니다"
+"Queda medio minuto": "30초 남았습니다",
+"A Mis grabaciones": "내 녹음으로",
+"Guardada en Mis grabaciones": "내 녹음에 저장했습니다",
+"Abrir de Mis grabaciones": "내 녹음에서 열기",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "하나를 골라 느리게 하거나, 키를 바꾸거나, 한 부분을 반복하세요."
 });

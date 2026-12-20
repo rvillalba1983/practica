@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Con il cambio di tono suona in",
 "El bordón de Afina sonará en": "Il bordone di Afina suonerà in",
 "Practicar con metrónomo": "Esercitati con il metronomo",
-"Queda medio minuto": "Manca mezzo minuto"
+"Queda medio minuto": "Manca mezzo minuto",
+"A Mis grabaciones": "In Le mie registrazioni",
+"Guardada en Mis grabaciones": "Salvata in Le mie registrazioni",
+"Abrir de Mis grabaciones": "Apri da Le mie registrazioni",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Scegline una per rallentarla, cambiarle tonalità o ripetere un pezzo."
 });

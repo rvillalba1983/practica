@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "A hangnemváltás után ebben szól",
 "El bordón de Afina sonará en": "Az Afina bordó hangja ebben szól majd",
 "Practicar con metrónomo": "Gyakorlás metronómmal",
-"Queda medio minuto": "Fél perc van hátra"
+"Queda medio minuto": "Fél perc van hátra",
+"A Mis grabaciones": "A Felvételeimbe",
+"Guardada en Mis grabaciones": "Elmentve a Felvételeimbe",
+"Abrir de Mis grabaciones": "Megnyitás a Felvételeimből",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Válassz egyet, hogy lelassítsd, hangnemet válts vagy ismételj egy részt."
 });

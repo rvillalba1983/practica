@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Met de toonsoortwijziging klinkt het in",
 "El bordón de Afina sonará en": "De bourdon van Afina klinkt in",
 "Practicar con metrónomo": "Oefenen met metronoom",
-"Queda medio minuto": "Nog een halve minuut"
+"Queda medio minuto": "Nog een halve minuut",
+"A Mis grabaciones": "Naar Mijn opnames",
+"Guardada en Mis grabaciones": "Opgeslagen in Mijn opnames",
+"Abrir de Mis grabaciones": "Openen uit Mijn opnames",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Kies er een om te vertragen, van toonsoort te veranderen of een stuk te herhalen."
 });

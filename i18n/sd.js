@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "سُر بدلجڻ سان هي وڄي ٿو",
 "El bordón de Afina sonará en": "Afina جو ڊرون وڄندو",
 "Practicar con metrónomo": "ميٽرونوم سان مشق ڪريو",
-"Queda medio minuto": "اڌ منٽ باقي آهي"
+"Queda medio minuto": "اڌ منٽ باقي آهي",
+"A Mis grabaciones": "منهنجي رڪارڊنگن ۾",
+"Guardada en Mis grabaciones": "منهنجي رڪارڊنگن ۾ محفوظ ٿيو",
+"Abrir de Mis grabaciones": "منهنجي رڪارڊنگن مان کوليو",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "هڪ چونڊيو ته جيئن ان کي آهستو ڪريو، سُر بدلايو يا ڪو حصو ورجايو."
 });

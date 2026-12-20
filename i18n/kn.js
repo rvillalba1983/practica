@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "ಶ್ರುತಿ ಬದಲಾವಣೆಯೊಂದಿಗೆ ಇದು ಕೇಳಿಸುವುದು",
 "El bordón de Afina sonará en": "Afina ದ ಶ್ರುತಿ ನಾದ ಕೇಳಿಸುವುದು",
 "Practicar con metrónomo": "ಮೆಟ್ರೋನೋಮ್‌ನೊಂದಿಗೆ ಅಭ್ಯಾಸ ಮಾಡಿ",
-"Queda medio minuto": "ಅರ್ಧ ನಿಮಿಷ ಉಳಿದಿದೆ"
+"Queda medio minuto": "ಅರ್ಧ ನಿಮಿಷ ಉಳಿದಿದೆ",
+"A Mis grabaciones": "ನನ್ನ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಗೆ",
+"Guardada en Mis grabaciones": "ನನ್ನ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+"Abrir de Mis grabaciones": "ನನ್ನ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಂದ ತೆರೆಯಿರಿ",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "ನಿಧಾನಗೊಳಿಸಲು, ಶ್ರುತಿ ಬದಲಿಸಲು ಅಥವಾ ಒಂದು ಭಾಗ ಪುನರಾವರ್ತಿಸಲು ಒಂದನ್ನು ಆರಿಸಿ."
 });

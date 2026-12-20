@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "सूर बदलल्यावर तो वाजतो",
 "El bordón de Afina sonará en": "Afina चा षड्ज नाद वाजेल",
 "Practicar con metrónomo": "मेट्रोनोमसह सराव करा",
-"Queda medio minuto": "अर्धा मिनिट बाकी"
+"Queda medio minuto": "अर्धा मिनिट बाकी",
+"A Mis grabaciones": "माझ्या रेकॉर्डिंगमध्ये",
+"Guardada en Mis grabaciones": "माझ्या रेकॉर्डिंगमध्ये जतन केले",
+"Abrir de Mis grabaciones": "माझ्या रेकॉर्डिंगमधून उघडा",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "हळू करण्यासाठी, सूर बदलण्यासाठी किंवा एखादा भाग पुन्हा वाजवण्यासाठी एक निवडा."
 });

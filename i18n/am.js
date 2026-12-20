@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "ከቁልፍ ለውጡ በኋላ የሚሰማው በ",
 "El bordón de Afina sonará en": "የAfina ቀጣይ ድምፅ የሚሰማው በ",
 "Practicar con metrónomo": "በሜትሮኖም ይለማመዱ",
-"Queda medio minuto": "ግማሽ ደቂቃ ቀርቷል"
+"Queda medio minuto": "ግማሽ ደቂቃ ቀርቷል",
+"A Mis grabaciones": "ወደ የእኔ ቀረጻዎች",
+"Guardada en Mis grabaciones": "በየእኔ ቀረጻዎች ውስጥ ተቀምጧል",
+"Abrir de Mis grabaciones": "ከየእኔ ቀረጻዎች ክፈት",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "ለማዘግየት፣ ቃናውን ለመቀየር ወይም ክፍልን ለመድገም አንዱን ይምረጡ።"
 });

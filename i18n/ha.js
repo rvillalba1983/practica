@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Tare da canjin murya yana kara a",
 "El bordón de Afina sonará en": "Ci gaba da sautin Afina zai kara a",
 "Practicar con metrónomo": "Yi atisaye da metronome",
-"Queda medio minuto": "Saura rabin minti"
+"Queda medio minuto": "Saura rabin minti",
+"A Mis grabaciones": "Zuwa Rikodina",
+"Guardada en Mis grabaciones": "An adana a Rikodina",
+"Abrir de Mis grabaciones": "Buɗe daga Rikodina",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Zaɓi ɗaya don rage gudunsa, canza sautinsa ko maimaita wani ɓangare."
 });

@@ -314,6 +314,37 @@
     poner(reg, buf, guardable);
   }
 
+  // Lito, 20-dic: abrir lo que hay en «Mis grabaciones» (lo grabado en un metrónomo, en Afina…) para frenarlo,
+  // cambiarle el tono o repetir un trozo. Se abre como un archivo WAV más y queda en Mis canciones.
+  async function elegirDeMis() {
+    const G = window.Grabacion;
+    const l = await G.biblioteca.lista().catch(() => []);
+    const d = document.createElement('dialog');
+    d.className = 'de-mis';
+    d.innerHTML = `<form method="dialog"><h2>🎧 ${tr('Mis grabaciones')}</h2>
+      <p class="nota">${tr('Elige una para frenarla, cambiarle el tono o repetir un trozo.')}</p>
+      <p class="nota vacia"${l.length ? ' hidden' : ''}>${tr('Aún no hay grabaciones.')}</p><ul></ul>
+      <button type="submit" class="boton">${tr('Cerrar')}</button></form>`;
+    const ul = d.querySelector('ul');
+    l.forEach(m => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'boton';
+      b.innerHTML = '<b dir="auto"></b><small translate="no"></small>';
+      b.querySelector('b').textContent = m.nombre;
+      b.querySelector('small').textContent = [m.app, G.mmss(m.seg)].filter(Boolean).join(' · ');
+      b.addEventListener('click', async () => {
+        d.close();
+        const t = await G.biblioteca.cargar(m.id); if (!t) return;
+        const wav = M.aWav([t.pcm], t.sr);
+        abrirArchivo(new File([wav], (m.nombre || tr('Grabación')).replace(/[\\/:*?"<>|]+/g, ' ') + '.wav', { type: 'audio/wav' }));
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    document.body.appendChild(d);
+    d.addEventListener('close', () => d.remove());
+    d.showModal();
+  }
+
   async function abrirGuardada(id) {
     const reg = await M.db.uno('canciones', id);
     if (!reg) return;
@@ -412,6 +443,7 @@
 <div class="abrir">
   <label class="boton grande primario"><input type="file" id="archivo" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.mp4,.webm" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3.5h16V16"/></svg><span>Abrir canción</span></label>
+  <button type="button" class="boton grande" id="deMis" hidden><span aria-hidden="true">🎧</span> <span>Abrir de Mis grabaciones</span></button>
   <p class="nota">MP3, M4A, WAV, OGG, FLAC o un vídeo. También puedes soltar el archivo aquí. No se sube: se queda en tu aparato.</p>
 </div>
 <p class="carga" id="carga" hidden></p>
@@ -511,6 +543,7 @@
       tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), bordon: $('bBordon')
     };
 
+    if (window.Grabacion) { $('deMis').hidden = false; $('deMis').addEventListener('click', () => { M.ctx(); elegirDeMis(); }); }
     $('archivo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; M.ctx(); abrirArchivo(f); });
     // soltar archivo en cualquier parte
     ['dragover', 'drop'].forEach(t => document.addEventListener(t, e => {

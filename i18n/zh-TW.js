@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "變調後的音為",
 "El bordón de Afina sonará en": "Afina 持續音將響起",
 "Practicar con metrónomo": "用節拍器練習",
-"Queda medio minuto": "還剩半分鐘"
+"Queda medio minuto": "還剩半分鐘",
+"A Mis grabaciones": "存到我的錄音",
+"Guardada en Mis grabaciones": "已存到我的錄音",
+"Abrir de Mis grabaciones": "從我的錄音開啟",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "選一段來放慢、變調或循環其中一部分。"
 });

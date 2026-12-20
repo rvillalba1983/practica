@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "キー変更後に鳴るキー",
 "El bordón de Afina sonará en": "Afinaのドローンが鳴る音",
 "Practicar con metrónomo": "メトロノームで練習",
-"Queda medio minuto": "残り30秒"
+"Queda medio minuto": "残り30秒",
+"A Mis grabaciones": "私の録音へ",
+"Guardada en Mis grabaciones": "私の録音に保存しました",
+"Abrir de Mis grabaciones": "私の録音から開く",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "1つ選んで、遅くしたり、キーを変えたり、一部を繰り返したりできます。"
 });

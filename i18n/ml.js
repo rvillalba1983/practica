@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "ശ്രുതി മാറ്റത്തോടെ ഇത് മുഴങ്ങുന്നത്",
 "El bordón de Afina sonará en": "Afina-യുടെ ശ്രുതിനാദം മുഴങ്ങുന്നത്",
 "Practicar con metrónomo": "മെട്രോനോമിനൊപ്പം പരിശീലിക്കുക",
-"Queda medio minuto": "അര മിനിറ്റ് ബാക്കി"
+"Queda medio minuto": "അര മിനിറ്റ് ബാക്കി",
+"A Mis grabaciones": "എന്റെ റെക്കോർഡിംഗുകളിലേക്ക്",
+"Guardada en Mis grabaciones": "എന്റെ റെക്കോർഡിംഗുകളിൽ സേവ് ചെയ്തു",
+"Abrir de Mis grabaciones": "എന്റെ റെക്കോർഡിംഗുകളിൽ നിന്ന് തുറക്കുക",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "വേഗം കുറയ്ക്കാനോ ശ്രുതി മാറ്റാനോ ഒരു ഭാഗം ആവർത്തിക്കാനോ ഒന്ന് തിരഞ്ഞെടുക്കുക."
 });

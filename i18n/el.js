@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Με την αλλαγή τόνου ακούγεται σε",
 "El bordón de Afina sonará en": "Ο ισοκράτης του Afina θα ακουστεί σε",
 "Practicar con metrónomo": "Εξάσκηση με μετρονόμο",
-"Queda medio minuto": "Μένει μισό λεπτό"
+"Queda medio minuto": "Μένει μισό λεπτό",
+"A Mis grabaciones": "Στις Ηχογραφήσεις μου",
+"Guardada en Mis grabaciones": "Αποθηκεύτηκε στις Ηχογραφήσεις μου",
+"Abrir de Mis grabaciones": "Άνοιγμα από τις Ηχογραφήσεις μου",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Διάλεξε μία για να την επιβραδύνεις, να αλλάξεις τόνο ή να επαναλάβεις ένα κομμάτι."
 });

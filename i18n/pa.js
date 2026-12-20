@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "ਸੁਰ ਬਦਲਣ ਨਾਲ ਇਹ ਵੱਜਦਾ ਹੈ",
 "El bordón de Afina sonará en": "Afina ਦਾ ਡਰੋਨ ਵੱਜੇਗਾ",
 "Practicar con metrónomo": "ਮੈਟਰੋਨੋਮ ਨਾਲ ਅਭਿਆਸ ਕਰੋ",
-"Queda medio minuto": "ਅੱਧਾ ਮਿੰਟ ਬਾਕੀ ਹੈ"
+"Queda medio minuto": "ਅੱਧਾ ਮਿੰਟ ਬਾਕੀ ਹੈ",
+"A Mis grabaciones": "ਮੇਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਵਿੱਚ",
+"Guardada en Mis grabaciones": "ਮੇਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਵਿੱਚ ਸੰਭਾਲਿਆ",
+"Abrir de Mis grabaciones": "ਮੇਰੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਤੋਂ ਖੋਲ੍ਹੋ",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "ਹੌਲੀ ਕਰਨ, ਸੁਰ ਬਦਲਣ ਜਾਂ ਕੋਈ ਹਿੱਸਾ ਦੁਹਰਾਉਣ ਲਈ ਇੱਕ ਚੁਣੋ।"
 });

@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Baada ya kubadilisha ufunguo inasikika katika",
 "El bordón de Afina sonará en": "Sauti endelevu ya Afina itasikika katika",
 "Practicar con metrónomo": "Fanya mazoezi na metronomu",
-"Queda medio minuto": "Imebaki nusu dakika"
+"Queda medio minuto": "Imebaki nusu dakika",
+"A Mis grabaciones": "Kwenye Rekodi zangu",
+"Guardada en Mis grabaciones": "Imehifadhiwa kwenye Rekodi zangu",
+"Abrir de Mis grabaciones": "Fungua kutoka Rekodi zangu",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Chagua moja ili kuipunguza kasi, kubadilisha ufunguo au kurudia sehemu."
 });

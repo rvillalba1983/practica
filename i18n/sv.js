@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Med tonartsbytet låter den i",
 "El bordón de Afina sonará en": "Bordunen i Afina kommer att låta i",
 "Practicar con metrónomo": "Öva med metronom",
-"Queda medio minuto": "En halv minut kvar"
+"Queda medio minuto": "En halv minut kvar",
+"A Mis grabaciones": "Till Mina inspelningar",
+"Guardada en Mis grabaciones": "Sparad i Mina inspelningar",
+"Abrir de Mis grabaciones": "Öppna från Mina inspelningar",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Välj en för att sakta ner den, byta tonart eller upprepa en del."
 });

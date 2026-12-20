@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "با تغییر گام صدا می‌دهد در",
 "El bordón de Afina sonará en": "صدای پایه Afina به صدا درمی‌آید در",
 "Practicar con metrónomo": "تمرین با مترونوم",
-"Queda medio minuto": "نیم دقیقه مانده"
+"Queda medio minuto": "نیم دقیقه مانده",
+"A Mis grabaciones": "به ضبط‌های من",
+"Guardada en Mis grabaciones": "در ضبط‌های من ذخیره شد",
+"Abrir de Mis grabaciones": "باز کردن از ضبط‌های من",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "یکی را برای آهسته کردن، تغییر گام یا تکرار یک تکه انتخاب کن."
 });

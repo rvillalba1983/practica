@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Site na mgbanwe ụda ọ na-ada na",
 "El bordón de Afina sonará en": "Drone Afina ga-ada na",
 "Practicar con metrónomo": "Mee omume na metronome",
-"Queda medio minuto": "Ọkara nkeji fọdụrụ"
+"Queda medio minuto": "Ọkara nkeji fọdụrụ",
+"A Mis grabaciones": "Gaa na Ndekọ m",
+"Guardada en Mis grabaciones": "Edebere na Ndekọ m",
+"Abrir de Mis grabaciones": "Mepee site na Ndekọ m",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Họrọ otu iji mee ka ọ jee nwayọ, gbanwee ụda ya ma ọ bụ megharịa otu akụkụ."
 });

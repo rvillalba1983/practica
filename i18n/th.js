@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "เมื่อเปลี่ยนคีย์แล้วจะเป็นเสียง",
 "El bordón de Afina sonará en": "เสียงโดรนของ Afina จะเป็นเสียง",
 "Practicar con metrónomo": "ฝึกกับเมโทรนอม",
-"Queda medio minuto": "เหลืออีกครึ่งนาที"
+"Queda medio minuto": "เหลืออีกครึ่งนาที",
+"A Mis grabaciones": "ไปที่ไฟล์บันทึกของฉัน",
+"Guardada en Mis grabaciones": "บันทึกไว้ในไฟล์บันทึกของฉันแล้ว",
+"Abrir de Mis grabaciones": "เปิดจากไฟล์บันทึกของฉัน",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "เลือกหนึ่งรายการเพื่อทำให้ช้าลง เปลี่ยนคีย์ หรือเล่นวนบางท่อน"
 });

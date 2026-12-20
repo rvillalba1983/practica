@@ -122,5 +122,9 @@ I18N.add({
 "Con el cambio de tono suena en": "Cu schimbarea de ton sună în",
 "El bordón de Afina sonará en": "Burdonul din Afina va suna în",
 "Practicar con metrónomo": "Exersează cu metronomul",
-"Queda medio minuto": "A mai rămas jumătate de minut"
+"Queda medio minuto": "A mai rămas jumătate de minut",
+"A Mis grabaciones": "În Înregistrările mele",
+"Guardada en Mis grabaciones": "Salvată în Înregistrările mele",
+"Abrir de Mis grabaciones": "Deschide din Înregistrările mele",
+"Elige una para frenarla, cambiarle el tono o repetir un trozo.": "Alege una ca s-o încetinești, să-i schimbi tonalitatea sau să repeți o bucată."
 });
