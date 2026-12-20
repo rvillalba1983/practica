@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Uweke na uupeleke kwenye sauti endelevu ya Afina ili kuimba au kupasha sauti katika ufunguo huo.",
 "Con el cambio de tono suena en": "Baada ya kubadilisha ufunguo inasikika katika",
 "El bordón de Afina sonará en": "Sauti endelevu ya Afina itasikika katika",
-"Practicar con metrónomo": "Fanya mazoezi na metronomu"
+"Practicar con metrónomo": "Fanya mazoezi na metronomu",
+"Queda medio minuto": "Imebaki nusu dakika"
 });

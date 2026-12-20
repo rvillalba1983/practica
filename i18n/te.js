@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "దాన్ని సెట్ చేసి, ఆ శ్రుతిలో పాడటానికి లేదా సాధన చేయడానికి Afina శ్రుతి నాదానికి తీసుకెళ్లండి.",
 "Con el cambio de tono suena en": "శ్రుతి మార్పుతో ఇది వినిపించేది",
 "El bordón de Afina sonará en": "Afina శ్రుతి నాదం వినిపించేది",
-"Practicar con metrónomo": "మెట్రోనోమ్‌తో సాధన చేయండి"
+"Practicar con metrónomo": "మెట్రోనోమ్‌తో సాధన చేయండి",
+"Queda medio minuto": "ఇంకా అర నిమిషం ఉంది"
 });

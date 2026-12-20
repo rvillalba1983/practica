@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Setează-o și du-o la burdonul din Afina ca să cânți sau să te încălzești în acea tonalitate.",
 "Con el cambio de tono suena en": "Cu schimbarea de ton sună în",
 "El bordón de Afina sonará en": "Burdonul din Afina va suna în",
-"Practicar con metrónomo": "Exersează cu metronomul"
+"Practicar con metrónomo": "Exersează cu metronomul",
+"Queda medio minuto": "A mai rămas jumătate de minut"
 });

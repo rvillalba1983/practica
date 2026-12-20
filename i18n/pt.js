@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Defina-o e leve-o ao bordão do Afina para cantar ou aquecer nesse tom.",
 "Con el cambio de tono suena en": "Com a mudança de tom soa em",
 "El bordón de Afina sonará en": "O bordão do Afina vai soar em",
-"Practicar con metrónomo": "Praticar com metrônomo"
+"Practicar con metrónomo": "Praticar com metrônomo",
+"Queda medio minuto": "Falta meio minuto"
 });

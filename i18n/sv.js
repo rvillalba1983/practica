@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Välj den och ta den till bordunen i Afina för att sjunga eller värma upp i den tonarten.",
 "Con el cambio de tono suena en": "Med tonartsbytet låter den i",
 "El bordón de Afina sonará en": "Bordunen i Afina kommer att låta i",
-"Practicar con metrónomo": "Öva med metronom"
+"Practicar con metrónomo": "Öva med metronom",
+"Queda medio minuto": "En halv minut kvar"
 });

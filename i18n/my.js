@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "သတ်မှတ်ပြီး ထိုအသံဖြင့် သီဆိုရန် သို့မဟုတ် လေ့ကျင့်ရန် Afina ဒရုန်းသံသို့ ယူသွားပါ။",
 "Con el cambio de tono suena en": "အသံပြောင်းပြီးနောက် မြည်သည့်အသံ",
 "El bordón de Afina sonará en": "Afina ဒရုန်းသံ မြည်မည့်အသံ",
-"Practicar con metrónomo": "မက်ထရိုနုမ်းနှင့် လေ့ကျင့်ရန်"
+"Practicar con metrónomo": "မက်ထရိုနုမ်းနှင့် လေ့ကျင့်ရန်",
+"Queda medio minuto": "စက္ကန့် ၃၀ ကျန်သည်"
 });

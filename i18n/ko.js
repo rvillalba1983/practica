@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "키를 정하고 Afina 드론으로 보내 그 키로 노래하거나 워밍업하세요.",
 "Con el cambio de tono suena en": "키 변경 후 울리는 음",
 "El bordón de Afina sonará en": "Afina 드론이 울릴 음",
-"Practicar con metrónomo": "메트로놈으로 연습하기"
+"Practicar con metrónomo": "메트로놈으로 연습하기",
+"Queda medio minuto": "30초 남았습니다"
 });

@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Aseta se ja vie se Afinan burdoniin laulaaksesi tai lämmitelläksesi siinä sävellajissa.",
 "Con el cambio de tono suena en": "Sävellajin muutoksen jälkeen soi",
 "El bordón de Afina sonará en": "Afinan burdoni soi",
-"Practicar con metrónomo": "Harjoittele metronomin kanssa"
+"Practicar con metrónomo": "Harjoittele metronomin kanssa",
+"Queda medio minuto": "Puoli minuuttia jäljellä"
 });

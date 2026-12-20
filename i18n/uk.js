@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Задайте її та передайте в бурдон Afina, щоб співати чи розспівуватися в цій тональності.",
 "Con el cambio de tono suena en": "Після зміни тональності звучить у",
 "El bordón de Afina sonará en": "Бурдон Afina звучатиме в",
-"Practicar con metrónomo": "Займатися з метрономом"
+"Practicar con metrónomo": "Займатися з метрономом",
+"Queda medio minuto": "Залишилося пів хвилини"
 });

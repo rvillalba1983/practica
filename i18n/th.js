@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "ตั้งคีย์แล้วส่งไปที่เสียงโดรนของ Afina เพื่อร้องหรือวอร์มเสียงในคีย์นั้น",
 "Con el cambio de tono suena en": "เมื่อเปลี่ยนคีย์แล้วจะเป็นเสียง",
 "El bordón de Afina sonará en": "เสียงโดรนของ Afina จะเป็นเสียง",
-"Practicar con metrónomo": "ฝึกกับเมโทรนอม"
+"Practicar con metrónomo": "ฝึกกับเมโทรนอม",
+"Queda medio minuto": "เหลืออีกครึ่งนาที"
 });

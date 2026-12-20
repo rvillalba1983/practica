@@ -11,6 +11,7 @@
  */
 (function () {
   'use strict';
+  const MAX = 600;   // 10 minutos por toma (Lito, 20-dic)
   const M = window.Musica, P = window.Practica;
   const tr = t => (window.I18N && t ? I18N.t(t) : t);
 
@@ -178,11 +179,13 @@ registerProcessor('practica-captura', PracticaCaptura);`;
       an.getFloatTimeDomainData(datos);
       let pk = 0; for (let i = 0; i < datos.length; i++) pk = Math.max(pk, Math.abs(datos[i]));
       ui.nivel.style.setProperty('--nivel', Math.min(1, Math.sqrt(pk) * 1.1).toFixed(3));
-      ui.crono.textContent = M.tiempo((performance.now() - grabando.inicio) / 1000);
+      const seg = (performance.now() - grabando.inicio) / 1000;
+      ui.crono.textContent = M.tiempo(seg) + ' / 10:00';
+      if (!grabando.queda && seg >= MAX - 30) { grabando.queda = true; M.aviso(tr('Queda medio minuto')); }
       medidor = requestAnimationFrame(pintar);
     };
     pintar();
-    reloj = setTimeout(() => { if (grabando) { M.aviso(tr('Máximo 10 minutos por toma')); parar(); } }, 10 * 60 * 1000);
+    reloj = setTimeout(() => { if (grabando) { M.aviso(tr('Máximo 10 minutos por toma')); parar(); } }, MAX * 1000);
   }
 
   async function parar() {
@@ -344,6 +347,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     <div class="nivel" id="nivel" aria-hidden="true"><i></i></div>
     <span class="crono" id="crono" translate="no">0:00.0</span>
   </div>
+  <p class="nota">Máximo 10 minutos por toma</p>
   <p class="nota">Empieza a sonar la canción desde donde esté (o desde A si repites un trozo) y se graba a la vez lo que toques o cantes.</p>
   <label class="si"><input type="checkbox" id="oirme"> <span>Oírme mientras grabo (solo con auriculares)</span></label>
 

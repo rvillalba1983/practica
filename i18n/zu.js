@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Wusethe bese uwuyisa kumsindo oqhubekayo we-Afina ukuze ucule noma ufudumeze izwi kulowo khiye.",
 "Con el cambio de tono suena en": "Ngokushintsha ukhiye izwakala ku",
 "El bordón de Afina sonará en": "Umsindo oqhubekayo we-Afina uzozwakala ku",
-"Practicar con metrónomo": "Zijwayeze ngemethronomu"
+"Practicar con metrónomo": "Zijwayeze ngemethronomu",
+"Queda medio minuto": "Kusele uhhafu womzuzu"
 });

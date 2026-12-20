@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Đặt giọng rồi mang sang âm nền của Afina để hát hoặc khởi động ở giọng đó.",
 "Con el cambio de tono suena en": "Khi đổi giọng, bài hát ở",
 "El bordón de Afina sonará en": "Âm nền của Afina sẽ vang ở",
-"Practicar con metrónomo": "Luyện tập với máy đếm nhịp"
+"Practicar con metrónomo": "Luyện tập với máy đếm nhịp",
+"Queda medio minuto": "Còn nửa phút"
 });

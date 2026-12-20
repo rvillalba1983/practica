@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Markatu eta eraman Afinaren burdoira tonu horretan abesteko edo berotzeko.",
 "Con el cambio de tono suena en": "Tonu aldaketarekin honela entzuten da",
 "El bordón de Afina sonará en": "Afinaren burdoiak honela joko du",
-"Practicar con metrónomo": "Metronomoarekin landu"
+"Practicar con metrónomo": "Metronomoarekin landu",
+"Queda medio minuto": "Minutu erdi falta da"
 });

@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "तो निवडा आणि त्या सुरात गाण्यासाठी किंवा सरावासाठी Afina च्या षड्ज नादाकडे न्या.",
 "Con el cambio de tono suena en": "सूर बदलल्यावर तो वाजतो",
 "El bordón de Afina sonará en": "Afina चा षड्ज नाद वाजेल",
-"Practicar con metrónomo": "मेट्रोनोमसह सराव करा"
+"Practicar con metrónomo": "मेट्रोनोमसह सराव करा",
+"Queda medio minuto": "अर्धा मिनिट बाकी"
 });

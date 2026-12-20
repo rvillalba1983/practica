@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "קבעו אותו וקחו אותו לצליל המתמשך של Afina כדי לשיר או להתחמם בסולם הזה.",
 "Con el cambio de tono suena en": "אחרי שינוי הטון הוא נשמע ב",
 "El bordón de Afina sonará en": "הצליל המתמשך של Afina יישמע ב",
-"Practicar con metrónomo": "תרגול עם מטרונום"
+"Practicar con metrónomo": "תרגול עם מטרונום",
+"Queda medio minuto": "נשארה חצי דקה"
 });

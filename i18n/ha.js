@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "Saita shi ka kai shi ga ci gaba da sautin Afina don rera ko ɗumama murya a wannan muryar.",
 "Con el cambio de tono suena en": "Tare da canjin murya yana kara a",
 "El bordón de Afina sonará en": "Ci gaba da sautin Afina zai kara a",
-"Practicar con metrónomo": "Yi atisaye da metronome"
+"Practicar con metrónomo": "Yi atisaye da metronome",
+"Queda medio minuto": "Saura rabin minti"
 });

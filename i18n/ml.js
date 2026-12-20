@@ -121,5 +121,6 @@ I18N.add({
 "Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.": "അത് സജ്ജമാക്കി ആ ശ്രുതിയിൽ പാടാനോ വാം അപ്പ് ചെയ്യാനോ Afina-യുടെ ശ്രുതിനാദത്തിലേക്ക് കൊണ്ടുപോകൂ.",
 "Con el cambio de tono suena en": "ശ്രുതി മാറ്റത്തോടെ ഇത് മുഴങ്ങുന്നത്",
 "El bordón de Afina sonará en": "Afina-യുടെ ശ്രുതിനാദം മുഴങ്ങുന്നത്",
-"Practicar con metrónomo": "മെട്രോനോമിനൊപ്പം പരിശീലിക്കുക"
+"Practicar con metrónomo": "മെട്രോനോമിനൊപ്പം പരിശീലിക്കുക",
+"Queda medio minuto": "അര മിനിറ്റ് ബാക്കി"
 });
