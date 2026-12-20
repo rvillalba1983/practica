@@ -1,0 +1,6 @@
+# El instalador añade más ecosistemas (npm, maven, gradle, pip) si los detecta.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}

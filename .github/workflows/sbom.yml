@@ -1,0 +1,18 @@
+# SBOM en formato SPDX con Syft (Anchore).
+name: SBOM
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+  workflow_call:
+permissions: {contents: read}
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: sbom.spdx.json
+          artifact-name: sbom.spdx.json

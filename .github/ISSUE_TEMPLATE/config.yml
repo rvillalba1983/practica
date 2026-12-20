@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Vulnerabilidad de seguridad
+    url: ../../security/advisories/new
+    about: Informa en privado, no en una incidencia pública.

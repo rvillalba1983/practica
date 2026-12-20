@@ -1,0 +1,35 @@
+# Prepara una release como BORRADOR. Publicarla es una acción manual del titular
+# (ver RELEASE_POLICY.md). Nunca publica por sí sola.
+name: Preparar release
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: 'Versión SemVer, p. ej. 1.0.0', required: true}
+permissions: {contents: write}
+jobs:
+  borrador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar CHANGELOG
+        run: grep -q "## \[${{ inputs.version }}\]" CHANGELOG.md || { echo "Falta la entrada [${{ inputs.version }}] en CHANGELOG.md"; exit 1; }
+      - name: Auditoría (sin CRÍTICOS)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json -o /tmp/spdx.json
+          f=.opensource-kit/audit-project.sh; [ -f $f ] || { curl -fsSL https://raw.githubusercontent.com/rvillalba1983/musica-comun/main/opensource/scripts/audit-project.sh -o /tmp/a.sh; f=/tmp/a.sh; }
+          SPDX_JSON=/tmp/spdx.json bash $f . > informe-auditoria.md
+      - uses: anchore/sbom-action@v0
+        with: {path: ., format: spdx-json, output-file: sbom.spdx.json, upload-artifact: false}
+      - name: Notas desde el CHANGELOG
+        run: awk -v v="## [${{ inputs.version }}]" 'index($0,v)==1{p=1;next} /^## \[/{p=0} p' CHANGELOG.md > notas.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: v${{ inputs.version }}
+          body_path: notas.md
+          draft: true
+          files: |
+            sbom.spdx.json
+            informe-auditoria.md
+            LICENSE
+            THIRD-PARTY-NOTICES.md
