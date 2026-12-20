@@ -19,6 +19,6 @@ jobs:
         run: curl -fsSL https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json -o /tmp/spdx.json
       - name: Auditoría
         run: SPDX_JSON=/tmp/spdx.json bash /tmp/audit.sh . > informe-auditoria.md; s=$?; cat informe-auditoria.md >> "$GITHUB_STEP_SUMMARY"; exit $s
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: {name: informe-auditoria, path: informe-auditoria.md}
