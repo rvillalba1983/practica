@@ -553,6 +553,12 @@
     }));
     // abrir con… (PWA instalada en el ordenador)
     if ('launchQueue' in window) window.launchQueue.setConsumer(async p => { if (p.files && p.files[0]) abrirArchivo(await p.files[0].getFile()); });
+    // Lito, 20-dic: audio compartido desde WhatsApp u otra app (Android, app instalada; recibir.js ya lo dejó
+    // en Mis grabaciones): se abre también aquí, en el reproductor.
+    if (window.Recibir) window.Recibir.alRecibir(r => {
+      abrirArchivo(r.file);
+      const s = document.getElementById('h-reproductor'); if (s) s.scrollIntoView({ behavior: 'smooth' });
+    });
 
     ui.tocar.addEventListener('click', P.alternar);
     $('bInicio').addEventListener('click', () => P.ir(E.bucle && E.a != null ? E.a : 0));
