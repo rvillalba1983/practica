@@ -10,7 +10,7 @@ jobs:
   secretos:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: {fetch-depth: 0}
       - name: Gitleaks (historial completo)
         run: |
@@ -21,7 +21,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/dependency-review-action@v4
         with: {fail-on-severity: high}
         continue-on-error: true   # necesita el «dependency graph» activado; sin él solo avisa
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs: {langs: '${{ steps.l.outputs.langs }}'}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: l
         run: |
           l=()
@@ -46,7 +46,7 @@ jobs:
       fail-fast: false
       matrix: {lang: '${{ fromJSON(needs.detectar.outputs.langs) }}'}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v3
         with: {languages: '${{ matrix.lang }}', build-mode: none}
       - uses: github/codeql-action/analyze@v3
