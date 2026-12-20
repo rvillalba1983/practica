@@ -18,3 +18,7 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)
 y abrir `http://localhost:8765/practica/`.
+
+## Configuración
+
+Pages y lo demás que se configura fuera del código: [docs/CONFIGURACION.md](docs/CONFIGURACION.md).
