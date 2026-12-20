@@ -1,0 +1,24 @@
+# LICENSE presente, identificadores SPDX válidos, licencias de dependencias y
+# recursos de terceros. Ejecuta scripts/audit-project.sh y publica el informe.
+name: Licencias
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtener el auditor del kit
+        run: |
+          if [ -f .opensource-kit/audit-project.sh ]; then cp .opensource-kit/audit-project.sh /tmp/audit.sh
+          else curl -fsSL https://raw.githubusercontent.com/rvillalba1983/musica-comun/main/opensource/scripts/audit-project.sh -o /tmp/audit.sh; fi
+      - name: Lista oficial de licencias SPDX
+        run: curl -fsSL https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json -o /tmp/spdx.json
+      - name: Auditoría
+        run: SPDX_JSON=/tmp/spdx.json bash /tmp/audit.sh . > informe-auditoria.md; s=$?; cat informe-auditoria.md >> "$GITHUB_STEP_SUMMARY"; exit $s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: informe-auditoria, path: informe-auditoria.md}

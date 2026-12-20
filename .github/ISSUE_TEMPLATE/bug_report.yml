@@ -1,0 +1,18 @@
+name: Error
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes: {label: Qué ocurre, description: Y qué esperabas que ocurriera}
+    validations: {required: true}
+  - type: textarea
+    id: pasos
+    attributes: {label: Pasos para reproducirlo}
+    validations: {required: true}
+  - type: input
+    id: entorno
+    attributes: {label: Dispositivo, sistema y navegador/versión}
+  - type: textarea
+    id: extra
+    attributes: {label: Capturas o registros, description: Sin datos personales ni claves}

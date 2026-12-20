@@ -1,0 +1,55 @@
+# Compilación y tests. Detecta la tecnología en cada ejecución, así sirve igual
+# para una web estática, Node/TypeScript/Angular, Java/Spring, Python o Godot.
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detectar tecnología
+        id: tec
+        run: |
+          t=""
+          [ -f package.json ] && t="$t node"
+          { [ -f pom.xml ] || [ -f mvnw ]; } && t="$t maven"
+          { [ -f build.gradle ] || [ -f build.gradle.kts ]; } && t="$t gradle"
+          { [ -f pyproject.toml ] || [ -f requirements.txt ] || [ -f setup.py ]; } && t="$t python"
+          [ -f project.godot ] && t="$t godot"
+          [ -z "$t" ] && t="static"
+          echo "tec=$t" >> "$GITHUB_OUTPUT"; echo "Tecnología: $t" >> "$GITHUB_STEP_SUMMARY"
+      - name: Web estática (sintaxis JS y JSON)
+        if: contains(steps.tec.outputs.tec, 'static') || contains(steps.tec.outputs.tec, 'node')
+        run: |
+          fallos=0
+          while IFS= read -r -d '' f; do node --check "$f" || fallos=1; done < <(find . -path ./node_modules -prune -o -path ./.git -prune -o -name '*.js' -print0)
+          while IFS= read -r -d '' f; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "$f" || { echo "JSON inválido: $f"; fallos=1; }; done < <(find . -path ./node_modules -prune -o -path ./.git -prune -o \( -name '*.json' -o -name '*.webmanifest' \) -print0)
+          exit $fallos
+      - name: Node (instalar, compilar, test)
+        if: contains(steps.tec.outputs.tec, 'node')
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          npm run build --if-present
+          npm test --if-present
+      - name: Maven
+        if: contains(steps.tec.outputs.tec, 'maven')
+        run: if [ -x mvnw ]; then ./mvnw -B verify; else mvn -B verify; fi
+      - name: Gradle
+        if: contains(steps.tec.outputs.tec, 'gradle')
+        run: if [ -x gradlew ]; then ./gradlew build; else gradle build; fi
+      - name: Python
+        if: contains(steps.tec.outputs.tec, 'python')
+        run: |
+          python -m pip install --upgrade pip
+          [ -f requirements.txt ] && pip install -r requirements.txt
+          [ -f pyproject.toml ] && pip install -e . || true
+          python -m compileall -q .
+          if ls tests test 2>/dev/null | grep -q .; then pip install pytest && pytest; fi
+      - name: Godot
+        if: contains(steps.tec.outputs.tec, 'godot')
+        run: |
+          echo "Godot detectado: añade aquí la exportación/headless tests de tu proyecto (ver docs/INSTALLATION.md)." >> "$GITHUB_STEP_SUMMARY"

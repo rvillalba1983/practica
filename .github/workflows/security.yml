@@ -1,0 +1,52 @@
+# Secretos (Gitleaks), dependencias vulnerables (Dependency Review) y CodeQL.
+name: Seguridad
+on:
+  push: {branches: [main]}
+  pull_request:
+  schedule: [{cron: '17 5 * * 1'}]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  secretos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Gitleaks (historial completo)
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 \
+            git /repo --redact --no-banner -v --exit-code 1 \
+            $( [ -f .gitleaks.toml ] && echo "--config /repo/.gitleaks.toml" )
+  dependencias:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with: {fail-on-severity: high}
+        continue-on-error: true   # necesita el «dependency graph» activado; sin él solo avisa
+  detectar:
+    runs-on: ubuntu-latest
+    outputs: {langs: '${{ steps.l.outputs.langs }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          l=()
+          git ls-files | grep -qE '\.(js|mjs|ts|tsx|jsx)$' && l+=('"javascript-typescript"')
+          git ls-files | grep -qE '\.py$' && l+=('"python"')
+          git ls-files | grep -qE '\.(java|kt)$' && l+=('"java-kotlin"')
+          echo "langs=[$(IFS=,; echo "${l[*]}")]" >> "$GITHUB_OUTPUT"
+  codeql:
+    needs: detectar
+    if: needs.detectar.outputs.langs != '[]'
+    runs-on: ubuntu-latest
+    permissions: {contents: read, security-events: write}
+    strategy:
+      fail-fast: false
+      matrix: {lang: '${{ fromJSON(needs.detectar.outputs.langs) }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with: {languages: '${{ matrix.lang }}', build-mode: none}
+      - uses: github/codeql-action/analyze@v3

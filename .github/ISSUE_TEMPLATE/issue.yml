@@ -1,0 +1,7 @@
+name: Incidencia general
+description: Duda, documentación u otra cosa
+body:
+  - type: textarea
+    id: texto
+    attributes: {label: Cuéntanos}
+    validations: {required: true}

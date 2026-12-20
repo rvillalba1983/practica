@@ -22,3 +22,12 @@ y abrir `http://localhost:8765/practica/`.
 ## Configuración
 
 Pages y lo demás que se configura fuera del código: [docs/CONFIGURACION.md](docs/CONFIGURACION.md).
+
+## Licencia
+
+El código propio de este proyecto se publica bajo la **BSD Zero Clause License
+(0BSD)**: puedes usarlo, copiarlo, modificarlo, venderlo e incluirlo en productos
+cerrados sin pedir permiso, sin pagar y sin tener que citar al autor. Ver [LICENSE](LICENSE).
+
+Las dependencias y recursos de terceros (tipografías, sonidos, librerías, voces…)
+**mantienen su propia licencia**: ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
