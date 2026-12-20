@@ -6,6 +6,8 @@
  * que las dos pistas salen muestra a muestra en el mismo reloj. Solo falta descontar lo que tarda el
  * sonido en salir por el altavoz y volver por el micrófono: se estima con lo que dice el navegador y se
  * puede medir de verdad con «Medir el retraso» (suena un clic y se busca en lo que entra por el micro).
+ * Además, al parar, si el micro oyó la canción por el altavoz, el retraso se mide en la propia toma
+ * (Grabacion.alinear, común a todas las apps) y se recuerda para este aparato.
  * Las tomas se guardan en IndexedDB del aparato como WAV (la tuya en mono, la canción en estéreo) y se
  * pueden escuchar juntas, con balance, y descargar (tu toma sola o la mezcla).
  */
@@ -91,11 +93,17 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     try { const st = flujo.getAudioTracks()[0].getSettings(); if (st.latency) s += st.latency; } catch (e) {}
     return s;
   }
-  function retraso(flujo) {
+  // sin el ajuste a mano: lo último medido en este aparato (aquí, en una toma o en cualquier app; común,
+  // corregido si cambia la salida), si no lo medido aquí antes, si no lo que dice el navegador
+  const medidoComun = () => { const G = window.Grabacion; const r = G && G.ajustes && G.ajustes.get().retraso; return r && r.ms > 0 ? r : null; };
+  function retrasoBase(flujo) {
+    if (medidoComun() && Grabacion.retrasoPrevisto) return Grabacion.retrasoPrevisto(M.ctx());
     const medido = M.ajustes.get('retrasoMedido', null);
-    const base = medido != null ? medido : retrasoEstimado(flujo);
-    return Math.max(0, base + M.ajustes.get('retrasoAjuste', 0) / 1000);
+    return medido != null ? medido : retrasoEstimado(flujo);
   }
+  const ajusteMano = () => M.ajustes.get('retrasoAjuste', 0) / 1000;
+  // 20-dic: el retraso ya se mide solo en cada toma; el ajuste a mano de antes sobraría: a 0 una vez
+  if (M.ajustes.get('retrasoV', 0) < 2) { M.ajustes.set('retrasoAjuste', 0); M.ajustes.set('retrasoV', 2); }
 
   // Mide el retraso de ida y vuelta: 6 clics por el altavoz, se buscan en el micrófono
   async function medir() {
@@ -140,6 +148,8 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     const med = res[Math.floor(res.length / 2)];
     M.ajustes.set('retrasoMedido', med);
     M.ajustes.set('retrasoAjuste', 0);
+    // vale para todas las apps de este aparato (metrónomos, Afina, Directo…)
+    if (window.Grabacion && Grabacion.ajustes) Grabacion.ajustes.set({ retraso: { ms: Math.round(med * 10000) / 10, salidaMs: Math.round(((ctx.outputLatency || 0) + (ctx.baseLatency || 0)) * 10000) / 10 } });
     ui.ajuste.value = 0; pintarAjuste();
     pintarRetraso();
     M.aviso(tr('Retraso medido') + ': ' + Math.round(med * 1000) + ' ms');
@@ -168,7 +178,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     // nivel del micro
     const an = ctx.createAnalyser(); an.fftSize = 1024; c.mic.connect(an);
     const datos = new Float32Array(an.fftSize);
-    grabando = { c, flujo, eco, an, inicio: performance.now(), conCancion, desde: P.estado.pos, rate: P.estado.rate, semis: P.estado.semis, lat: retraso(flujo) };
+    grabando = { c, flujo, eco, an, inicio: performance.now(), conCancion, desde: P.estado.pos, rate: P.estado.rate, semis: P.estado.semis, lat: retrasoBase(flujo) };
     if (conCancion) await P.tocar();
     M.despierto(true);
     ui.grabar.classList.add('rojo');
@@ -202,8 +212,19 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     ui.zona.classList.remove('grabando');
     ui.nivel.style.setProperty('--nivel', 0);
     if (r.mic.length < r.sr * 0.3) { M.aviso(tr('Toma demasiado corta')); return; }
-    // alinear: lo que entra por el micro llega «lat» segundos después de la canción que se oía
-    const lat = Math.min(r.mic.length - 1, Math.round(g.lat * r.sr));
+    // alinear: lo que entra por el micro llega «lat» segundos después de la canción que se oía.
+    // Si el micro oyó la canción por el altavoz, se mide en la propia toma (lo más fiable).
+    let latSeg = g.lat;
+    if (g.conCancion && window.Grabacion && Grabacion.alinear) {
+      const fuente = new Float32Array(r.l.length);
+      for (let i = 0; i < fuente.length; i++) fuente[i] = (r.l[i] + r.r[i]) / 2;
+      const t = { sr: r.sr, fuente, mic: r.mic, latencia: g.lat, salida: (M.ctx().outputLatency || 0) + (M.ctx().baseLatency || 0) };
+      if (await Grabacion.alinear(t)) {
+        latSeg = t.latencia;
+        pintarRetraso();   // alinear la recuerda como la de este aparato
+      }
+    }
+    const lat = Math.min(r.mic.length - 1, Math.max(0, Math.round((latSeg + ajusteMano()) * r.sr)));
     const n = r.mic.length - lat;
     const mic = r.mic.slice(lat, lat + n);
     // subir la toma hasta casi el máximo (los micros sin control de ganancia graban flojo)
@@ -348,7 +369,8 @@ registerProcessor('practica-captura', PracticaCaptura);`;
   // ---------- interfaz ----------
   let ui = {};
   function pintarRetraso() {
-    const medido = M.ajustes.get('retrasoMedido', null);
+    const c = medidoComun();
+    const medido = c ? c.ms / 1000 : M.ajustes.get('retrasoMedido', null);
     ui.retrasoTxt.textContent = medido != null
       ? tr('Retraso medido') + ': ' + Math.round(medido * 1000) + ' ms'
       : tr('Retraso sin medir: se usa lo que dice el navegador.');
