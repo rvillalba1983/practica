@@ -622,8 +622,12 @@
     document.addEventListener('keydown', teclas);
     listar().then(n => {
       // al volver, la última canción queda preparada (sin sonar)
+      // Directo manda ?cancion=<id>: abre esa canción en lugar de la última (si ya no está, la última)
+      let pedida = null;
+      try { pedida = new URLSearchParams(location.search).get('cancion'); if (pedida) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
       const ult = M.ajustes.get('ultima', null);
-      if (ult && n) abrirGuardada(ult).catch(() => {});
+      if (pedida && n) abrirGuardada(pedida).then(() => { if (!P.cancion || P.cancion.id !== pedida) return abrirGuardada(ult); }).catch(() => {});
+      else if (ult && n) abrirGuardada(ult).catch(() => {});
     });
   }
 
