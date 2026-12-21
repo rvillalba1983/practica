@@ -8,8 +8,8 @@
  *
  * window.Practica (lo usan tempo.js y grabar.js):
  *   cancion           {id, nombre, buffer, dur, bpm, bucles, marcas: [{t, n}], ...} o null
- *   estado            {sonando, pos, rate, semis, a, b, bucle}
- *   salida            GainNode por el que sale la canción (grabar.js la escucha)
+ *   estado            {sonando, pos, rate, semis, voz, a, b, bucle}
+ *   salida            GainNode por el que sale la canción (grabar.js la escucha), ya con la voz bajada
  *   tocar(desde?), pausa(), ir(t), alternar(), ponerVelocidad(r), ponerTono(s)
  *   guardarCancion()  guarda bpm, bucles y ajustes de la canción actual
  * Eventos (Musica.on): 'cancion', 'pos', 'velocidad', 'sonando', 'bucle'
@@ -23,7 +23,7 @@
 
   const P = window.Practica = {
     cancion: null,
-    estado: { sonando: false, pos: 0, rate: 1, semis: 0, a: null, b: null, bucle: false },
+    estado: { sonando: false, pos: 0, rate: 1, semis: 0, voz: 0, a: null, b: null, bucle: false },
     salida: null
   };
   const E = P.estado;
@@ -37,7 +37,47 @@
     P.salida = ctx.createGain();
     P.salida.gain.value = M.ajustes.get('volumen', 1);
     P.salida.connect(ctx.destination);
+    crearVoz(ctx);
     return P.salida;
+  }
+
+  // ---------- bajar la voz (22-dic) ----------
+  // En casi todos los discos la voz está en el centro: igual en los dos canales. Se resta un canal del otro y lo que
+  // es igual desaparece; los graves (bajo, bombo) y el aire de los agudos se devuelven, que también están en el centro.
+  // La diferencia sale en fase por los dos lados: si saliera en contrafase, en un móvil de un altavoz no se oiría nada.
+  // No es separación con IA: no la quita del todo. entrada → directo (1 − x) y tratado (x) → P.salida
+  let voz = null;
+  function crearVoz(ctx) {
+    const g = v => { const n = ctx.createGain(); n.gain.value = v; return n; };
+    const filtro = (type, f) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = 0.7; return n; };
+    const entrada = g(1), seco = g(1), mojado = g(0), partir = ctx.createChannelSplitter(2);
+    entrada.channelCount = 2; entrada.channelCountMode = 'explicit';   // una canción mono entra igual por los dos lados
+    entrada.connect(seco); seco.connect(P.salida);
+    entrada.connect(partir); mojado.connect(P.salida);
+    const mas = g(0.7), menos = g(-0.7), centro = g(0.5), graves = filtro('lowpass', 150), agudos = filtro('highpass', 9000);
+    partir.connect(mas, 0); partir.connect(menos, 1); mas.connect(mojado); menos.connect(mojado);
+    partir.connect(centro, 0); partir.connect(centro, 1);
+    centro.connect(graves); graves.connect(mojado); centro.connect(agudos); agudos.connect(mojado);
+    voz = { entrada, seco, mojado };
+    ponVoz();
+  }
+  function ponVoz() {
+    if (!voz) return;
+    const x = P.cancion && P.cancion.estereo ? (E.voz || 0) / 100 : 0, t = M.ctx().currentTime;
+    voz.seco.gain.setTargetAtTime(1 - x, t, 0.03);
+    voz.mojado.gain.setTargetAtTime(x, t, 0.03);
+  }
+  P.bajarVoz = function (v) {   // 0 (como está) a 100 (lo que se pueda)
+    E.voz = Math.max(0, Math.min(100, Math.round(v)));
+    ponVoz(); M.emitir('voz', E.voz); guardarAjustes();
+  };
+  // ¿Los dos canales son distintos? En mono, o en un «estéreo» con dos canales iguales, no hay nada que restar.
+  function esEstereo(buf) {
+    if (buf.numberOfChannels < 2) return false;
+    const a = buf.getChannelData(0), b = buf.getChannelData(1), paso = Math.max(1, Math.floor(a.length / 200000));
+    let dif = 0, suma = 0;
+    for (let i = 0; i < a.length; i += paso) { dif += (a[i] - b[i]) ** 2; suma += a[i] * a[i] + b[i] * b[i]; }
+    return dif > suma * 1e-4;
   }
 
   // Dos motores: al 100 % y sin cambiar el tono suena el archivo tal cual (AudioBufferSourceNode: calidad
@@ -57,7 +97,7 @@
     if (b.loopEnd > b.loopStart) { src.loop = true; src.loopStart = b.loopStart; src.loopEnd = b.loopEnd; }
     const t0 = ctx.currentTime + 0.03;
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + 0.02);
-    src.connect(g); g.connect(salida());
+    src.connect(g); salida(); g.connect(voz.entrada);
     src.start(t0, pos);
     dir = { src, g, t0, off: pos };
     clearInterval(reloj);
@@ -103,7 +143,7 @@
       limite.curve = curva;
       // el WaveShaper lee la curva de −1 a 1: se entra a la mitad (la curva ya da el valor real)
       const ent = ctx.createGain(); ent.gain.value = 0.5;
-      nodo.connect(ent); ent.connect(limite); limite.connect(salida());
+      nodo.connect(ent); ent.connect(limite); salida(); limite.connect(voz.entrada);
       nodo.setUpdateInterval(0.05, t => { if (activo === 'stretch') alTiempo(t); });
       return nodo;
     });
@@ -282,7 +322,7 @@
     try {
       const r = await M.db.uno('canciones', c.id);
       if (!r) return;
-      Object.assign(r, { tonica: c.tonica != null ? c.tonica : null, bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], marcas: c.marcas || [], rate: E.rate, semis: E.semis, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
+      Object.assign(r, { tonica: c.tonica != null ? c.tonica : null, bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], marcas: c.marcas || [], rate: E.rate, semis: E.semis, voz: E.voz, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
       await M.db.guardar('canciones', r);
     } catch (e) { console.warn(e); }
   };
@@ -364,15 +404,15 @@
   function poner(reg, buf, guardable) {
     P.pausa();
     cargada = null;
-    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], tonica: reg.tonica != null ? reg.tonica : null, guardable };
+    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], tonica: reg.tonica != null ? reg.tonica : null, estereo: esEstereo(buf), guardable };
     E.pos = reg.pos && reg.pos < buf.duration - 1 ? reg.pos : 0;
     E.a = reg.a != null ? reg.a : null; E.b = reg.b != null ? reg.b : null; E.bucle = false;
-    E.rate = reg.rate || 1; E.semis = reg.semis || 0;
+    E.rate = reg.rate || 1; E.semis = reg.semis || 0; E.voz = reg.voz || 0; ponVoz();
     M.ajustes.set('ultima', reg.id);
     estadoCarga('');
     picos = calcularPicos(buf);
     M.emitir('cancion', P.cancion);
-    M.emitir('velocidad', E.rate); M.emitir('tono', E.semis); M.emitir('bucle', E); M.emitir('pos', E.pos);
+    M.emitir('velocidad', E.rate); M.emitir('tono', E.semis); M.emitir('voz', E.voz); M.emitir('bucle', E); M.emitir('pos', E.pos);
     // se va pasando al motor ya, para que «Tocar» suene al momento
     if (nodo || !natural()) cargarEnMotor(buf).catch(() => {});
     listar();
@@ -501,6 +541,11 @@
         <p class="nota" id="tonicaTxt">Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.</p>
       </div>
     </div>
+    <div class="perilla perilla-voz">
+      <div class="perilla-cab"><label for="voz">Bajar la voz</label><output id="vozTxt" translate="no">0 %</output></div>
+      <div class="fila-rango"><input type="range" id="voz" min="0" max="100" step="5" value="0" aria-describedby="vozNota"></div>
+      <p class="nota" id="vozNota"></p>
+    </div>
   </div>
 
   <section class="secciones" aria-labelledby="tSecciones">
@@ -553,7 +598,7 @@
       bucle: $('bBucle'), vel: $('velocidad'), velTxt: $('velocidadTxt'), tono: $('tono'), tonoTxt: $('tonoTxt'),
       fino: $('fino'), finoTxt: $('finoTxt'), abTxt: $('abTxt'), abFino: $('abFino'), lista: $('listaCanciones'),
       misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), marcas: $('listaMarcas'), marcasOnda: $('marcasOnda'), bMarca: $('bMarca'), marcaNombres: $('marcaNombres'), bpmAhora: $('bpmAhora'),
-      tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), bordon: $('bBordon')
+      tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), voz: $('voz'), vozTxt: $('vozTxt'), vozNota: $('vozNota'), bordon: $('bBordon')
     };
 
     if (window.Grabacion) { $('deMis').hidden = false; $('deMis').addEventListener('click', () => { M.ctx(); elegirDeMis(); }); }
@@ -587,6 +632,7 @@
     ui.fino.addEventListener('input', ponT);
     cuerpo.querySelectorAll('[data-t]').forEach(b => { if (b.classList.contains('paso')) b.addEventListener('click', () => P.ponerTono(E.semis + +b.dataset.t)); });
     $('tonoCero').addEventListener('click', () => P.ponerTono(0));
+    ui.voz.addEventListener('input', () => P.bajarVoz(+ui.voz.value));
     pintarTonicas();
     ui.tonica.addEventListener('change', () => {
       if (!P.cancion) return;
@@ -917,6 +963,14 @@
     ui.tonoTxt.textContent = (ent > 0 ? '+' : '') + ent + (Math.abs(ent) === 1 ? ' ' + tr('semitono') : ' ' + tr('semitonos'));
     ui.finoTxt.textContent = (fino > 0 ? '+' : '') + fino + ' ¢';
     pintarTonica();
+  });
+  M.on('voz', v => {
+    if (!ui.voz || !P.cancion) return;
+    const si = P.cancion.estereo;
+    ui.voz.disabled = !si; ui.voz.value = si ? v : 0;
+    ui.vozTxt.textContent = (si ? v : 0) + ' %';
+    ui.vozNota.textContent = tr(si ? 'Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.'
+      : 'Esta grabación es mono: no se puede bajar la voz.');
   });
   M.on('sonando', si => {
     ui.tocar.innerHTML = si ? ICO.pausa : ICO.tocar;

@@ -219,6 +219,7 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .tonica { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--borde); }
 .tonica label { font-weight: 600; }
 .tonica select { min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel); color: var(--crema); font: inherit; }
+.perilla-voz { grid-column: 1 / -1; }
 .tonica .nota { flex-basis: 100%; margin: 0; }
 
 /* Abrir de Mis grabaciones (20-dic) */
@@ -241,3 +242,8 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .marcas-onda { position: absolute; inset: 0; pointer-events: none; }
 .marca-onda { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(241, 232, 214, .7); overflow: hidden; }
 .marca-onda i { display: block; padding: 3px 5px; font: 600 .72rem 'Instrument Sans', sans-serif; color: var(--crema); background: rgba(16, 20, 26, .7); width: fit-content; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* palabras largas (alemán): se parten en vez de ensanchar la página */
+.perilla, .perilla-cab label { min-width: 0; }
+.perilla-cab { gap: 8px; }
+.perilla-cab label { overflow-wrap: anywhere; hyphens: auto; }
+.perilla-cab output { flex: none; }
