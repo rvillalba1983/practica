@@ -7,9 +7,9 @@
  * cientos de MB entre hilos. Bucle A-B, bucles guardados por canción y «acelerar en cada vuelta».
  *
  * window.Practica (lo usan tempo.js y grabar.js):
- *   cancion           {id, nombre, buffer, dur, bpm, bucles, ...} o null
- *   estado            {sonando, pos, rate, semis, a, b, bucle}
- *   salida            GainNode por el que sale la canción (grabar.js la escucha)
+ *   cancion           {id, nombre, buffer, dur, bpm, bucles, marcas: [{t, n}], ...} o null
+ *   estado            {sonando, pos, rate, semis, voz, a, b, bucle}
+ *   salida            GainNode por el que sale la canción (grabar.js la escucha), ya con la voz bajada
  *   tocar(desde?), pausa(), ir(t), alternar(), ponerVelocidad(r), ponerTono(s)
  *   guardarCancion()  guarda bpm, bucles y ajustes de la canción actual
  * Eventos (Musica.on): 'cancion', 'pos', 'velocidad', 'sonando', 'bucle'
@@ -23,7 +23,7 @@
 
   const P = window.Practica = {
     cancion: null,
-    estado: { sonando: false, pos: 0, rate: 1, semis: 0, a: null, b: null, bucle: false },
+    estado: { sonando: false, pos: 0, rate: 1, semis: 0, voz: 0, a: null, b: null, bucle: false },
     salida: null
   };
   const E = P.estado;
@@ -37,7 +37,47 @@
     P.salida = ctx.createGain();
     P.salida.gain.value = M.ajustes.get('volumen', 1);
     P.salida.connect(ctx.destination);
+    crearVoz(ctx);
     return P.salida;
+  }
+
+  // ---------- bajar la voz (22-dic) ----------
+  // En casi todos los discos la voz está en el centro: igual en los dos canales. Se resta un canal del otro y lo que
+  // es igual desaparece; los graves (bajo, bombo) y el aire de los agudos se devuelven, que también están en el centro.
+  // La diferencia sale en fase por los dos lados: si saliera en contrafase, en un móvil de un altavoz no se oiría nada.
+  // No es separación con IA: no la quita del todo. entrada → directo (1 − x) y tratado (x) → P.salida
+  let voz = null;
+  function crearVoz(ctx) {
+    const g = v => { const n = ctx.createGain(); n.gain.value = v; return n; };
+    const filtro = (type, f) => { const n = ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = 0.7; return n; };
+    const entrada = g(1), seco = g(1), mojado = g(0), partir = ctx.createChannelSplitter(2);
+    entrada.channelCount = 2; entrada.channelCountMode = 'explicit';   // una canción mono entra igual por los dos lados
+    entrada.connect(seco); seco.connect(P.salida);
+    entrada.connect(partir); mojado.connect(P.salida);
+    const mas = g(0.7), menos = g(-0.7), centro = g(0.5), graves = filtro('lowpass', 150), agudos = filtro('highpass', 9000);
+    partir.connect(mas, 0); partir.connect(menos, 1); mas.connect(mojado); menos.connect(mojado);
+    partir.connect(centro, 0); partir.connect(centro, 1);
+    centro.connect(graves); graves.connect(mojado); centro.connect(agudos); agudos.connect(mojado);
+    voz = { entrada, seco, mojado };
+    ponVoz();
+  }
+  function ponVoz() {
+    if (!voz) return;
+    const x = P.cancion && P.cancion.estereo ? (E.voz || 0) / 100 : 0, t = M.ctx().currentTime;
+    voz.seco.gain.setTargetAtTime(1 - x, t, 0.03);
+    voz.mojado.gain.setTargetAtTime(x, t, 0.03);
+  }
+  P.bajarVoz = function (v) {   // 0 (como está) a 100 (lo que se pueda)
+    E.voz = Math.max(0, Math.min(100, Math.round(v)));
+    ponVoz(); M.emitir('voz', E.voz); guardarAjustes();
+  };
+  // ¿Los dos canales son distintos? En mono, o en un «estéreo» con dos canales iguales, no hay nada que restar.
+  function esEstereo(buf) {
+    if (buf.numberOfChannels < 2) return false;
+    const a = buf.getChannelData(0), b = buf.getChannelData(1), paso = Math.max(1, Math.floor(a.length / 200000));
+    let dif = 0, suma = 0;
+    for (let i = 0; i < a.length; i += paso) { dif += (a[i] - b[i]) ** 2; suma += a[i] * a[i] + b[i] * b[i]; }
+    return dif > suma * 1e-4;
   }
 
   // Dos motores: al 100 % y sin cambiar el tono suena el archivo tal cual (AudioBufferSourceNode: calidad
@@ -57,7 +97,7 @@
     if (b.loopEnd > b.loopStart) { src.loop = true; src.loopStart = b.loopStart; src.loopEnd = b.loopEnd; }
     const t0 = ctx.currentTime + 0.03;
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + 0.02);
-    src.connect(g); g.connect(salida());
+    src.connect(g); salida(); g.connect(voz.entrada);
     src.start(t0, pos);
     dir = { src, g, t0, off: pos };
     clearInterval(reloj);
@@ -103,7 +143,7 @@
       limite.curve = curva;
       // el WaveShaper lee la curva de −1 a 1: se entra a la mitad (la curva ya da el valor real)
       const ent = ctx.createGain(); ent.gain.value = 0.5;
-      nodo.connect(ent); ent.connect(limite); limite.connect(salida());
+      nodo.connect(ent); ent.connect(limite); salida(); limite.connect(voz.entrada);
       nodo.setUpdateInterval(0.05, t => { if (activo === 'stretch') alTiempo(t); });
       return nodo;
     });
@@ -282,7 +322,7 @@
     try {
       const r = await M.db.uno('canciones', c.id);
       if (!r) return;
-      Object.assign(r, { tonica: c.tonica != null ? c.tonica : null, bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], rate: E.rate, semis: E.semis, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
+      Object.assign(r, { tonica: c.tonica != null ? c.tonica : null, bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], marcas: c.marcas || [], rate: E.rate, semis: E.semis, voz: E.voz, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
       await M.db.guardar('canciones', r);
     } catch (e) { console.warn(e); }
   };
@@ -364,15 +404,15 @@
   function poner(reg, buf, guardable) {
     P.pausa();
     cargada = null;
-    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], tonica: reg.tonica != null ? reg.tonica : null, guardable };
+    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], tonica: reg.tonica != null ? reg.tonica : null, estereo: esEstereo(buf), guardable };
     E.pos = reg.pos && reg.pos < buf.duration - 1 ? reg.pos : 0;
     E.a = reg.a != null ? reg.a : null; E.b = reg.b != null ? reg.b : null; E.bucle = false;
-    E.rate = reg.rate || 1; E.semis = reg.semis || 0;
+    E.rate = reg.rate || 1; E.semis = reg.semis || 0; E.voz = reg.voz || 0; ponVoz();
     M.ajustes.set('ultima', reg.id);
     estadoCarga('');
     picos = calcularPicos(buf);
     M.emitir('cancion', P.cancion);
-    M.emitir('velocidad', E.rate); M.emitir('tono', E.semis); M.emitir('bucle', E); M.emitir('pos', E.pos);
+    M.emitir('velocidad', E.rate); M.emitir('tono', E.semis); M.emitir('voz', E.voz); M.emitir('bucle', E); M.emitir('pos', E.pos);
     // se va pasando al motor ya, para que «Tocar» suene al momento
     if (nodo || !natural()) cargarEnMotor(buf).catch(() => {});
     listar();
@@ -455,6 +495,7 @@
   <p class="titulo-cancion" id="tituloCancion" dir="auto" translate="no"></p>
   <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <canvas id="ondaLienzo"></canvas>
+    <div class="marcas-onda" id="marcasOnda" aria-hidden="true"></div>
     <div class="zona-bucle" id="zonaBucle" hidden><span class="tirador ta" data-t="a">A</span><span class="tirador tb" data-t="b">B</span></div>
     <div class="cabeza" id="cabeza"></div>
   </div>
@@ -500,7 +541,20 @@
         <p class="nota" id="tonicaTxt">Márcalo y llévalo al bordón de Afina para cantar o calentar en ese tono.</p>
       </div>
     </div>
+    <div class="perilla perilla-voz">
+      <div class="perilla-cab"><label for="voz">Bajar la voz</label><output id="vozTxt" translate="no">0 %</output></div>
+      <div class="fila-rango"><input type="range" id="voz" min="0" max="100" step="5" value="0" aria-describedby="vozNota"></div>
+      <p class="nota" id="vozNota"></p>
+    </div>
   </div>
+
+  <section class="secciones" aria-labelledby="tSecciones">
+    <h3 class="sub" id="tSecciones">Secciones</h3>
+    <p class="nota" id="seccionesNota">Marca dónde empieza cada parte mientras suena: después saltas a ella o la repites con un toque.</p>
+    <button type="button" class="boton" id="bMarca" aria-expanded="false" title="M">Marcar sección aquí</button>
+    <div class="marca-nombres" id="marcaNombres" hidden></div>
+    <ul class="lista-bucles lista-marcas" id="listaMarcas"></ul>
+  </section>
 
   <div class="bucles">
     <div class="ab">
@@ -543,8 +597,8 @@
       zona: $('zonaBucle'), cabeza: $('cabeza'), tiempo: $('tiempo'), total: $('total'), tocar: $('bTocar'),
       bucle: $('bBucle'), vel: $('velocidad'), velTxt: $('velocidadTxt'), tono: $('tono'), tonoTxt: $('tonoTxt'),
       fino: $('fino'), finoTxt: $('finoTxt'), abTxt: $('abTxt'), abFino: $('abFino'), lista: $('listaCanciones'),
-      misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), bpmAhora: $('bpmAhora'),
-      tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), bordon: $('bBordon')
+      misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), marcas: $('listaMarcas'), marcasOnda: $('marcasOnda'), bMarca: $('bMarca'), marcaNombres: $('marcaNombres'), bpmAhora: $('bpmAhora'),
+      tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), voz: $('voz'), vozTxt: $('vozTxt'), vozNota: $('vozNota'), bordon: $('bBordon')
     };
 
     if (window.Grabacion) { $('deMis').hidden = false; $('deMis').addEventListener('click', () => { M.ctx(); elegirDeMis(); }); }
@@ -578,6 +632,7 @@
     ui.fino.addEventListener('input', ponT);
     cuerpo.querySelectorAll('[data-t]').forEach(b => { if (b.classList.contains('paso')) b.addEventListener('click', () => P.ponerTono(E.semis + +b.dataset.t)); });
     $('tonoCero').addEventListener('click', () => P.ponerTono(0));
+    ui.voz.addEventListener('input', () => P.bajarVoz(+ui.voz.value));
     pintarTonicas();
     ui.tonica.addEventListener('change', () => {
       if (!P.cancion) return;
@@ -612,6 +667,24 @@
       if (e.target.closest('.borrar')) { P.cancion.bucles.splice(i, 1); pintarBucles(); P.guardarCancion(); return; }
       E.a = b.a; E.b = b.b; E.bucle = true; aplicarBucle(); guardarAjustes();
       P.tocar(b.a);
+    });
+
+    // secciones
+    ui.bMarca.addEventListener('click', pedirMarca);
+    ui.marcaNombres.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ponerMarca(b.dataset.otro ? prompt(tr('Nombre de la sección')) : b.textContent); });
+    ui.marcas.addEventListener('click', e => {
+      const li = e.target.closest('li'); if (!li || !P.cancion) return;
+      const i = +li.dataset.i, m = P.cancion.marcas[i];
+      if (e.target.closest('.borrar')) { P.cancion.marcas.splice(i, 1); pintarMarcas(); P.guardarCancion(); return; }
+      if (e.target.closest('.repetir')) {
+        // de esta marca a la siguiente (o al final): el mismo bucle A-B de siempre
+        E.a = m.t; E.b = finSeccion(i); E.bucle = true; aplicarBucle(); guardarAjustes();
+        P.tocar(m.t);
+        return;
+      }
+      if (E.bucle) { E.bucle = false; aplicarBucle(); }   // saltar a otra parte: el bucle no lo devuelve atrás
+      P.ir(m.t);
+      if (!E.sonando) P.tocar(m.t);
     });
 
     ui.lista.addEventListener('click', async e => {
@@ -655,6 +728,7 @@
     else if (k === '[') marcar('a', E.pos);
     else if (k === ']') marcar('b', E.pos);
     else if (k === 'l' || k === 'L') alternarBucle();
+    else if (k === 'm' || k === 'M') pedirMarca();
   }
 
   function alternarBucle() {
@@ -697,6 +771,67 @@
     });
   }
 
+  // ---------- secciones (22-dic): marcas con nombre; cada una llega hasta la siguiente ----------
+  const NOMBRES = ['Intro', 'Estrofa', 'Estribillo', 'Puente', 'Solo', 'Final'];
+  let tMarca = null, seccionAhora = -2;
+  const finSeccion = i => { const m = P.cancion.marcas; return i + 1 < m.length ? m[i + 1].t : P.cancion.dur; };
+  function cerrarNombres() { tMarca = null; ui.marcaNombres.hidden = true; ui.bMarca.setAttribute('aria-expanded', 'false'); }
+  // El punto se toma al tocar el botón; el nombre se elige después sin prisa, con la canción sonando
+  function pedirMarca() {
+    if (!P.cancion) return;
+    if (tMarca != null) { cerrarNombres(); return; }
+    tMarca = E.sonando && activo === 'directo' ? directoPos() : E.pos;
+    ui.marcaNombres.innerHTML = '<span class="nota" translate="no">' + M.tiempo(tMarca) + '</span>'
+      + NOMBRES.map(n => '<button type="button" class="boton" translate="no">' + tr(n) + '</button>').join('')
+      + '<button type="button" class="boton" data-otro="1">' + tr('Otro nombre…') + '</button>';
+    ui.marcaNombres.hidden = false;
+    ui.bMarca.setAttribute('aria-expanded', 'true');
+  }
+  function ponerMarca(nombre) {
+    nombre = (nombre || '').trim().slice(0, 40);
+    if (tMarca == null || !nombre || !P.cancion) return;
+    const l = P.cancion.marcas, t = Math.round(tMarca * 100) / 100;
+    // «Estrofa», «Estrofa 2», «Estrofa 3»…
+    let n = nombre, k = 2;
+    while (l.some(m => m.n === n && Math.abs(m.t - t) >= 0.5)) n = nombre + ' ' + k++;
+    P.cancion.marcas = l.filter(m => Math.abs(m.t - t) >= 0.5).concat({ t, n }).sort((x, y) => x.t - y.t);   // en el mismo sitio: cambia el nombre
+    cerrarNombres(); pintarMarcas(); P.guardarCancion();
+  }
+  function pintarMarcas() {
+    const c = P.cancion;
+    ui.marcas.innerHTML = '';
+    seccionAhora = -2;
+    if (!c) return;
+    c.marcas.forEach((m, i) => {
+      const li = M.el(`<li data-i="${i}"><button type="button" class="ir"><b dir="auto" translate="no"></b><span translate="no">${M.tiempo(m.t)}</span></button><button type="button" class="repetir">↻</button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
+      li.querySelector('b').textContent = m.n;
+      const r = li.querySelector('.repetir');
+      r.title = tr('Repetir esta sección'); r.setAttribute('aria-label', r.title);
+      ui.marcas.appendChild(li);
+    });
+    pintarMarcasOnda(); pintarSeccion();
+  }
+  function pintarMarcasOnda() {
+    const c = P.cancion; if (!c || !ui.marcasOnda) return;
+    ui.marcasOnda.innerHTML = '';
+    c.marcas.forEach((m, i) => {
+      const x = fx(m.t), ancho = fx(finSeccion(i)) - x;
+      if (x < 0 || x > 1) return;
+      const d = M.el('<span class="marca-onda" translate="no"><i></i></span>');
+      d.style.left = (x * 100) + '%'; d.style.width = (Math.min(ancho, 1 - x) * 100) + '%';
+      d.firstChild.textContent = m.n;
+      ui.marcasOnda.appendChild(d);
+    });
+  }
+  function pintarSeccion() {   // la que suena, resaltada en la lista
+    const c = P.cancion; if (!c || !c.marcas.length) return;
+    let i = -1;
+    while (i + 1 < c.marcas.length && c.marcas[i + 1].t <= E.pos + 0.05) i++;
+    if (i === seccionAhora) return;
+    seccionAhora = i;
+    [...ui.marcas.children].forEach((li, k) => li.classList.toggle('actual', k === i));
+  }
+
   async function listar() {
     let todas = [];
     try { todas = await M.db.todos('canciones'); } catch (e) {}
@@ -735,7 +870,7 @@
       const a = Math.max(1, Math.sqrt(mx) * (h * 0.46));
       g.fillRect(x, mid - a, bar, a * 2);
     }
-    pintarPos(); pintarZona();
+    pintarPos(); pintarZona(); pintarMarcasOnda();
   }
   function pintarPos() {
     if (!P.cancion) return;
@@ -814,10 +949,11 @@
     ui.titulo.textContent = c.nombre;
     ui.total.textContent = M.tiempo(c.dur);
     verTodo();
-    pintarOnda(); pintarBucles(); textoVel();
+    cerrarNombres(); pintarOnda(); pintarBucles(); pintarMarcas(); textoVel();
   });
   M.on('cancion', pintarTonica);
   M.on('pos', pintarPos);
+  M.on('pos', pintarSeccion);
   M.on('bucle', pintarZona);
   M.on('velocidad', textoVel);
   M.on('bpm', textoVel);
@@ -827,6 +963,14 @@
     ui.tonoTxt.textContent = (ent > 0 ? '+' : '') + ent + (Math.abs(ent) === 1 ? ' ' + tr('semitono') : ' ' + tr('semitonos'));
     ui.finoTxt.textContent = (fino > 0 ? '+' : '') + fino + ' ¢';
     pintarTonica();
+  });
+  M.on('voz', v => {
+    if (!ui.voz || !P.cancion) return;
+    const si = P.cancion.estereo;
+    ui.voz.disabled = !si; ui.voz.value = si ? v : 0;
+    ui.vozTxt.textContent = (si ? v : 0) + ' %';
+    ui.vozNota.textContent = tr(si ? 'Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.'
+      : 'Esta grabación es mono: no se puede bajar la voz.');
   });
   M.on('sonando', si => {
     ui.tocar.innerHTML = si ? ICO.pausa : ICO.tocar;
