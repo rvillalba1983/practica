@@ -307,6 +307,10 @@
     const nombre = f.name.replace(/\.[a-z0-9]{2,5}$/i, '');
     const nuevo = !reg;
     if (!reg) reg = { id, nombre, tipo: f.type, tam: f.size, archivo: f, fecha: Date.now(), bucles: [], rate: 1, semis: 0 };
+    if (nuevo) {   // bucles, tempo y tono de una copia de seguridad guardada sin el audio (copia.js, común)
+      const sin = M.ajustes.get('sin-audio', {}), k = Object.keys(sin).find(x => sin[x].nombre === nombre && sin[x].tam === f.size);
+      if (k) { Object.assign(reg, sin[k], { id, archivo: f }); delete sin[k]; M.ajustes.set('sin-audio', sin); }
+    }
     let guardable = true;
     try { await M.db.guardar('canciones', Object.assign(reg, { usada: Date.now(), dur: buf.duration })); }
     catch (e) { guardable = false; M.aviso(tr('No queda sitio para guardar la canción en este aparato: suena, pero no se queda en Mis canciones.'), 6000); }
