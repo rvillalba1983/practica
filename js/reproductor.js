@@ -7,7 +7,7 @@
  * cientos de MB entre hilos. Bucle A-B, bucles guardados por canción y «acelerar en cada vuelta».
  *
  * window.Practica (lo usan tempo.js y grabar.js):
- *   cancion           {id, nombre, buffer, dur, bpm, bucles, ...} o null
+ *   cancion           {id, nombre, buffer, dur, bpm, bucles, marcas: [{t, n}], ...} o null
  *   estado            {sonando, pos, rate, semis, a, b, bucle}
  *   salida            GainNode por el que sale la canción (grabar.js la escucha)
  *   tocar(desde?), pausa(), ir(t), alternar(), ponerVelocidad(r), ponerTono(s)
@@ -282,7 +282,7 @@
     try {
       const r = await M.db.uno('canciones', c.id);
       if (!r) return;
-      Object.assign(r, { tonica: c.tonica != null ? c.tonica : null, bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], rate: E.rate, semis: E.semis, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
+      Object.assign(r, { tonica: c.tonica != null ? c.tonica : null, bpm: c.bpm || null, beat0: c.beat0 || 0, bucles: c.bucles || [], marcas: c.marcas || [], rate: E.rate, semis: E.semis, a: E.a, b: E.b, pos: E.pos, usada: Date.now() });
       await M.db.guardar('canciones', r);
     } catch (e) { console.warn(e); }
   };
@@ -364,7 +364,7 @@
   function poner(reg, buf, guardable) {
     P.pausa();
     cargada = null;
-    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], tonica: reg.tonica != null ? reg.tonica : null, guardable };
+    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], tonica: reg.tonica != null ? reg.tonica : null, guardable };
     E.pos = reg.pos && reg.pos < buf.duration - 1 ? reg.pos : 0;
     E.a = reg.a != null ? reg.a : null; E.b = reg.b != null ? reg.b : null; E.bucle = false;
     E.rate = reg.rate || 1; E.semis = reg.semis || 0;
@@ -455,6 +455,7 @@
   <p class="titulo-cancion" id="tituloCancion" dir="auto" translate="no"></p>
   <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <canvas id="ondaLienzo"></canvas>
+    <div class="marcas-onda" id="marcasOnda" aria-hidden="true"></div>
     <div class="zona-bucle" id="zonaBucle" hidden><span class="tirador ta" data-t="a">A</span><span class="tirador tb" data-t="b">B</span></div>
     <div class="cabeza" id="cabeza"></div>
   </div>
@@ -502,6 +503,14 @@
     </div>
   </div>
 
+  <section class="secciones" aria-labelledby="tSecciones">
+    <h3 class="sub" id="tSecciones">Secciones</h3>
+    <p class="nota" id="seccionesNota">Marca dónde empieza cada parte mientras suena: después saltas a ella o la repites con un toque.</p>
+    <button type="button" class="boton" id="bMarca" aria-expanded="false" title="M">Marcar sección aquí</button>
+    <div class="marca-nombres" id="marcaNombres" hidden></div>
+    <ul class="lista-bucles lista-marcas" id="listaMarcas"></ul>
+  </section>
+
   <div class="bucles">
     <div class="ab">
       <span class="ab-txt" id="abTxt" translate="no">A –:–– · B –:––</span>
@@ -543,7 +552,7 @@
       zona: $('zonaBucle'), cabeza: $('cabeza'), tiempo: $('tiempo'), total: $('total'), tocar: $('bTocar'),
       bucle: $('bBucle'), vel: $('velocidad'), velTxt: $('velocidadTxt'), tono: $('tono'), tonoTxt: $('tonoTxt'),
       fino: $('fino'), finoTxt: $('finoTxt'), abTxt: $('abTxt'), abFino: $('abFino'), lista: $('listaCanciones'),
-      misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), bpmAhora: $('bpmAhora'),
+      misN: $('misN'), zoom: $('bZoom'), mis: $('mis'), bucles: $('listaBucles'), marcas: $('listaMarcas'), marcasOnda: $('marcasOnda'), bMarca: $('bMarca'), marcaNombres: $('marcaNombres'), bpmAhora: $('bpmAhora'),
       tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), bordon: $('bBordon')
     };
 
@@ -614,6 +623,24 @@
       P.tocar(b.a);
     });
 
+    // secciones
+    ui.bMarca.addEventListener('click', pedirMarca);
+    ui.marcaNombres.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ponerMarca(b.dataset.otro ? prompt(tr('Nombre de la sección')) : b.textContent); });
+    ui.marcas.addEventListener('click', e => {
+      const li = e.target.closest('li'); if (!li || !P.cancion) return;
+      const i = +li.dataset.i, m = P.cancion.marcas[i];
+      if (e.target.closest('.borrar')) { P.cancion.marcas.splice(i, 1); pintarMarcas(); P.guardarCancion(); return; }
+      if (e.target.closest('.repetir')) {
+        // de esta marca a la siguiente (o al final): el mismo bucle A-B de siempre
+        E.a = m.t; E.b = finSeccion(i); E.bucle = true; aplicarBucle(); guardarAjustes();
+        P.tocar(m.t);
+        return;
+      }
+      if (E.bucle) { E.bucle = false; aplicarBucle(); }   // saltar a otra parte: el bucle no lo devuelve atrás
+      P.ir(m.t);
+      if (!E.sonando) P.tocar(m.t);
+    });
+
     ui.lista.addEventListener('click', async e => {
       const li = e.target.closest('li'); if (!li) return;
       if (e.target.closest('.borrar')) {
@@ -655,6 +682,7 @@
     else if (k === '[') marcar('a', E.pos);
     else if (k === ']') marcar('b', E.pos);
     else if (k === 'l' || k === 'L') alternarBucle();
+    else if (k === 'm' || k === 'M') pedirMarca();
   }
 
   function alternarBucle() {
@@ -697,6 +725,67 @@
     });
   }
 
+  // ---------- secciones (22-dic): marcas con nombre; cada una llega hasta la siguiente ----------
+  const NOMBRES = ['Intro', 'Estrofa', 'Estribillo', 'Puente', 'Solo', 'Final'];
+  let tMarca = null, seccionAhora = -2;
+  const finSeccion = i => { const m = P.cancion.marcas; return i + 1 < m.length ? m[i + 1].t : P.cancion.dur; };
+  function cerrarNombres() { tMarca = null; ui.marcaNombres.hidden = true; ui.bMarca.setAttribute('aria-expanded', 'false'); }
+  // El punto se toma al tocar el botón; el nombre se elige después sin prisa, con la canción sonando
+  function pedirMarca() {
+    if (!P.cancion) return;
+    if (tMarca != null) { cerrarNombres(); return; }
+    tMarca = E.sonando && activo === 'directo' ? directoPos() : E.pos;
+    ui.marcaNombres.innerHTML = '<span class="nota" translate="no">' + M.tiempo(tMarca) + '</span>'
+      + NOMBRES.map(n => '<button type="button" class="boton" translate="no">' + tr(n) + '</button>').join('')
+      + '<button type="button" class="boton" data-otro="1">' + tr('Otro nombre…') + '</button>';
+    ui.marcaNombres.hidden = false;
+    ui.bMarca.setAttribute('aria-expanded', 'true');
+  }
+  function ponerMarca(nombre) {
+    nombre = (nombre || '').trim().slice(0, 40);
+    if (tMarca == null || !nombre || !P.cancion) return;
+    const l = P.cancion.marcas, t = Math.round(tMarca * 100) / 100;
+    // «Estrofa», «Estrofa 2», «Estrofa 3»…
+    let n = nombre, k = 2;
+    while (l.some(m => m.n === n && Math.abs(m.t - t) >= 0.5)) n = nombre + ' ' + k++;
+    P.cancion.marcas = l.filter(m => Math.abs(m.t - t) >= 0.5).concat({ t, n }).sort((x, y) => x.t - y.t);   // en el mismo sitio: cambia el nombre
+    cerrarNombres(); pintarMarcas(); P.guardarCancion();
+  }
+  function pintarMarcas() {
+    const c = P.cancion;
+    ui.marcas.innerHTML = '';
+    seccionAhora = -2;
+    if (!c) return;
+    c.marcas.forEach((m, i) => {
+      const li = M.el(`<li data-i="${i}"><button type="button" class="ir"><b dir="auto" translate="no"></b><span translate="no">${M.tiempo(m.t)}</span></button><button type="button" class="repetir">↻</button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
+      li.querySelector('b').textContent = m.n;
+      const r = li.querySelector('.repetir');
+      r.title = tr('Repetir esta sección'); r.setAttribute('aria-label', r.title);
+      ui.marcas.appendChild(li);
+    });
+    pintarMarcasOnda(); pintarSeccion();
+  }
+  function pintarMarcasOnda() {
+    const c = P.cancion; if (!c || !ui.marcasOnda) return;
+    ui.marcasOnda.innerHTML = '';
+    c.marcas.forEach((m, i) => {
+      const x = fx(m.t), ancho = fx(finSeccion(i)) - x;
+      if (x < 0 || x > 1) return;
+      const d = M.el('<span class="marca-onda" translate="no"><i></i></span>');
+      d.style.left = (x * 100) + '%'; d.style.width = (Math.min(ancho, 1 - x) * 100) + '%';
+      d.firstChild.textContent = m.n;
+      ui.marcasOnda.appendChild(d);
+    });
+  }
+  function pintarSeccion() {   // la que suena, resaltada en la lista
+    const c = P.cancion; if (!c || !c.marcas.length) return;
+    let i = -1;
+    while (i + 1 < c.marcas.length && c.marcas[i + 1].t <= E.pos + 0.05) i++;
+    if (i === seccionAhora) return;
+    seccionAhora = i;
+    [...ui.marcas.children].forEach((li, k) => li.classList.toggle('actual', k === i));
+  }
+
   async function listar() {
     let todas = [];
     try { todas = await M.db.todos('canciones'); } catch (e) {}
@@ -735,7 +824,7 @@
       const a = Math.max(1, Math.sqrt(mx) * (h * 0.46));
       g.fillRect(x, mid - a, bar, a * 2);
     }
-    pintarPos(); pintarZona();
+    pintarPos(); pintarZona(); pintarMarcasOnda();
   }
   function pintarPos() {
     if (!P.cancion) return;
@@ -814,10 +903,11 @@
     ui.titulo.textContent = c.nombre;
     ui.total.textContent = M.tiempo(c.dur);
     verTodo();
-    pintarOnda(); pintarBucles(); textoVel();
+    cerrarNombres(); pintarOnda(); pintarBucles(); pintarMarcas(); textoVel();
   });
   M.on('cancion', pintarTonica);
   M.on('pos', pintarPos);
+  M.on('pos', pintarSeccion);
   M.on('bucle', pintarZona);
   M.on('velocidad', textoVel);
   M.on('bpm', textoVel);

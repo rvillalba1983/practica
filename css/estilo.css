@@ -228,3 +228,16 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .de-mis ul { list-style: none; margin: 10px 0 14px; padding: 0; display: grid; gap: 8px; }
 .de-mis li .boton { width: 100%; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; }
 .de-mis li small { font-weight: 400; opacity: .75; }
+
+/* Secciones de la canción (22-dic) */
+.secciones { margin-top: 16px; }
+.secciones .sub { margin-top: 0; }
+.marca-nombres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.marca-nombres .nota { margin: 0; font-family: 'DM Mono', monospace; color: var(--ambar); }
+.lista-marcas li.actual .ir { border-color: var(--cinta); box-shadow: inset 4px 0 0 var(--cinta); }
+[dir=rtl] .lista-marcas li.actual .ir { box-shadow: inset -4px 0 0 var(--cinta); }
+.repetir { width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel2); color: var(--ambar); font-size: 1.3rem; line-height: 1; }
+.repetir:hover { border-color: var(--ambar); }
+.marcas-onda { position: absolute; inset: 0; pointer-events: none; }
+.marca-onda { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(241, 232, 214, .7); overflow: hidden; }
+.marca-onda i { display: block; padding: 3px 5px; font: 600 .72rem 'Instrument Sans', sans-serif; color: var(--crema); background: rgba(16, 20, 26, .7); width: fit-content; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
