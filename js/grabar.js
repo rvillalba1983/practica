@@ -64,6 +64,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     const mic = ctx.createMediaStreamSource(flujo);
     mic.connect(cap, 0, 0);
     if (conCancion && P.salida) P.salida.connect(cap, 0, 1);
+    const pista = ctx.createGain(); pista.connect(cap, 0, 1);   // para el pitido: se graba junto a la canción
     const mudo = ctx.createGain(); mudo.gain.value = 0;
     cap.connect(mudo); mudo.connect(ctx.destination);
     const trozos = [];
@@ -72,11 +73,11 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     cap.port.onmessage = e => { if (e.data.fin) acabar(); else trozos.push(e.data); };
     cap.port.postMessage('on');
     return {
-      mic,
+      mic, pista,
       async parar() {
         cap.port.postMessage('off');
         await Promise.race([fin, new Promise(r => setTimeout(r, 1500))]);
-        try { mic.disconnect(); cap.disconnect(); mudo.disconnect(); if (conCancion && P.salida) P.salida.disconnect(cap); } catch (e) {}
+        try { mic.disconnect(); cap.disconnect(); mudo.disconnect(); pista.disconnect(); if (conCancion && P.salida) P.salida.disconnect(cap); } catch (e) {}
         const n = trozos.reduce((s, t) => s + t.mic.length, 0);
         const out = { mic: new Float32Array(n), l: new Float32Array(n), r: new Float32Array(n), sr: ctx.sampleRate, inicio: trozos.length ? trozos[0].inicio : 0 };
         let p = 0;
@@ -179,6 +180,16 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     const an = ctx.createAnalyser(); an.fftSize = 1024; c.mic.connect(an);
     const datos = new Float32Array(an.fftSize);
     grabando = { c, flujo, eco, an, inicio: performance.now(), conCancion, desde: P.estado.pos, rate: P.estado.rate, semis: P.estado.semis, lat: retrasoBase(flujo) };
+    // pitido para cuadrar (común, Grabacion.pitido): suena, y la canción empieza al acabar
+    const g0 = grabando, Pit = conCancion && window.Grabacion && Grabacion.pitido;
+    if (Pit) {
+      ui.grabar.disabled = true;
+      ui.grabarTxt.textContent = tr('Pitido para cuadrar') + '…';
+      try { g0.pit = await Pit.tocar(ctx, c.pista, 0.3); if (g0.pit) await g0.pit.listo; } catch (e) { console.warn(e); }
+      ui.grabar.disabled = false;
+      if (grabando !== g0) return;
+      g0.inicio = performance.now();
+    }
     if (conCancion) await P.tocar();
     M.despierto(true);
     ui.grabar.classList.add('rojo');
@@ -203,6 +214,12 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     grabando = null;
     clearTimeout(reloj); cancelAnimationFrame(medidor);
     if (g.conCancion) P.pausa();
+    let pitFin = null;
+    if (g.pit) {
+      ui.grabar.disabled = true;
+      try { pitFin = await Grabacion.pitido.tocar(M.ctx(), g.c.pista); if (pitFin) await pitFin.oido(g.lat); } catch (e) { console.warn(e); }
+      ui.grabar.disabled = false;
+    }
     const r = await g.c.parar();
     try { if (g.eco) g.eco.disconnect(); g.an.disconnect(); } catch (e) {}
     M.microfono.soltar('grabar');
@@ -211,11 +228,22 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     ui.grabarTxt.textContent = tr('Grabar');
     ui.zona.classList.remove('grabando');
     ui.nivel.style.setProperty('--nivel', 0);
+    // con el pitido: retraso medido, deriva corregida y las pistas recortadas entre los dos pitidos
+    let latPit = null;
+    if (g.pit) {
+      const i = t => Math.round(t * r.sr) - r.inicio;
+      const c = Grabacion.pitido.cuadrar(r.mic, r.l, r.sr, i(g.pit.t), pitFin ? i(pitFin.t) : null, g.lat, (M.ctx().outputLatency || 0) + (M.ctx().baseLatency || 0));
+      latPit = c.seg;
+      const cola = Math.round((latPit == null ? g.lat : latPit) * r.sr);
+      r.mic = c.mic.slice(c.desde, c.hasta + cola);
+      r.l = r.l.slice(c.desde, c.hasta); r.r = r.r.slice(c.desde, c.hasta);
+      if (latPit != null) pintarRetraso();
+    }
     if (r.mic.length < r.sr * 0.3) { M.aviso(tr('Toma demasiado corta')); return; }
     // alinear: lo que entra por el micro llega «lat» segundos después de la canción que se oía.
     // Si el micro oyó la canción por el altavoz, se mide en la propia toma (lo más fiable).
-    let latSeg = g.lat;
-    if (g.conCancion && window.Grabacion && Grabacion.alinear) {
+    let latSeg = latPit == null ? g.lat : latPit;
+    if (!g.pit && g.conCancion && window.Grabacion && Grabacion.alinear) {
       const fuente = new Float32Array(r.l.length);
       for (let i = 0; i < fuente.length; i++) fuente[i] = (r.l[i] + r.r[i]) / 2;
       const t = { sr: r.sr, fuente, mic: r.mic, latencia: g.lat, salida: (M.ctx().outputLatency || 0) + (M.ctx().baseLatency || 0) };
@@ -244,7 +272,9 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     };
     try { await M.db.guardar('tomas', toma); }
     catch (e) { M.aviso(tr('No queda sitio en este aparato para guardar la toma: se descarga.'), 6000); M.descargar(toma.mic, nombreArchivo(toma) + '.wav'); return; }
-    M.aviso(tr('Toma guardada'));
+    M.aviso(tr('Toma guardada') + (latPit != null ? ' · ' + tr('Cuadrado con el pitido') + ': ' + Math.round(latPit * 1000) + ' ms' : ''));
+    // sin medida ninguna todavía: cómo hacerlo con auriculares (basta una vez)
+    if (g.pit && latPit == null && !medidoComun()) M.aviso(tr('El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.'), 8000);
     listar();
   }
 
@@ -400,12 +430,15 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     <p class="nota">Si tu toma suena un poco detrás de la canción, mide el retraso: quita los auriculares, sube el volumen y deja el aparato en silencio unos segundos.</p>
     <p><button type="button" class="boton" id="bMedir">Medir el retraso</button> <span id="retrasoTxt" class="nota"></span></p>
     <div class="fila-fina"><label for="ajuste">Ajuste a mano</label><input type="range" id="ajuste" min="-150" max="150" step="5" value="0"><output id="ajusteTxt" translate="no">0 ms</output></div>
+    ${window.Grabacion && Grabacion.enchufarPitido ? `<label class="si"><input type="checkbox" class="gr-pit"> <span>Pitido para cuadrar</span></label>
+    <p class="nota">Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.</p>` : ''}
   </details>
 </div>`;
     const $ = id => cuerpo.querySelector('#' + id);
     ui = { zona: $('zonaGrabar'), grabar: $('bGrabar'), grabarTxt: $('bGrabarTxt'), nivel: $('nivel'), crono: $('crono'), oirme: $('oirme'),
       balance: $('balance'), lista: $('tomas'), vacio: $('tomasVacio'), medir: $('bMedir'), retrasoTxt: $('retrasoTxt'), ajuste: $('ajuste'), ajusteTxt: $('ajusteTxt') };
     ui.grabar.addEventListener('click', () => (grabando ? parar() : empezar()));
+    if (window.Grabacion && Grabacion.enchufarPitido) Grabacion.enchufarPitido(cuerpo);
     ui.oirme.checked = M.ajustes.get('oirme', false);
     ui.oirme.addEventListener('change', () => M.ajustes.set('oirme', ui.oirme.checked));
     ui.balance.value = M.ajustes.get('balance', 50);
