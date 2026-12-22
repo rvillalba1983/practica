@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klik w jednym uchu",
 "Oído del clic": "Ucho z klikiem",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Graj do swojego podkładu: muzyka po jednej stronie, klik po drugiej.",
-"Abre una canción en el reproductor para ponerle clic.": "Otwórz utwór w odtwarzaczu, aby dodać do niego klik."
+"Abre una canción en el reproductor para ponerle clic.": "Otwórz utwór w odtwarzaczu, aby dodać do niego klik.",
+"Abrir canción o vídeo": "Otwórz piosenkę lub wideo",
+"Vídeo con tu toma": "Wideo z twoim nagraniem"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "ഒരു ചെവിയിൽ ക്ലിക്ക്",
 "Oído del clic": "ക്ലിക്കിന്റെ ചെവി",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "നിങ്ങളുടെ ബാക്കിങ് ട്രാക്കിനൊപ്പം വായിക്കുക: ഒരു വശത്ത് സംഗീതം, മറുവശത്ത് ക്ലിക്ക്.",
-"Abre una canción en el reproductor para ponerle clic.": "ക്ലിക്ക് ചേർക്കാൻ പ്ലെയറിൽ ഒരു പാട്ട് തുറക്കുക."
+"Abre una canción en el reproductor para ponerle clic.": "ക്ലിക്ക് ചേർക്കാൻ പ്ലെയറിൽ ഒരു പാട്ട് തുറക്കുക.",
+"Abrir canción o vídeo": "പാട്ടോ വീഡിയോയോ തുറക്കുക",
+"Vídeo con tu toma": "നിങ്ങളുടെ റെക്കോർഡിംഗുള്ള വീഡിയോ"
 });

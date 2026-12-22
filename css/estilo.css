@@ -144,7 +144,7 @@ label.si input { width: 20px; height: 20px; accent-color: var(--cinta); }
 .atajos button { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--borde); background: transparent; font: 500 .85rem 'DM Mono', monospace; }
 .atajos button.activo { background: var(--crema); color: var(--noche); border-color: var(--crema); }
 .fila-fina { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: .9rem; color: var(--suave); }
-.fila-fina input { flex: 1; }
+.fila-fina input { flex: 1; min-width: 0; }
 .fila-fina output { font-family: 'DM Mono', monospace; min-width: 4.5em; text-align: end; }
 input[type="range"] { accent-color: var(--cinta); height: 32px; }
 

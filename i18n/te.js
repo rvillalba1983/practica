@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "ఒక చెవిలో క్లిక్",
 "Oído del clic": "క్లిక్ చెవి",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "మీ బ్యాకింగ్ ట్రాక్‌తో వాయించండి: ఒక వైపు సంగీతం, మరో వైపు క్లిక్.",
-"Abre una canción en el reproductor para ponerle clic.": "క్లిక్ జోడించడానికి ప్లేయర్‌లో ఒక పాట తెరవండి."
+"Abre una canción en el reproductor para ponerle clic.": "క్లిక్ జోడించడానికి ప్లేయర్‌లో ఒక పాట తెరవండి.",
+"Abrir canción o vídeo": "పాట లేదా వీడియో తెరవండి",
+"Vídeo con tu toma": "మీ రికార్డింగ్‌తో వీడియో"
 });

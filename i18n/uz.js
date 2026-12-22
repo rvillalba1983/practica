@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Bir quloqda klik",
 "Oído del clic": "Klik qulogʻi",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Oʻz minusingiz ustida chaling: musiqa bir tomonda, klik boshqasida.",
-"Abre una canción en el reproductor para ponerle clic.": "Klik qoʻshish uchun pleyerda qoʻshiq oching."
+"Abre una canción en el reproductor para ponerle clic.": "Klik qoʻshish uchun pleyerda qoʻshiq oching.",
+"Abrir canción o vídeo": "Qoʻshiq yoki video ochish",
+"Vídeo con tu toma": "Yozuvingiz bilan video"
 });

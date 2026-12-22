@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "এক কানে ক্লিক",
 "Oído del clic": "ক্লিকের কান",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "নিজের ব্যাকিং ট্র্যাকের সঙ্গে বাজান: এক পাশে সঙ্গীত, অন্য পাশে ক্লিক।",
-"Abre una canción en el reproductor para ponerle clic.": "ক্লিক যোগ করতে প্লেয়ারে একটি গান খুলুন।"
+"Abre una canción en el reproductor para ponerle clic.": "ক্লিক যোগ করতে প্লেয়ারে একটি গান খুলুন।",
+"Abrir canción o vídeo": "গান বা ভিডিও খুলুন",
+"Vídeo con tu toma": "আপনার রেকর্ডিংসহ ভিডিও"
 });

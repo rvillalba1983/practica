@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klik-hotsa belarri batean",
 "Oído del clic": "Klik-hotsaren belarria",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Jo zure basearen gainean: musika alde batetik eta klik-hotsa bestetik.",
-"Abre una canción en el reproductor para ponerle clic.": "Ireki abesti bat erreproduzigailuan klik-hotsa jartzeko."
+"Abre una canción en el reproductor para ponerle clic.": "Ireki abesti bat erreproduzigailuan klik-hotsa jartzeko.",
+"Abrir canción o vídeo": "Abestia edo bideoa ireki",
+"Vídeo con tu toma": "Bideoa zure grabazioarekin"
 });

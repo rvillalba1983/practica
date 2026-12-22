@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klik dina ceuli sabeulah",
 "Oído del clic": "Ceuli pikeun klik",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Maén bareng iringan anjeun: musik di sisi hiji, klik di sisi séjén.",
-"Abre una canción en el reproductor para ponerle clic.": "Buka lagu dina pamuter pikeun nambahkeun klik."
+"Abre una canción en el reproductor para ponerle clic.": "Buka lagu dina pamuter pikeun nambahkeun klik.",
+"Abrir canción o vídeo": "Buka lagu atawa vidéo",
+"Vídeo con tu toma": "Vidéo jeung rekaman anjeun"
 });

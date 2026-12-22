@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Click într-o ureche",
 "Oído del clic": "Urechea pentru click",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Cântă peste negativul tău: muzica pe o parte și clickul pe cealaltă.",
-"Abre una canción en el reproductor para ponerle clic.": "Deschide un cântec în player ca să-i pui click."
+"Abre una canción en el reproductor para ponerle clic.": "Deschide un cântec în player ca să-i pui click.",
+"Abrir canción o vídeo": "Deschide o piesă sau un videoclip",
+"Vídeo con tu toma": "Videoclip cu înregistrarea ta"
 });

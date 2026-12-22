@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "هڪ ڪن ۾ ڪلڪ",
 "Oído del clic": "ڪلڪ جو ڪن",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "پنهنجي بيڪنگ ٽريڪ تي وڄايو: هڪ پاسي موسيقي ۽ ٻئي پاسي ڪلڪ.",
-"Abre una canción en el reproductor para ponerle clic.": "ڪلڪ وجھڻ لاءِ پليئر ۾ ڪو گانو کوليو."
+"Abre una canción en el reproductor para ponerle clic.": "ڪلڪ وجھڻ لاءِ پليئر ۾ ڪو گانو کوليو.",
+"Abrir canción o vídeo": "گانو يا وڊيو کوليو",
+"Vídeo con tu toma": "توهان جي رڪارڊنگ سان وڊيو"
 });

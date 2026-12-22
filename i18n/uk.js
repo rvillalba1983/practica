@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Клік в одному вусі",
 "Oído del clic": "Вухо для кліку",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Грайте під свою мінусовку: музика з одного боку, клік з іншого.",
-"Abre una canción en el reproductor para ponerle clic.": "Відкрийте пісню у програвачі, щоб додати до неї клік."
+"Abre una canción en el reproductor para ponerle clic.": "Відкрийте пісню у програвачі, щоб додати до неї клік.",
+"Abrir canción o vídeo": "Відкрити пісню або відео",
+"Vídeo con tu toma": "Відео з вашим записом"
 });

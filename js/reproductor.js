@@ -7,13 +7,15 @@
  * cientos de MB entre hilos. Bucle A-B, bucles guardados por canción y «acelerar en cada vuelta».
  *
  * window.Practica (lo usan tempo.js y grabar.js):
- *   cancion           {id, nombre, buffer, dur, bpm, bucles, marcas: [{t, n}], ...} o null
+ *   cancion           {id, nombre, archivo, video, buffer, dur, bpm, bucles, marcas: [{t, n}], ...} o null
  *   estado            {sonando, pos, rate, semis, voz, a, b, bucle}
  *   salida            GainNode por el que sale la canción (grabar.js la escucha), ya con la voz bajada
  *   clic(pista | null)  clic encima de la canción (clic.js); va por la mesa de pista.js, en un oído, y no pasa por P.salida
  *   tocar(desde?), pausa(), ir(t), alternar(), ponerVelocidad(r), ponerTono(s)
  *   guardarCancion()  guarda bpm, bucles y ajustes de la canción actual
- * Eventos (Musica.on): 'cancion', 'pos', 'velocidad', 'sonando', 'bucle'
+ *   donde(t)          segundo de la canción que suena en el instante t del AudioContext
+ * Eventos (Musica.on): 'cancion', 'pos', 'velocidad', 'sonando', 'bucle' y 'tramo' ({t0, pos, rate, a, b}: desde el instante t0
+ *   la canción va por pos a esa velocidad, repitiendo de a a b si b > a; null cuando para)
  */
 (function () {
   'use strict';
@@ -85,9 +87,19 @@
   // Los dos motores dan el instante exacto en que suena cada segundo de la canción: el clic se programa con eso, y sigue
   // en su sitio al frenar, al saltar y al repetir un trozo.
   let miClic = null, pistaClic = null;
+  let tramo = null;         // lo que suena ahora (también lo sigue la imagen, si es un vídeo)
+  function ponTramo(x) { if (tramo || x) { tramo = x; M.emitir('tramo', x); } }
+  P.donde = function (t) {
+    if (!tramo) return E.pos;
+    let p = tramo.pos + Math.max(0, t - tramo.t0) * tramo.rate;
+    if (tramo.b > tramo.a && p >= tramo.b) p = tramo.a + (p - tramo.b) % (tramo.b - tramo.a);
+    return p;
+  };
   function clicDesde(t0, pos, rate) {
+    const b = bucleMotor();
+    ponTramo({ t0, pos, rate, a: b.loopStart, b: b.loopEnd });
     if (!pistaClic) return;
-    const ctx = M.ctx(), b = bucleMotor(), m = Pista.mesa(ctx);
+    const ctx = M.ctx(), m = Pista.mesa(ctx);
     m.usar(true, true);
     miClic = miClic || Pista.clic(ctx, m.clic);
     miClic.poner({ t0, pos, rate, a: b.loopStart, b: b.loopEnd, hasta: P.cancion.dur, pista: pistaClic });
@@ -226,6 +238,7 @@
     if (activo === 'directo') directoParar();
     if (activo === 'stretch' && nodo) nodo.stop();
     activo = null;
+    ponTramo(null);
   }
 
   // ---------- posición ----------
@@ -363,12 +376,17 @@
     });
   }
 
+  // Vídeo (22-dic): el sonido va por los motores de siempre; la imagen la enseña video.js (común)
+  const esVideo = f => !!(window.Video && Video.es(f));
+  const leerSonido = async f => (esVideo(f) ? Video.sonido(f, decodificar) : decodificar(await f.arrayBuffer()));
+  const NO_SE_ABRE = 'No se puede abrir ese archivo. Prueba con MP3, M4A, WAV, OGG o FLAC.';
+  const noSeAbre = e => { console.warn(e); estadoCarga(''); M.aviso(tr(e && /^Este vídeo/.test(e.message) ? e.message : NO_SE_ABRE), 6000); };
+
   async function abrirArchivo(f) {
     if (!f) return;
     estadoCarga(tr('Abriendo') + ' «' + f.name + '»…');
     let buf;
-    try { buf = await decodificar(await f.arrayBuffer()); }
-    catch (e) { estadoCarga(''); M.aviso(tr('No se puede abrir ese archivo. Prueba con MP3, M4A, WAV, OGG o FLAC.'), 6000); return; }
+    try { buf = await leerSonido(f); } catch (e) { noSeAbre(e); return; }
     const id = Pista.canciones.idDe(f);
     let reg = null;
     try { reg = await M.db.uno('canciones', id); } catch (e) {}
@@ -422,8 +440,7 @@
     if (!reg) return;
     estadoCarga(tr('Abriendo') + ' «' + reg.nombre + '»…');
     let buf;
-    try { buf = await decodificar(await reg.archivo.arrayBuffer()); }
-    catch (e) { estadoCarga(''); M.aviso(tr('No se puede abrir ese archivo. Prueba con MP3, M4A, WAV, OGG o FLAC.'), 6000); return; }
+    try { buf = await leerSonido(reg.archivo); } catch (e) { noSeAbre(e); return; }
     reg.usada = Date.now();
     M.db.guardar('canciones', reg).catch(() => {});
     poner(reg, buf, true);
@@ -432,7 +449,7 @@
   function poner(reg, buf, guardable) {
     P.pausa();
     cargada = null;
-    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], pista: reg.pista || null, tonica: reg.tonica != null ? reg.tonica : null, estereo: esEstereo(buf), guardable };
+    P.cancion = { id: reg.id, nombre: reg.nombre, archivo: reg.archivo, video: esVideo(reg.archivo), buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], pista: reg.pista || null, tonica: reg.tonica != null ? reg.tonica : null, estereo: esEstereo(buf), guardable };
     E.pos = reg.pos && reg.pos < buf.duration - 1 ? reg.pos : 0;
     E.a = reg.a != null ? reg.a : null; E.b = reg.b != null ? reg.b : null; E.bucle = false;
     E.rate = reg.rate || 1; E.semis = reg.semis || 0; E.voz = reg.voz || 0; ponVoz();
@@ -471,7 +488,7 @@
   }
 
   // ---------- interfaz ----------
-  let ui = {};
+  let ui = {}, pantalla = null;
 
   // ---------- tono de la canción (lo marca quien practica: no se detecta) ----------
   // Con el tono cambiado, la canción suena en otra nota: esa es la que se lleva al bordón de Afina.
@@ -514,13 +531,14 @@
     cuerpo.innerHTML = `
 <div class="abrir">
   <label class="boton grande primario"><input type="file" id="archivo" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.mp4,.webm" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3.5h16V16"/></svg><span>Abrir canción</span></label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3.5h16V16"/></svg><span>Abrir canción o vídeo</span></label>
   <button type="button" class="boton grande" id="deMis" hidden><span aria-hidden="true">🎧</span> <span>Abrir de Mis grabaciones</span></button>
   <p class="nota">MP3, M4A, WAV, OGG, FLAC o un vídeo. También puedes soltar el archivo aquí. No se sube: se queda en tu aparato.</p>
 </div>
 <p class="carga" id="carga" hidden></p>
 <div class="deck" id="deck" hidden>
   <p class="titulo-cancion" id="tituloCancion" dir="auto" translate="no"></p>
+  <div id="video"></div>
   <div class="onda" id="onda" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <canvas id="ondaLienzo"></canvas>
     <div class="marcas-onda" id="marcasOnda" aria-hidden="true"></div>
@@ -629,6 +647,17 @@
       tonica: $('tonica'), tonicaTxt: $('tonicaTxt'), voz: $('voz'), vozTxt: $('vozTxt'), vozNota: $('vozNota'), bordon: $('bBordon')
     };
 
+    if (window.Video) {
+      const ctx = () => M.ctx();
+      pantalla = Video.visor({
+        caja: $('video'), ver: M.ajustes.get('verVideo', true), alVer: si => M.ajustes.set('verVideo', si),
+        alternar: P.alternar, saltar: s => P.ir(E.pos + s),
+        // lo que se OYE ahora salió del motor hace lo que tarda la salida (con Bluetooth, bastante)
+        reloj: () => ({ sonando: E.sonando && !!tramo, rate: E.rate, pos: E.sonando && tramo ? P.donde(ctx().currentTime - (ctx().outputLatency || ctx().baseLatency || 0)) : E.pos })
+      });
+      M.on('cancion', c => pantalla.poner(c && c.video ? c.archivo : null));
+      ['tramo', 'sonando', 'velocidad'].forEach(ev => M.on(ev, pantalla.ajustar));
+    }
     if (window.Grabacion) { $('deMis').hidden = false; $('deMis').addEventListener('click', () => { M.ctx(); elegirDeMis(); }); }
     $('archivo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; M.ctx(); abrirArchivo(f); });
     // soltar archivo en cualquier parte
@@ -868,7 +897,7 @@
     ui.lista.innerHTML = '';
     todas.forEach(c => {
       const li = M.el(`<li data-id="${c.id}"><button type="button" class="ir"><b dir="auto" translate="no"></b><span translate="no">${M.tiempo(c.dur || 0).replace(/\.\d$/, '')}${c.bpm ? ' · ' + Math.round(c.bpm) + ' BPM' : ''}</span></button><button type="button" class="borrar" aria-label="Borrar">×</button></li>`);
-      li.querySelector('b').textContent = c.nombre;
+      li.querySelector('b').textContent = (esVideo(c.archivo) ? '🎬 ' : '') + c.nombre;
       if (P.cancion && P.cancion.id === c.id) li.classList.add('actual');
       ui.lista.appendChild(li);
     });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "เสียงคลิกหูข้างเดียว",
 "Oído del clic": "หูที่ฟังคลิก",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "เล่นไปกับแบ็กกิ้งแทร็ก เสียงเพลงข้างหนึ่ง คลิกอีกข้างหนึ่ง",
-"Abre una canción en el reproductor para ponerle clic.": "เปิดเพลงในเครื่องเล่นเพื่อใส่คลิก"
+"Abre una canción en el reproductor para ponerle clic.": "เปิดเพลงในเครื่องเล่นเพื่อใส่คลิก",
+"Abrir canción o vídeo": "เปิดเพลงหรือวิดีโอ",
+"Vídeo con tu toma": "วิดีโอพร้อมเสียงที่คุณอัด"
 });

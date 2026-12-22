@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Kilik a kunne ɗaya",
 "Oído del clic": "Kunnen kilik",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Yi kiɗa tare da kiɗan rakiyarka: kiɗa a gefe ɗaya, kilik a ɗayan.",
-"Abre una canción en el reproductor para ponerle clic.": "Buɗe waƙa a na'urar kunnawa don saka mata kilik."
+"Abre una canción en el reproductor para ponerle clic.": "Buɗe waƙa a na'urar kunnawa don saka mata kilik.",
+"Abrir canción o vídeo": "Buɗe waƙa ko bidiyo",
+"Vídeo con tu toma": "Bidiyo da rikodinka"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Clique num só ouvido",
 "Oído del clic": "Ouvido do clique",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Toque sobre a sua base: a música de um lado e o clique do outro.",
-"Abre una canción en el reproductor para ponerle clic.": "Abra uma música no reprodutor para lhe pôr clique."
+"Abre una canción en el reproductor para ponerle clic.": "Abra uma música no reprodutor para lhe pôr clique.",
+"Abrir canción o vídeo": "Abrir música ou vídeo",
+"Vídeo con tu toma": "Vídeo com a sua gravação"
 });

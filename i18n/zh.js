@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "单耳节拍声",
 "Oído del clic": "节拍声所在耳朵",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "跟着伴奏演奏：音乐在一侧，节拍声在另一侧。",
-"Abre una canción en el reproductor para ponerle clic.": "在播放器中打开一首歌，就能给它加节拍声。"
+"Abre una canción en el reproductor para ponerle clic.": "在播放器中打开一首歌，就能给它加节拍声。",
+"Abrir canción o vídeo": "打开歌曲或视频",
+"Vídeo con tu toma": "带你录音的视频"
 });

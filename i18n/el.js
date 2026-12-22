@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Κλικ στο ένα αυτί",
 "Oído del clic": "Αυτί για το κλικ",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Παίξε πάνω στο playback σου: η μουσική από τη μία πλευρά και το κλικ από την άλλη.",
-"Abre una canción en el reproductor para ponerle clic.": "Άνοιξε ένα τραγούδι στο πρόγραμμα αναπαραγωγής για να του βάλεις κλικ."
+"Abre una canción en el reproductor para ponerle clic.": "Άνοιξε ένα τραγούδι στο πρόγραμμα αναπαραγωγής για να του βάλεις κλικ.",
+"Abrir canción o vídeo": "Άνοιγμα τραγουδιού ή βίντεο",
+"Vídeo con tu toma": "Βίντεο με την ηχογράφησή σου"
 });
