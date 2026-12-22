@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Abbassa la voce",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Abbassa ciò che sta al centro della registrazione, di solito la voce. Non la toglie del tutto e può portarsi via altro.",
 "Esta grabación es mono: no se puede bajar la voz.": "Questa registrazione è mono: non si può abbassare la voce.",
+"Clic en un oído": "Click in un orecchio",
+"Oído del clic": "Orecchio del click",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Suona sulla tua base: la musica da un lato e il click dall'altro.",
+"Abre una canción en el reproductor para ponerle clic.": "Apri un brano nel lettore per aggiungergli il click."
 });

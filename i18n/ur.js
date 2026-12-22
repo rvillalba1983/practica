@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "گلوکار کی آواز کم کریں",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "ریکارڈنگ کے بیچ کی آواز کم کرتا ہے، جو عموماً گلوکار کی ہوتی ہے۔ مکمل ختم نہیں کرتا اور کچھ اور بھی کم ہو سکتا ہے۔",
 "Esta grabación es mono: no se puede bajar la voz.": "یہ ریکارڈنگ مونو ہے: گلوکار کی آواز کم نہیں ہو سکتی۔",
+"Clic en un oído": "ایک کان میں کلک",
+"Oído del clic": "کلک کا کان",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "اپنے بیکنگ ٹریک پر بجائیں: ایک طرف موسیقی اور دوسری طرف کلک۔",
+"Abre una canción en el reproductor para ponerle clic.": "کلک لگانے کے لیے پلیئر میں کوئی گانا کھولیں۔"
 });

@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "خفض صوت الغناء",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "يخفض ما يقع في وسط التسجيل، وهو الغناء عادةً. لا يزيله تمامًا وقد يأخذ معه شيئًا آخر.",
 "Esta grabación es mono: no se puede bajar la voz.": "هذا التسجيل أحادي (مونو): لا يمكن خفض صوت الغناء.",
+"Clic en un oído": "النقرة في أذن واحدة",
+"Oído del clic": "أذن النقرة",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "اعزف فوق المرافقة المسجّلة: الموسيقى في جهة والنقرة في الأخرى.",
+"Abre una canción en el reproductor para ponerle clic.": "افتح أغنية في المشغّل لتضيف إليها نقرة."
 });

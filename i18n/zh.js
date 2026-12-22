@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "降低人声",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "降低录音中央的声音，通常就是人声。不能完全去除，也可能带走一点别的声音。",
 "Esta grabación es mono: no se puede bajar la voz.": "这段录音是单声道，无法降低人声。",
+"Clic en un oído": "单耳节拍声",
+"Oído del clic": "节拍声所在耳朵",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "跟着伴奏演奏：音乐在一侧，节拍声在另一侧。",
+"Abre una canción en el reproductor para ponerle clic.": "在播放器中打开一首歌，就能给它加节拍声。"
 });

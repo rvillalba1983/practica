@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Приглушити голос",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Приглушує те, що звучить у центрі запису, зазвичай голос. Повністю не прибирає й може зачепити щось іще.",
 "Esta grabación es mono: no se puede bajar la voz.": "Цей запис моно: приглушити голос не можна.",
+"Clic en un oído": "Клік в одному вусі",
+"Oído del clic": "Вухо для кліку",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Грайте під свою мінусовку: музика з одного боку, клік з іншого.",
+"Abre una canción en el reproductor para ponerle clic.": "Відкрийте пісню у програвачі, щоб додати до неї клік."
 });

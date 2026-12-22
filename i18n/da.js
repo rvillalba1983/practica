@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Skru ned for sangen",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Skruer ned for det, der ligger midt i optagelsen, som regel sangen. Den forsvinder ikke helt, og andet kan ryge med.",
 "Esta grabación es mono: no se puede bajar la voz.": "Optagelsen er i mono: Der kan ikke skrues ned for sangen.",
+"Clic en un oído": "Klik i det ene øre",
+"Oído del clic": "Øre til klikket",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Spil til dit backingtrack: musikken i den ene side og klikket i den anden.",
+"Abre una canción en el reproductor para ponerle clic.": "Åbn en sang i afspilleren for at sætte klik på."
 });

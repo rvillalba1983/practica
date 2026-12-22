@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Vokalni pasaytirish",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Yozuv markazidagi tovushni, odatda vokalni pasaytiradi. Uni butunlay olib tashlamaydi, boshqa narsaga ham ta’sir qilishi mumkin.",
 "Esta grabación es mono: no se puede bajar la voz.": "Bu yozuv mono: vokalni pasaytirib bo‘lmaydi.",
+"Clic en un oído": "Bir quloqda klik",
+"Oído del clic": "Klik qulogʻi",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Oʻz minusingiz ustida chaling: musiqa bir tomonda, klik boshqasida.",
+"Abre una canción en el reproductor para ponerle clic.": "Klik qoʻshish uchun pleyerda qoʻshiq oching."
 });

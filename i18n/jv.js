@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Cilikna vokal",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Nyilikaké swara ing tengah rekaman, biasané vokal. Ora ilang kabèh lan swara liya bisa mèlu cilik.",
 "Esta grabación es mono: no se puede bajar la voz.": "Rekaman iki mono: vokalé ora bisa dicilikaké.",
+"Clic en un oído": "Klik ing kuping siji",
+"Oído del clic": "Kuping kanggo klik",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Dolanan nganggo iringan sampeyan: musik ing sisih siji, klik ing sisih liyane.",
+"Abre una canción en el reproductor para ponerle clic.": "Bukak lagu ing pamuter kanggo nambah klik."
 });

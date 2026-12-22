@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "ボーカルを下げる",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "録音の中央にある音（たいていボーカル）を下げます。完全には消えず、ほかの音も少し下がることがあります。",
 "Esta grabación es mono: no se puede bajar la voz.": "この録音はモノラルなので、ボーカルを下げられません。",
+"Clic en un oído": "片耳だけにクリック",
+"Oído del clic": "クリックの耳",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "バッキングトラックに合わせて演奏：片側に音楽、反対側にクリック。",
+"Abre una canción en el reproductor para ponerle clic.": "クリックを付けるには、プレーヤーで曲を開いてください。"
 });

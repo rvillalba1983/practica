@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "အဆိုသံ လျှော့ပါ",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "အသံသွင်းချက်ရဲ့ အလယ်မှာရှိတဲ့အသံ၊ များသောအားဖြင့် အဆိုသံကို လျှော့ပေးပါတယ်။ လုံးဝမဖျောက်နိုင်ဘဲ အခြားအသံလည်း လျော့သွားနိုင်ပါတယ်။",
 "Esta grabación es mono: no se puede bajar la voz.": "ဒီအသံသွင်းချက်က မိုနိုဖြစ်လို့ အဆိုသံကို လျှော့မရပါ။",
+"Clic en un oído": "နားတစ်ဖက်တည်းမှာ ကလစ်သံ",
+"Oído del clic": "ကလစ်သံ နား",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "သင့်နောက်ခံတေးနှင့်အတူ တီးပါ။ တစ်ဖက်မှာ ဂီတ၊ အခြားတစ်ဖက်မှာ ကလစ်သံ။",
+"Abre una canción en el reproductor para ponerle clic.": "ကလစ်သံ ထည့်ရန် ပလေယာတွင် သီချင်းတစ်ပုဒ် ဖွင့်ပါ။"
 });

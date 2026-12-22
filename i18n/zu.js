@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Yehlisa izwi lomculi",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Yehlisa okuphakathi nerekhodi, okuvame ukuba yizwi lomculi. Akulisusi ngokuphelele futhi kungase kwehlise nokunye.",
 "Esta grabación es mono: no se puede bajar la voz.": "Leli rekhodi liyi-mono: izwi lomculi alinakwehliswa.",
+"Clic en un oído": "Ukuchofa endlebeni eyodwa",
+"Oído del clic": "Indlebe yokuchofa",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Dlala phezu komculo wakho wokusekela: umculo ngakolunye uhlangothi, ukuchofa ngakolunye.",
+"Abre una canción en el reproductor para ponerle clic.": "Vula ingoma kusidlali ukuze ufake ukuchofa."
 });

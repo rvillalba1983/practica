@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Vokalı azalt",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Yazının mərkəzindəki səsi, adətən vokalı azaldır. Tam silmir və başqa səsləri də azalda bilər.",
 "Esta grabación es mono: no se puede bajar la voz.": "Bu yazı monodur: vokalı azaltmaq olmur.",
+"Clic en un oído": "Bir qulaqda klik",
+"Oído del clic": "Klik qulağı",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Öz minusunun üstündə çal: musiqi bir tərəfdə, klik o birində.",
+"Abre una canción en el reproductor para ponerle clic.": "Klik əlavə etmək üçün pleyerdə mahnı aç."
 });

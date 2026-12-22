@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "کم کردن صدای خواننده",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "آنچه در مرکز ضبط است، معمولاً صدای خواننده، را کم می‌کند. کاملاً حذفش نمی‌کند و شاید چیز دیگری را هم کم کند.",
 "Esta grabación es mono: no se puede bajar la voz.": "این ضبط مونو است: صدای خواننده را نمی‌توان کم کرد.",
+"Clic en un oído": "کلیک در یک گوش",
+"Oído del clic": "گوشِ کلیک",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "روی پلی‌بک خودت بنواز: موسیقی در یک سمت و کلیک در سمت دیگر.",
+"Abre una canción en el reproductor para ponerle clic.": "برای افزودن کلیک، آهنگی را در پخش‌کننده باز کن."
 });

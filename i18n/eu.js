@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Jaitsi ahotsa",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Grabazioaren erdian entzuten dena jaisten du, normalean ahotsa. Ez du guztiz kentzen eta beste zerbait ere eraman dezake.",
 "Esta grabación es mono: no se puede bajar la voz.": "Grabazio hau monoa da: ezin da ahotsa jaitsi.",
+"Clic en un oído": "Klik-hotsa belarri batean",
+"Oído del clic": "Klik-hotsaren belarria",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Jo zure basearen gainean: musika alde batetik eta klik-hotsa bestetik.",
+"Abre una canción en el reproductor para ponerle clic.": "Ireki abesti bat erreproduzigailuan klik-hotsa jartzeko."
 });

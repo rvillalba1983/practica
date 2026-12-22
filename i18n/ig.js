@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Wedata olu ọbụ abụ",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Na-ewedata ihe dị n'etiti ndekọ ahụ, nke na-abụkarị olu ọbụ abụ. Ọ naghị ewepụ ya kpamkpam, ọ nwekwara ike iwedata ihe ọzọ.",
 "Esta grabación es mono: no se puede bajar la voz.": "Ndekọ a bụ mono: a gaghị ewedatali olu ahụ.",
+"Clic en un oído": "Klik n'otu ntị",
+"Oído del clic": "Ntị klik",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Kpọọ n'elu egwu nkwado gị: egwu n'otu akụkụ, klik n'akụkụ nke ọzọ.",
+"Abre una canción en el reproductor para ponerle clic.": "Mepee abụ na ngwa ọkpụkpọ ka itinye ya klik."
 });

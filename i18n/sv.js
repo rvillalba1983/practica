@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Sänk sången",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Sänker det som ligger i mitten av inspelningen, oftast sången. Den försvinner inte helt och något annat kan följa med.",
 "Esta grabación es mono: no se puede bajar la voz.": "Inspelningen är i mono: sången kan inte sänkas.",
+"Clic en un oído": "Klick i ena örat",
+"Oído del clic": "Öra för klicket",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Spela till din bakgrund: musiken på ena sidan och klicket på den andra.",
+"Abre una canción en el reproductor para ponerle clic.": "Öppna en låt i spelaren för att lägga på klick."
 });

@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "ଗାୟକଙ୍କ ସ୍ୱର କମାନ୍ତୁ",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "ରେକର୍ଡିଂର ମଝିରେ ଥିବା ସ୍ୱର କମାଏ, ଯାହା ସାଧାରଣତଃ ଗାୟକଙ୍କର। ଏହା ପୂରା ଯାଏ ନାହିଁ ଓ ଅନ୍ୟ କିଛି ମଧ୍ୟ କମିପାରେ।",
 "Esta grabación es mono: no se puede bajar la voz.": "ଏହି ରେକର୍ଡିଂ ମୋନୋ: ଗାୟକଙ୍କ ସ୍ୱର କମାଯାଇପାରିବ ନାହିଁ।",
+"Clic en un oído": "ଗୋଟିଏ କାନରେ କ୍ଲିକ୍",
+"Oído del clic": "କ୍ଲିକ୍‌ର କାନ",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "ନିଜ ବ୍ୟାକିଂ ଟ୍ରାକ୍ ସହ ବଜାନ୍ତୁ: ଗୋଟିଏ ପାଖରେ ସଙ୍ଗୀତ, ଅନ୍ୟ ପାଖରେ କ୍ଲିକ୍।",
+"Abre una canción en el reproductor para ponerle clic.": "କ୍ଲିକ୍ ଯୋଡ଼ିବାକୁ ପ୍ଲେୟାରରେ ଗୀତ ଖୋଲନ୍ତୁ।"
 });

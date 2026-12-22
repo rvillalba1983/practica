@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Ztlumit zpěv",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Ztlumí to, co je uprostřed nahrávky, obvykle zpěv. Úplně ho neodstraní a může vzít i něco dalšího.",
 "Esta grabación es mono: no se puede bajar la voz.": "Tato nahrávka je mono: zpěv nelze ztlumit.",
+"Clic en un oído": "Klik do jednoho ucha",
+"Oído del clic": "Ucho pro klik",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Hraj na svůj podklad: hudba na jedné straně, klik na druhé.",
+"Abre una canción en el reproductor para ponerle clic.": "Otevři skladbu v přehrávači a přidej k ní klik."
 });
