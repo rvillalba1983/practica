@@ -10,6 +10,8 @@
  * (Grabacion.alinear, común a todas las apps) y se recuerda para este aparato.
  * Las tomas se guardan en IndexedDB del aparato como WAV (la tuya en mono, la canción en estéreo) y se
  * pueden escuchar juntas, con balance, y descargar (tu toma sola o la mezcla).
+ * Encima de un vídeo se apunta además qué trozo del vídeo sonaba en cada momento (toma.tramos: velocidad, saltos, vueltas):
+ * con eso y el archivo de la canción, video.js monta el vídeo con la mezcla. El vídeo no se guarda otra vez.
  */
 (function () {
   'use strict';
@@ -179,7 +181,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     // nivel del micro
     const an = ctx.createAnalyser(); an.fftSize = 1024; c.mic.connect(an);
     const datos = new Float32Array(an.fftSize);
-    grabando = { c, flujo, eco, an, inicio: performance.now(), conCancion, desde: P.estado.pos, rate: P.estado.rate, semis: P.estado.semis, lat: retrasoBase(flujo) };
+    grabando = { c, flujo, eco, an, inicio: performance.now(), conCancion, desde: P.estado.pos, rate: P.estado.rate, semis: P.estado.semis, lat: retrasoBase(flujo), tramos: conCancion && P.cancion.video ? [] : null };
     // pitido para cuadrar (común, Grabacion.pitido): suena, y la canción empieza al acabar
     const g0 = grabando, Pit = conCancion && window.Grabacion && Grabacion.pitido;
     if (Pit) {
@@ -209,6 +211,10 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     reloj = setTimeout(() => { if (grabando) { M.aviso(tr('Máximo 10 minutos por toma')); parar(); } }, MAX * 1000);
   }
 
+  M.on('tramo', x => {
+    if (grabando && grabando.tramos) grabando.tramos.push(x ? { t: x.t0, pos: x.pos, rate: x.rate, a: x.a, b: x.b } : { t: M.ctx().currentTime, fin: true });
+  });
+
   async function parar() {
     const g = grabando; if (!g) return;
     grabando = null;
@@ -229,11 +235,12 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     ui.zona.classList.remove('grabando');
     ui.nivel.style.setProperty('--nivel', 0);
     // con el pitido: retraso medido, deriva corregida y las pistas recortadas entre los dos pitidos
-    let latPit = null;
+    let latPit = null, quitado = 0;
     if (g.pit) {
       const i = t => Math.round(t * r.sr) - r.inicio;
       const c = Grabacion.pitido.cuadrar(r.mic, r.l, r.sr, i(g.pit.t), pitFin ? i(pitFin.t) : null, g.lat, (M.ctx().outputLatency || 0) + (M.ctx().baseLatency || 0));
       latPit = c.seg;
+      quitado = c.desde;
       const cola = Math.round((latPit == null ? g.lat : latPit) * r.sr);
       r.mic = c.mic.slice(c.desde, c.hasta + cola);
       r.l = r.l.slice(c.desde, c.hasta); r.r = r.r.slice(c.desde, c.hasta);
@@ -267,6 +274,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
       nombre: tr('Toma') + ' ' + (cuantas + 1),
       fecha: Date.now(), sr: r.sr, dur: n / r.sr,
       desde: g.desde, rate: g.rate, semis: g.semis,
+      tramos: g.tramos && g.tramos.some(x => !x.fin) ? g.tramos.map(x => Object.assign({}, x, { t: x.t - (r.inicio + quitado) / r.sr })) : null,
       mic: M.aWav([mic], r.sr),
       cancion: g.conCancion ? M.aWav([r.l.subarray(0, n), r.r.subarray(0, n)], r.sr) : null
     };
@@ -324,7 +332,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     return ((t.cancionNombre ? t.cancionNombre + ' - ' : '') + t.nombre + ' ' + f.getFullYear() + p(f.getMonth() + 1) + p(f.getDate()) + '-' + p(f.getHours()) + p(f.getMinutes())).replace(/[\\/:*?"<>|]+/g, '_');
   }
 
-  async function mezcla(t) {
+  async function mezclaPcm(t) {
     const [bm, bc] = await Promise.all([decodificar(t.mic), t.cancion ? decodificar(t.cancion) : null]);
     const b = balance(), n = bm.length, L = new Float32Array(n), R = new Float32Array(n);
     const m = bm.getChannelData(0);
@@ -336,7 +344,15 @@ registerProcessor('practica-captura', PracticaCaptura);`;
       pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
     }
     if (pk > 0.98) { const k = 0.98 / pk; for (let i = 0; i < n; i++) { L[i] *= k; R[i] *= k; } }
-    return M.aWav([L, R], bm.sampleRate);
+    return { canales: [L, R], sr: bm.sampleRate };
+  }
+  const mezcla = t => mezclaPcm(t).then(m => M.aWav(m.canales, m.sr));
+
+  // La imagen del vídeo original, por donde iba al grabar, con la mezcla tal como esté el balance
+  function videoDe(t) {
+    pararToma(); P.pausa();
+    const archivo = P.cancion.archivo;
+    Video.panel({ nombre: nombreArchivo(t), preparar: async (progreso, senal) => Video.montar(Object.assign({ archivo, tramos: t.tramos, progreso, senal }, await mezclaPcm(t))) });
   }
 
   // Lito, 20-dic: la toma (con la canción, como suena la mezcla) pasa a «Mis grabaciones», que ven
@@ -366,6 +382,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
           <button type="button" class="boton oir">Escuchar</button>
           <button type="button" class="boton bajar-yo">Tu toma (WAV)</button>
           ${t.cancion ? '<button type="button" class="boton bajar-mezcla">Mezcla (WAV)</button>' : ''}
+          ${t.tramos && P.cancion && P.cancion.video && window.Video && Video.montar ? '<button type="button" class="boton de-video">Vídeo con tu toma</button>' : ''}
           ${window.Grabacion ? '<button type="button" class="boton a-mis">A Mis grabaciones</button>' : ''}
           <button type="button" class="borrar" aria-label="Borrar">×</button>
         </div></li>`);
@@ -374,6 +391,8 @@ registerProcessor('practica-captura', PracticaCaptura);`;
       li.querySelector('.bajar-yo').addEventListener('click', () => M.descargar(t.mic, nombreArchivo(t) + '.wav'));
       const bm = li.querySelector('.bajar-mezcla');
       if (bm) bm.addEventListener('click', async () => { bm.disabled = true; try { M.descargar(await mezcla(t), nombreArchivo(t) + ' (' + tr('mezcla') + ').wav'); } finally { bm.disabled = false; } });
+      const dv = li.querySelector('.de-video');
+      if (dv) dv.addEventListener('click', () => videoDe(t));
       const am = li.querySelector('.a-mis');
       if (am) am.addEventListener('click', async () => {
         am.disabled = true;
