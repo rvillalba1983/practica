@@ -12,5 +12,6 @@ El código propio está bajo 0BSD (ver `LICENSE`). Los componentes de esta lista
 | DM Mono | recurso (tipografía) | OFL-1.1 | Google Fonts | servida desde `/musica-comun/v1/fuentes/dm-mono/` (con OFL.txt) |
 | Supabase | servicio | Términos de Supabase | https://supabase.com | sesión y métricas anónimas (vía musica-comun); un fork debe usar su propio proyecto |
 | Signalsmith Stretch (cambiar tempo y tono) | dependencia | MIT | https://github.com/Signalsmith-Audio/signalsmith-stretch | `js/lib/signalsmith-stretch.js` (aviso en `js/lib/LICENCIA-signalsmith.txt`) |
+| Guitarra española: muestras de nailon FluidR3_GM, Frank Wen (Pasar a notas) | recurso externo | CC BY 3.0 | https://github.com/gleitz/midi-js-soundfonts | `/musica-comun/v1/utilidades/nylon/` (no está en este repositorio) |
 | Iconos e imágenes (`img/`) | recurso | propios del autor, 0BSD | — | `img/` |
 | Código asistido por IA (Claude) | IA | revisado y asumido por el autor; publicado como propio bajo 0BSD | commits con «Co-Authored-By: Claude» | todo el repo |

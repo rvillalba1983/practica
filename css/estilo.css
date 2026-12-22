@@ -249,3 +249,27 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .perilla-cab { gap: 8px; }
 .perilla-cab label { overflow-wrap: anywhere; hyphens: auto; }
 .perilla-cab output { flex: none; }
+
+/* Pasar a notas (23-dic) */
+.oculto { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.nt-crono { font: 500 1.3rem 'DM Mono', monospace; color: var(--cinta); }
+.nt-caja { overflow-x: auto; direction: ltr; background: #10141A; border: 1px solid var(--borde); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.nt-caja svg { display: block; user-select: none; -webkit-user-select: none; }
+.nt-caja text { font: 500 13px 'Instrument Sans', sans-serif; fill: var(--suave); }
+.nt-caja .nt-traste { font: 500 17px 'DM Mono', monospace; fill: var(--crema); }
+.nt-cuerda { stroke: var(--borde); stroke-width: 1; }
+.nt-toque { fill: transparent; }
+.nt-nota { cursor: pointer; }
+.nt-bloque { fill: var(--ambar); opacity: .8; }
+.nt-hueco { fill: #10141A; }
+.nt-voz { fill: none; stroke: var(--cinta); stroke-width: 2.2; stroke-linejoin: round; pointer-events: none; }
+.nt-nombres { pointer-events: none; }
+.nt-cabeza { stroke: var(--crema); stroke-width: 1.5; pointer-events: none; }
+.nt-nota.ahora .nt-bloque { fill: var(--vu); opacity: 1; }
+.nt-nota.ahora .nt-traste { fill: var(--vu); }
+.nt-volumenes, .nt-ajustes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 14px; max-width: 560px; }
+.nt-volumenes label, .nt-ajustes label { display: grid; gap: 4px; font-weight: 600; }
+.nt-volumenes input { width: 100%; accent-color: var(--cinta); min-height: 32px; }
+.nt-ajustes select { width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel2); color: var(--crema); }
+#ntResultado { margin-top: 18px; }
+@media (max-width: 480px) { .nt-ajustes { grid-template-columns: minmax(0, 1fr); } }
