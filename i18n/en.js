@@ -177,5 +177,8 @@ I18N.add({
 "Esta melodía no cabe entera en el mástil con esa cejilla.": "The whole melody doesn't fit on the neck with that capo.",
 "La guitarra suena más aguda que tu voz, para que todas las notas quepan en el mástil.": "The guitar sounds higher than your voice, so that every note fits on the neck.",
 "La guitarra suena más grave que tu voz, para que todas las notas quepan en el mástil.": "The guitar sounds lower than your voice, so that every note fits on the neck.",
-"Notas encontradas": "Notes found"
+"Notas encontradas": "Notes found",
+"Oír lo grabado": "Play the recording",
+"Volumen recogido": "Level picked up",
+"El micrófono casi no recoge sonido. Mira que no esté tapado y que no haya otra app usándolo, y quita los auriculares Bluetooth.": "The microphone is picking up almost no sound. Check that it isn't covered or in use by another app, and disconnect Bluetooth headphones."
 });

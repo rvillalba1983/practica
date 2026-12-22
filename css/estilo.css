@@ -273,3 +273,4 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .nt-ajustes select { width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel2); color: var(--crema); }
 #ntResultado { margin-top: 18px; }
 @media (max-width: 480px) { .nt-ajustes { grid-template-columns: minmax(0, 1fr); } }
+#ntFallo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
