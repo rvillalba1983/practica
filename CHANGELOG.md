@@ -7,6 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ### Añadido
 - Pitido para cuadrar: al grabar encima suena un pitido corto antes y después, que mide el retraso y se recorta solo. Se puede apagar en «Ajustar el retraso».
+- «Clic en un oído»: pone un clic encima de la canción abierta, la música por un lado y el clic por el otro, con cuenta de entrada. Funciona también al frenar, cambiar el tono y en bucle. Avisa si el tempo de la grabación cambia y se puede descargar (pieza común `pista.js` de musica-comun).
 - Secciones: marca dónde empieza cada parte de la canción (estrofa, estribillo…), salta a ella o repítela con un toque (tecla M).
 - «Bajar la voz»: resta lo que está en el centro de la grabación estéreo y conserva graves y agudos. No es separación con IA.
 - Atajos del icono (Android y ordenador): Grabar encima, Tempo de una canción, Mi práctica.

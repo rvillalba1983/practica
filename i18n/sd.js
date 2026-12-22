@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "ڳائڻ جو آواز گهٽايو",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "رڪارڊنگ جي وچ وارو آواز گهٽائي ٿو، جيڪو اڪثر ڳائڻ جو هوندو آهي. مڪمل ختم نٿو ڪري ۽ ٻيو ڪجهه به گهٽجي سگهي ٿو.",
 "Esta grabación es mono: no se puede bajar la voz.": "هي رڪارڊنگ مونو آهي: ڳائڻ جو آواز گهٽائي نٿو سگهجي.",
+"Clic en un oído": "هڪ ڪن ۾ ڪلڪ",
+"Oído del clic": "ڪلڪ جو ڪن",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "پنهنجي بيڪنگ ٽريڪ تي وڄايو: هڪ پاسي موسيقي ۽ ٻئي پاسي ڪلڪ.",
+"Abre una canción en el reproductor para ponerle clic.": "ڪلڪ وجھڻ لاءِ پليئر ۾ ڪو گانو کوليو."
 });

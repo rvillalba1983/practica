@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "பாடகர் குரலைக் குறை",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "பதிவின் நடுவில் உள்ள ஒலியை, பொதுவாகப் பாடகர் குரலைக் குறைக்கிறது. முழுவதும் நீங்காது; வேறு சில ஒலிகளும் குறையலாம்.",
 "Esta grabación es mono: no se puede bajar la voz.": "இப்பதிவு மோனோ: பாடகர் குரலைக் குறைக்க முடியாது.",
+"Clic en un oído": "ஒரு காதில் கிளிக்",
+"Oído del clic": "கிளிக் காது",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "உங்கள் பின்னணி டிராக்குடன் வாசியுங்கள்: ஒரு பக்கம் இசை, மறுபக்கம் கிளிக்.",
+"Abre una canción en el reproductor para ponerle clic.": "கிளிக் சேர்க்க பிளேயரில் ஒரு பாடலைத் திறக்கவும்."
 });

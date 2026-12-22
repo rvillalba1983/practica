@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Kecilkan vokal",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Mengecilkan suara di tengah rekaman, biasanya vokal. Tidak hilang sepenuhnya dan suara lain bisa ikut mengecil.",
 "Esta grabación es mono: no se puede bajar la voz.": "Rekaman ini mono: vokal tidak bisa dikecilkan.",
+"Clic en un oído": "Klik di satu telinga",
+"Oído del clic": "Telinga untuk klik",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Bermain dengan musik latar Anda: musik di satu sisi, klik di sisi lain.",
+"Abre una canción en el reproductor para ponerle clic.": "Buka lagu di pemutar untuk menambahkan klik."
 });

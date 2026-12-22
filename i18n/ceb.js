@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Hinayi ang tingog",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Mohinay sa anaa sa tunga sa recording, nga kasagaran mao ang tingog. Dili kini hingpit nga makuha ug mahimong mohinay ang uban pa.",
 "Esta grabación es mono: no se puede bajar la voz.": "Mono kining recording: dili mahinayan ang tingog.",
+"Clic en un oído": "Click sa usa ka dalunggan",
+"Oído del clic": "Dalunggan sa click",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Pagtugtog uban sa imong backing track: musika sa usa ka kilid, click sa pikas.",
+"Abre una canción en el reproductor para ponerle clic.": "Ablihi ang usa ka kanta sa player aron butangan og click."
 });

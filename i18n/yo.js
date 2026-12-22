@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Dín ohùn olórin kù",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Ó ń dín ohun tó wà ní àárín gbígbà sílẹ̀ kù, tó sábà máa ń jẹ́ ohùn olórin. Kò yọ ọ́ kúrò pátápátá, ó sì lè dín nǹkan míì kù.",
 "Esta grabación es mono: no se puede bajar la voz.": "Mono ni gbígbà yìí: a kò lè dín ohùn olórin kù.",
+"Clic en un oído": "Kíìlì nínú etí kan",
+"Oído del clic": "Etí kíìlì",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Ṣeré lórí orin ìtìlẹ́yìn rẹ: orin ní ẹ̀gbẹ́ kan, kíìlì ní èkejì.",
+"Abre una canción en el reproductor para ponerle clic.": "Ṣí orin kan nínú ẹ̀rọ orin láti fi kíìlì sí i."
 });

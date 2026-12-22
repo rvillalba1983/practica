@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "د سندرغاړي غږ ټیټول",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "هغه څه ټیټوي چې د ثبت په منځ کې وي، چې معمولاً د سندرغاړي غږ دی. بشپړ یې نه لرې کوي او ښايي نور څه هم ټیټ کړي.",
 "Esta grabación es mono: no se puede bajar la voz.": "دا ثبت مونو دی: د سندرغاړي غږ نه شي ټیټېدای.",
+"Clic en un oído": "په یوه غوږ کې کلیک",
+"Oído del clic": "د کلیک غوږ",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "د خپل شاليد ټرېک سره وغږوئ: موسیقي په یوه اړخ او کلیک په بل کې.",
+"Abre una canción en el reproductor para ponerle clic.": "د کلیک زیاتولو لپاره په غږوونکي کې سندره پرانیزئ."
 });

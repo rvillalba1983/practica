@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "የዘፋኙን ድምፅ ቀንስ",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "በቅጂው መሃል ያለውን ድምፅ፣ አብዛኛውን ጊዜ የዘፋኙን፣ ይቀንሳል። ሙሉ በሙሉ አያጠፋውም፤ ሌላ ነገርም ሊቀንስ ይችላል።",
 "Esta grabación es mono: no se puede bajar la voz.": "ይህ ቅጂ ሞኖ ነው፦ የዘፋኙን ድምፅ መቀነስ አይቻልም።",
+"Clic en un oído": "ክሊክ በአንድ ጆሮ",
+"Oído del clic": "የክሊክ ጆሮ",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "በማጀቢያህ ላይ ተጫወት፦ ሙዚቃ በአንድ ጎን፣ ክሊክ በሌላው።",
+"Abre una canción en el reproductor para ponerle clic.": "ክሊክ ለመጨመር በማጫወቻው ውስጥ ዘፈን ክፈት።"
 });

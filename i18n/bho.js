@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "गायक के आवाज कम करीं",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "रिकॉर्डिंग के बीच वाला आवाज कम करेला, जवन अक्सर गायक के होला। पूरा ना हटे आ कुछ अउरी भी कम हो सकेला।",
 "Esta grabación es mono: no se puede bajar la voz.": "ई रिकॉर्डिंग मोनो बा: गायक के आवाज कम ना हो सके।",
+"Clic en un oído": "एगो कान में क्लिक",
+"Oído del clic": "क्लिक वाला कान",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "अपना बैकिंग ट्रैक पर बजाईं: एक ओर संगीत आ दोसरा ओर क्लिक।",
+"Abre una canción en el reproductor para ponerle clic.": "क्लिक जोड़े खातिर प्लेयर में कवनो गाना खोलीं।"
 });

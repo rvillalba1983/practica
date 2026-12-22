@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Abaixar la veu",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Abaixa el que sona al centre de la gravació, que sol ser la veu. No la treu del tot i es pot endur alguna cosa més.",
 "Esta grabación es mono: no se puede bajar la voz.": "Aquesta gravació és mono: no es pot abaixar la veu.",
+"Clic en un oído": "Clic en una orella",
+"Oído del clic": "Orella del clic",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Toca damunt de la teva base: la música per un costat i el clic per l'altre.",
+"Abre una canción en el reproductor para ponerle clic.": "Obre una cançó al reproductor per posar-hi clic."
 });

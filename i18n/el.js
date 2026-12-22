@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Χαμήλωσε τη φωνή",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Χαμηλώνει ό,τι βρίσκεται στο κέντρο της ηχογράφησης, συνήθως τη φωνή. Δεν την αφαιρεί εντελώς και μπορεί να πάρει μαζί και κάτι άλλο.",
 "Esta grabación es mono: no se puede bajar la voz.": "Η ηχογράφηση είναι μονοφωνική: η φωνή δεν χαμηλώνει.",
+"Clic en un oído": "Κλικ στο ένα αυτί",
+"Oído del clic": "Αυτί για το κλικ",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Παίξε πάνω στο playback σου: η μουσική από τη μία πλευρά και το κλικ από την άλλη.",
+"Abre una canción en el reproductor para ponerle clic.": "Άνοιξε ένα τραγούδι στο πρόγραμμα αναπαραγωγής για να του βάλεις κλικ."
 });

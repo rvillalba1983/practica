@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "ಗಾಯಕರ ಧ್ವನಿ ಕಡಿಮೆ ಮಾಡಿ",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "ರೆಕಾರ್ಡಿಂಗ್‌ನ ಮಧ್ಯದಲ್ಲಿರುವ ಧ್ವನಿಯನ್ನು, ಸಾಮಾನ್ಯವಾಗಿ ಗಾಯಕರ ಧ್ವನಿಯನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ. ಪೂರ್ತಿ ಹೋಗುವುದಿಲ್ಲ, ಬೇರೆ ಏನಾದರೂ ಕಡಿಮೆಯಾಗಬಹುದು.",
 "Esta grabación es mono: no se puede bajar la voz.": "ಈ ರೆಕಾರ್ಡಿಂಗ್ ಮೋನೋ: ಗಾಯಕರ ಧ್ವನಿ ಕಡಿಮೆ ಮಾಡಲಾಗುವುದಿಲ್ಲ.",
+"Clic en un oído": "ಒಂದು ಕಿವಿಯಲ್ಲಿ ಕ್ಲಿಕ್",
+"Oído del clic": "ಕ್ಲಿಕ್‌ನ ಕಿವಿ",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "ನಿಮ್ಮ ಬ್ಯಾಕಿಂಗ್ ಟ್ರ್ಯಾಕ್ ಜೊತೆ ನುಡಿಸಿ: ಒಂದು ಬದಿ ಸಂಗೀತ, ಇನ್ನೊಂದು ಬದಿ ಕ್ಲಿಕ್.",
+"Abre una canción en el reproductor para ponerle clic.": "ಕ್ಲಿಕ್ ಸೇರಿಸಲು ಪ್ಲೇಯರ್‌ನಲ್ಲಿ ಹಾಡು ತೆರೆಯಿರಿ."
 });

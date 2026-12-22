@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Ének halkítása",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Azt halkítja, ami a felvétel közepén szól, ez általában az ének. Nem tünteti el teljesen, és mást is halkíthat.",
 "Esta grabación es mono: no se puede bajar la voz.": "Ez a felvétel mono: az ének nem halkítható.",
+"Clic en un oído": "Klikk az egyik fülbe",
+"Oído del clic": "Klikk füle",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Játssz a zenei alapodra: egyik oldalon a zene, a másikon a klikk.",
+"Abre una canción en el reproductor para ponerle clic.": "Nyiss meg egy dalt a lejátszóban, hogy klikket adj hozzá."
 });

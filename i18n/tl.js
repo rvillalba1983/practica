@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Hinaan ang boses",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Hinihinaan ang nasa gitna ng recording, na kadalasan ay ang boses. Hindi ito tuluyang naaalis at maaaring may iba pang humina.",
 "Esta grabación es mono: no se puede bajar la voz.": "Mono ang recording na ito: hindi mahihinaan ang boses.",
+"Clic en un oído": "Click sa isang tainga",
+"Oído del clic": "Tainga ng click",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Tumugtog kasabay ng backing track mo: musika sa isang panig, click sa kabila.",
+"Abre una canción en el reproductor para ponerle clic.": "Magbukas ng kanta sa player para lagyan ito ng click."
 });

@@ -10,6 +10,7 @@
  *   cancion           {id, nombre, buffer, dur, bpm, bucles, marcas: [{t, n}], ...} o null
  *   estado            {sonando, pos, rate, semis, voz, a, b, bucle}
  *   salida            GainNode por el que sale la canción (grabar.js la escucha), ya con la voz bajada
+ *   clic(pista | null)  clic encima de la canción (clic.js); va por la mesa de pista.js, en un oído, y no pasa por P.salida
  *   tocar(desde?), pausa(), ir(t), alternar(), ponerVelocidad(r), ponerTono(s)
  *   guardarCancion()  guarda bpm, bucles y ajustes de la canción actual
  * Eventos (Musica.on): 'cancion', 'pos', 'velocidad', 'sonando', 'bucle'
@@ -36,7 +37,7 @@
     const ctx = M.ctx();
     P.salida = ctx.createGain();
     P.salida.gain.value = M.ajustes.get('volumen', 1);
-    P.salida.connect(ctx.destination);
+    P.salida.connect(Pista.mesa(ctx).musica);      // tal cual a los altavoces, salvo con el clic en un oído
     crearVoz(ctx);
     return P.salida;
   }
@@ -80,6 +81,31 @@
     return dif > suma * 1e-4;
   }
 
+  // ---------- clic encima (22-dic) ----------
+  // Los dos motores dan el instante exacto en que suena cada segundo de la canción: el clic se programa con eso, y sigue
+  // en su sitio al frenar, al saltar y al repetir un trozo.
+  let miClic = null, pistaClic = null;
+  function clicDesde(t0, pos, rate) {
+    if (!pistaClic) return;
+    const ctx = M.ctx(), b = bucleMotor(), m = Pista.mesa(ctx);
+    m.usar(true, true);
+    miClic = miClic || Pista.clic(ctx, m.clic);
+    miClic.poner({ t0, pos, rate, a: b.loopStart, b: b.loopEnd, hasta: P.cancion.dur, pista: pistaClic });
+  }
+  P.clic = function (pista) {
+    pistaClic = Pista.vale(pista) && pista.clic ? pista : null;
+    if (miClic) miClic.parar();
+    if (!pistaClic) { if (P.salida) Pista.mesa(M.ctx()).usar(false); return; }
+    if (activo === 'directo' && dir) clicDesde(dir.t0, dir.off, 1);
+    else if (activo === 'stretch' && nodo) mandar({});
+  };
+  // orden al motor de estirar; contesta con el instante y la posición desde los que cuenta
+  let ordenes = 0;
+  function mandar(o) {
+    const yo = ++ordenes;
+    nodo.schedule(o).then(r => { if (yo === ordenes && activo === 'stretch' && r) clicDesde(r.output, r.input, r.rate); });
+  }
+
   // Dos motores: al 100 % y sin cambiar el tono suena el archivo tal cual (AudioBufferSourceNode: calidad
   // original y casi sin gasto); para frenar o cambiar el tono, Signalsmith Stretch. Se pasa de uno a otro
   // al vuelo, con un fundido corto.
@@ -100,6 +126,7 @@
     src.connect(g); salida(); g.connect(voz.entrada);
     src.start(t0, pos);
     dir = { src, g, t0, off: pos };
+    clicDesde(t0, pos, 1);
     clearInterval(reloj);
     reloj = setInterval(() => { if (dir) alTiempo(directoPos()); }, 40);
   }
@@ -191,10 +218,11 @@
     if (yo !== turno || !E.sonando) return false;
     parar();
     activo = 'stretch';
-    n.schedule(Object.assign({ active: true, input: pos, rate: E.rate, semitones: E.semis }, bucleMotor()));
+    mandar(Object.assign({ active: true, input: pos, rate: E.rate, semitones: E.semis }, bucleMotor()));
     return true;
   }
   function parar() {
+    if (miClic) miClic.parar();
     if (activo === 'directo') directoParar();
     if (activo === 'stretch' && nodo) nodo.stop();
     activo = null;
@@ -248,7 +276,7 @@
     t = Math.max(0, Math.min(P.cancion.dur, t));
     E.pos = t;
     if (E.sonando) {
-      if (activo === 'stretch' && nodo) nodo.schedule({ input: t });
+      if (activo === 'stretch' && nodo) mandar({ input: t });
       else if (activo === 'directo') { directoParar(); directoTocar(t); }
     }
     M.emitir('pos', t);
@@ -262,7 +290,7 @@
   function aplicarBucle() {
     if (E.sonando) {
       const b = bucleMotor();
-      if (activo === 'stretch' && nodo) nodo.schedule(b);
+      if (activo === 'stretch' && nodo) mandar(b);
       else if (activo === 'directo' && dir) {
         const pos = directoPos();
         dir.src.loop = b.loopEnd > b.loopStart;
@@ -270,6 +298,7 @@
         // la posición se cuenta desde aquí con el bucle nuevo
         dir.off = pos; dir.t0 = M.ctx().currentTime;
         if (dir.src.loop && pos >= b.loopEnd) P.ir(b.loopStart);
+        else clicDesde(dir.t0, pos, 1);
       }
     }
     M.emitir('bucle', E);
@@ -279,7 +308,7 @@
   function cambio(sobre) {
     if (!E.sonando) return;
     const quiere = natural() ? 'directo' : 'stretch';
-    if (quiere === activo) { if (activo === 'stretch' && nodo) nodo.schedule(sobre); return; }
+    if (quiere === activo) { if (activo === 'stretch' && nodo) mandar(sobre); return; }
     const pos = activo === 'directo' ? directoPos() : E.pos;
     E.pos = pos;
     arrancar(pos);
@@ -310,7 +339,6 @@
   }
 
   // ---------- canciones guardadas ----------
-  function idDe(f) { return 'c' + (f.name + '|' + f.size + '|' + (f.lastModified || 0)).split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7).toString(36).replace('-', 'n'); }
   let guardarT = 0;
   function guardarAjustes() {
     clearTimeout(guardarT);
@@ -341,7 +369,7 @@
     let buf;
     try { buf = await decodificar(await f.arrayBuffer()); }
     catch (e) { estadoCarga(''); M.aviso(tr('No se puede abrir ese archivo. Prueba con MP3, M4A, WAV, OGG o FLAC.'), 6000); return; }
-    const id = idDe(f);
+    const id = Pista.canciones.idDe(f);
     let reg = null;
     try { reg = await M.db.uno('canciones', id); } catch (e) {}
     const nombre = f.name.replace(/\.[a-z0-9]{2,5}$/i, '');
@@ -404,7 +432,7 @@
   function poner(reg, buf, guardable) {
     P.pausa();
     cargada = null;
-    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], tonica: reg.tonica != null ? reg.tonica : null, estereo: esEstereo(buf), guardable };
+    P.cancion = { id: reg.id, nombre: reg.nombre, buffer: buf, dur: buf.duration, bpm: reg.bpm || null, beat0: reg.beat0 || 0, bucles: reg.bucles || [], marcas: reg.marcas || [], pista: reg.pista || null, tonica: reg.tonica != null ? reg.tonica : null, estereo: esEstereo(buf), guardable };
     E.pos = reg.pos && reg.pos < buf.duration - 1 ? reg.pos : 0;
     E.a = reg.a != null ? reg.a : null; E.b = reg.b != null ? reg.b : null; E.bucle = false;
     E.rate = reg.rate || 1; E.semis = reg.semis || 0; E.voz = reg.voz || 0; ponVoz();

@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Giảm giọng hát",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Giảm phần nằm giữa bản thu, thường là giọng hát. Không bỏ hẳn được và có thể giảm luôn thứ khác.",
 "Esta grabación es mono: no se puede bajar la voz.": "Bản thu này là mono: không giảm được giọng hát.",
+"Clic en un oído": "Tiếng click một bên tai",
+"Oído del clic": "Tai nghe click",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Chơi trên nhạc nền của bạn: nhạc một bên, click bên kia.",
+"Abre una canción en el reproductor para ponerle clic.": "Mở một bài trong trình phát để thêm click."
 });

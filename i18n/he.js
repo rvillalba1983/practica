@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "הנמכת השירה",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "מנמיך את מה שנמצא במרכז ההקלטה, בדרך כלל השירה. לא מסיר אותה לגמרי ועלול לקחת איתו עוד משהו.",
 "Esta grabación es mono: no se puede bajar la voz.": "ההקלטה הזאת במונו: אי אפשר להנמיך את השירה.",
+"Clic en un oído": "קליק באוזן אחת",
+"Oído del clic": "האוזן של הקליק",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "לנגן מעל הפלייבק שלך: המוזיקה בצד אחד והקליק בצד השני.",
+"Abre una canción en el reproductor para ponerle clic.": "יש לפתוח שיר בנגן כדי להוסיף לו קליק."
 });

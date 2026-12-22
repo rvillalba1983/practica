@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "ഗായകശബ്ദം കുറയ്ക്കുക",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "റെക്കോർഡിങ്ങിന്റെ നടുവിലുള്ള ശബ്ദം, സാധാരണ ഗായകശബ്ദം, കുറയ്ക്കുന്നു. പൂർണ്ണമായി പോകില്ല; മറ്റെന്തെങ്കിലും കുറഞ്ഞേക്കാം.",
 "Esta grabación es mono: no se puede bajar la voz.": "ഈ റെക്കോർഡിങ് മോണോ ആണ്: ഗായകശബ്ദം കുറയ്ക്കാനാവില്ല.",
+"Clic en un oído": "ഒരു ചെവിയിൽ ക്ലിക്ക്",
+"Oído del clic": "ക്ലിക്കിന്റെ ചെവി",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "നിങ്ങളുടെ ബാക്കിങ് ട്രാക്കിനൊപ്പം വായിക്കുക: ഒരു വശത്ത് സംഗീതം, മറുവശത്ത് ക്ലിക്ക്.",
+"Abre una canción en el reproductor para ponerle clic.": "ക്ലിക്ക് ചേർക്കാൻ പ്ലെയറിൽ ഒരു പാട്ട് തുറക്കുക."
 });
