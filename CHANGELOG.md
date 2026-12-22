@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 ## [Sin publicar]
 
 ### Corregido
+- «Pasar a notas» decía que no oía nada con la voz floja o con un golpe al tocar el móvil. Además, ahora se ve el nivel del micro al grabar y, si no salen notas, se puede oír lo grabado.
 - «Tus tomas»: el balance podía quedarse todo en la canción (un toque sin querer se recordaba para siempre) y la toma no se oía ni en la mezcla ni en el vídeo. Ahora se ve el tanto por ciento de cada lado, un extremo no se recuerda y al guardar una toma nunca se queda a cero.
 - «Oírme mientras grabo» sin auriculares se acoplaba y dejaba un pitido continuo: ahora se detecta y se apaga solo, y no suena durante el pitido de cuadrar.
 - El interruptor «Pitido para cuadrar» está a la vista, junto a «Oírme mientras grabo».

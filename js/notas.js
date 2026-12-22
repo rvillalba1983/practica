@@ -13,6 +13,9 @@
   const PX = 84, IZQ = 30;       // píxeles por segundo y sitio para los nombres de las cuerdas
   const ALTO_VOZ = 170, CUERDA = 20, CAB = 26;
 
+  const SORDO = 0.0015;            // pico por debajo del cual el micro no está recogiendo nada
+  const MUDO = 'El micrófono casi no recoge sonido. Mira que no esté tapado y que no haya otra app usándolo, y quita los auriculares Bluetooth.';
+
   let ui = {}, cap = null, abriendo = false, reloj = 0, trabajo = 0;
   let cosa = null;                // {pcm, sr, nombre, notas, desvio, linea, paso, inicio, seg}
   let tab = null, oct = 0, son = null, buf = null;
@@ -26,12 +29,14 @@
   <div class="grabar-fila">
     <button type="button" class="boton-grabar" id="ntGrabar"><span class="punto" aria-hidden="true"></span><span id="ntGrabarTxt">Grabar tarareo</span></button>
     <span class="nt-crono" id="ntCrono" translate="no" hidden></span>
+    <div class="nivel" id="ntNivel" aria-hidden="true" hidden><i></i></div>
   </div>
   <div class="fila-botones">
     <button type="button" class="boton" id="ntMis"><span aria-hidden="true">🎧</span> <span>Abrir de Mis grabaciones</span></button>
     <label class="boton"><span aria-hidden="true">📂</span> <span>Abrir un audio</span><input type="file" id="ntArchivo" accept="audio/*" class="oculto"></label>
   </div>
   <p class="carga" id="ntEstado" role="status" hidden></p>
+  <p id="ntFallo" hidden><button type="button" class="boton" id="ntOirFallo">▶ <span>Oír lo grabado</span></button> <span class="nota" id="ntDb"></span></p>
   <div id="ntResultado" hidden>
     <p class="titulo-cancion" id="ntNombre" dir="auto" translate="no"></p>
     <p class="nota" id="ntCuantas"></p>
@@ -52,7 +57,7 @@
   </div>
 </div>`;
     const $ = id => cuerpo.querySelector('#' + id);
-    ui = { grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis') };
+    ui = { grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), nivel: $('ntNivel'), fallo: $('ntFallo'), db: $('ntDb'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis') };
     ui.cejilla.innerHTML = '<option value="0">' + tr('Sin cejilla') + '</option>' + [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" translate="no">${n}</option>`).join('');
     ui.voz.value = op.voz; ui.guitarra.value = op.guitarra; ui.zona.value = op.zona; ui.cejilla.value = op.cejilla;
     ui.grabar.addEventListener('click', () => (cap ? parar() : grabar()));
@@ -69,6 +74,7 @@
         abrir(pcm, b.sampleRate, f.name.replace(/\.[^.]+$/, ''));
       } catch (er) { console.warn(er); estado(tr('Este audio no se puede abrir.')); }
     });
+    $('ntOirFallo').addEventListener('click', oirFallo);
     ui.oir.addEventListener('click', () => (son ? callar() : tocar(0)));
     ui.voz.addEventListener('input', () => { op.voz = +ui.voz.value; guardarOp(); if (son) son.gv.gain.setTargetAtTime(op.voz, M.ctx().currentTime, 0.03); });
     ui.guitarra.addEventListener('input', () => { op.guitarra = +ui.guitarra.value; guardarOp(); if (son) son.gg.gain.setTargetAtTime(op.guitarra, M.ctx().currentTime, 0.03); });
@@ -95,15 +101,32 @@
     finally { abriendo = false; }
     estado('');
     ui.grabar.classList.add('rojo'); ui.grabarTxt.textContent = tr('Parar');
-    ui.crono.hidden = false;
+    ui.crono.hidden = ui.nivel.hidden = false; ui.fallo.hidden = true;
+    medir(cap.flujo);
     const tic = () => { if (cap) ui.crono.textContent = G.mmss(cap.segundos()) + ' / 1:00'; };
     tic(); reloj = setInterval(tic, 250);
     M.despierto(true);
   }
+  // barra con lo que oye el micro; si en 3 s no llega nada, se dice sin esperar al final
+  function medir(flujo) {
+    const ctx = M.ctx(), an = ctx.createAnalyser(), mic = ctx.createMediaStreamSource(flujo), x = new Float32Array(2048), c = cap, t0 = performance.now();
+    an.fftSize = 2048; mic.connect(an);
+    let max = 0, dicho = false;
+    (function paso() {
+      if (cap !== c) { mic.disconnect(); return; }
+      an.getFloatTimeDomainData(x);
+      let pk = 0; for (let i = 0; i < x.length; i++) pk = Math.max(pk, Math.abs(x[i]));
+      max = Math.max(max, pk);
+      ui.nivel.style.setProperty('--nivel', Math.min(1, Math.sqrt(pk) * 1.1).toFixed(3));
+      if (!dicho && max < SORDO && performance.now() - t0 > 3000) { dicho = true; estado(tr(MUDO)); }
+      if (dicho && max >= SORDO) { dicho = false; max = 1; estado(''); }
+      requestAnimationFrame(paso);
+    })();
+  }
   async function parar() {
     const c = cap; if (!c) return;
     cap = null; clearInterval(reloj);
-    ui.grabar.classList.remove('rojo'); ui.grabarTxt.textContent = tr('Grabar tarareo'); ui.crono.hidden = true;
+    ui.grabar.classList.remove('rojo'); ui.grabarTxt.textContent = tr('Grabar tarareo'); ui.crono.hidden = ui.nivel.hidden = true;
     M.despierto(false);
     const t = await c.parar();
     if (t.mic.length < 0.5 * t.sr) { estado(tr('La grabación es demasiado corta.')); return; }
@@ -117,19 +140,42 @@
     const yo = ++trabajo;
     callar();
     if (pcm.length > MAX * sr) { pcm = pcm.slice(0, MAX * sr); M.aviso(tr('Solo se usa el primer minuto')); }
-    ui.res.hidden = true;
+    ui.res.hidden = ui.fallo.hidden = true;
     estado(tr('Buscando las notas…'));
     let r;
     try { r = await Melodia.analizar(pcm, sr, { progreso: x => { if (yo === trabajo) estado(tr('Buscando las notas…') + ' ' + Math.round(x * 100) + ' %'); } }); }
     catch (e) { console.error(e); if (yo === trabajo) estado(tr('No se han podido sacar las notas.')); return; }
     if (yo !== trabajo) return;
-    if (!r.notas.length) { estado(tr('No se oye ninguna nota clara. Prueba más cerca del micrófono y sin música de fondo.')); return; }
+    if (!r.notas.length) {
+      const pico = picoDe(pcm);
+      estado(tr(pico < SORDO ? MUDO : 'No se oye ninguna nota clara. Prueba más cerca del micrófono y sin música de fondo.'));
+      fallida = { pcm, sr }; ui.fallo.hidden = false;
+      ui.db.textContent = tr('Volumen recogido') + ': ' + Math.round(20 * Math.log10(pico + 1e-5)) + ' dB';
+      return;
+    }
     cosa = Object.assign(r, { pcm, sr, nombre }); buf = null;
     estado('');
     ui.res.hidden = false;
     ui.nombre.textContent = nombre;
     ui.caja.scrollLeft = 0;
     pintar();
+  }
+
+  const picoDe = x => { let p = 0; for (let i = 0; i < x.length; i++) p = Math.max(p, Math.abs(x[i])); return p; };
+  function sonido(pcm, sr) {      // para oírlo, subido de volumen
+    const b = M.ctx().createBuffer(1, pcm.length, sr), d = b.getChannelData(0), p = picoDe(pcm), k = p ? Math.min(60, 0.7 / p) : 1;
+    for (let i = 0; i < d.length; i++) d[i] = pcm[i] * k;
+    return b;
+  }
+  let fallida = null, srcFallo = null;
+  function oirFallo() {
+    const ctx = M.ctx();
+    if (srcFallo) { srcFallo.stop(); srcFallo = null; return; }
+    if (!fallida) return;
+    P.pausa();
+    const s = srcFallo = ctx.createBufferSource();
+    s.buffer = sonido(fallida.pcm, fallida.sr); s.connect(M.salida); s.start();
+    s.onended = () => { if (srcFallo === s) srcFallo = null; };
   }
 
   // ---------- dibujar ----------
@@ -191,12 +237,7 @@
     P.pausa();
     await Nylon.cargar().catch(() => {});
     if (yo !== pidiendo || c !== cosa || son || cap) return;
-    if (!buf) {
-      let pico = 0; for (let i = 0; i < c.pcm.length; i++) pico = Math.max(pico, Math.abs(c.pcm[i]));
-      buf = ctx.createBuffer(1, c.pcm.length, c.sr);
-      const d = buf.getChannelData(0), k = pico ? 0.7 / pico : 1;
-      for (let i = 0; i < d.length; i++) d[i] = c.pcm[i] * k;
-    }
+    buf = buf || sonido(c.pcm, c.sr);
     const gv = ctx.createGain(), gg = ctx.createGain(), src = ctx.createBufferSource();
     gv.gain.value = op.voz; gg.gain.value = op.guitarra;
     gv.connect(M.salida); gg.connect(M.salida);
@@ -222,6 +263,7 @@
     requestAnimationFrame(mover);
   }
   function callar() {
+    if (srcFallo) { try { srcFallo.stop(); } catch (e) {} srcFallo = null; }
     pidiendo++;
     if (!son) return;
     const s = son, ctx = M.ctx(); son = null;
