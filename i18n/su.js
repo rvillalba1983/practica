@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Leutikan vokal",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Ngaleutikan sora di tengah rekaman, biasana vokal. Henteu leungit sakabéhna sarta sora séjén bisa milu leutik.",
 "Esta grabación es mono: no se puede bajar la voz.": "Rekaman ieu mono: vokalna teu bisa dileutikan.",
+"Clic en un oído": "Klik dina ceuli sabeulah",
+"Oído del clic": "Ceuli pikeun klik",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Maén bareng iringan anjeun: musik di sisi hiji, klik di sisi séjén.",
+"Abre una canción en el reproductor para ponerle clic.": "Buka lagu dina pamuter pikeun nambahkeun klik."
 });

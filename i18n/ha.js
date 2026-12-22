@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Rage muryar mawaƙi",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Yana rage abin da ke tsakiyar rikodi, wanda yawanci muryar mawaƙi ce. Ba ya cire ta gaba ɗaya, kuma yana iya rage wani abu daban.",
 "Esta grabación es mono: no se puede bajar la voz.": "Wannan rikodi mono ne: ba za a iya rage muryar ba.",
+"Clic en un oído": "Kilik a kunne ɗaya",
+"Oído del clic": "Kunnen kilik",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Yi kiɗa tare da kiɗan rakiyarka: kiɗa a gefe ɗaya, kilik a ɗayan.",
+"Abre una canción en el reproductor para ponerle clic.": "Buɗe waƙa a na'urar kunnawa don saka mata kilik."
 });

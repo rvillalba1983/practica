@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "ลดเสียงร้อง",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "ลดเสียงที่อยู่กลางการบันทึก ซึ่งมักเป็นเสียงร้อง ไม่ได้ตัดออกทั้งหมดและอาจลดเสียงอื่นไปด้วย",
 "Esta grabación es mono: no se puede bajar la voz.": "ไฟล์นี้เป็นโมโน จึงลดเสียงร้องไม่ได้",
+"Clic en un oído": "เสียงคลิกหูข้างเดียว",
+"Oído del clic": "หูที่ฟังคลิก",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "เล่นไปกับแบ็กกิ้งแทร็ก เสียงเพลงข้างหนึ่ง คลิกอีกข้างหนึ่ง",
+"Abre una canción en el reproductor para ponerle clic.": "เปิดเพลงในเครื่องเล่นเพื่อใส่คลิก"
 });

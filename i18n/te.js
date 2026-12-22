@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "గాయకుల గొంతు తగ్గించండి",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "రికార్డింగ్ మధ్యలో ఉన్న ధ్వనిని, సాధారణంగా గాయకుల గొంతును తగ్గిస్తుంది. పూర్తిగా పోదు, ఇంకేదైనా కూడా తగ్గవచ్చు.",
 "Esta grabación es mono: no se puede bajar la voz.": "ఈ రికార్డింగ్ మోనో: గాయకుల గొంతు తగ్గించడం కుదరదు.",
+"Clic en un oído": "ఒక చెవిలో క్లిక్",
+"Oído del clic": "క్లిక్ చెవి",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "మీ బ్యాకింగ్ ట్రాక్‌తో వాయించండి: ఒక వైపు సంగీతం, మరో వైపు క్లిక్.",
+"Abre una canción en el reproductor para ponerle clic.": "క్లిక్ జోడించడానికి ప్లేయర్‌లో ఒక పాట తెరవండి."
 });

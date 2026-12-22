@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Lower the vocals",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Lowers whatever sits in the centre of the recording, which is usually the vocals. It does not remove them completely and may take something else with them.",
 "Esta grabación es mono: no se puede bajar la voz.": "This recording is mono: the vocals cannot be lowered.",
+"Clic en un oído": "Click in one ear",
+"Oído del clic": "Click ear",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Play over your backing track: music on one side and the click on the other.",
+"Abre una canción en el reproductor para ponerle clic.": "Open a song in the player to add a click to it."
 });

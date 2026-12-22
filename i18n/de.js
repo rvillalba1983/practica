@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Stimme leiser",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Macht leiser, was in der Mitte der Aufnahme liegt, meist die Stimme. Sie verschwindet nicht ganz, und es kann auch anderes leiser werden.",
 "Esta grabación es mono: no se puede bajar la voz.": "Diese Aufnahme ist mono: Die Stimme lässt sich nicht absenken.",
+"Clic en un oído": "Klick auf einem Ohr",
+"Oído del clic": "Klick-Ohr",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Spiel zu deinem Playback: Musik auf einer Seite, Klick auf der anderen.",
+"Abre una canción en el reproductor para ponerle clic.": "Öffne einen Song im Player, um ihm einen Klick zu geben."
 });

@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Ścisz wokal",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Ścisza to, co jest w środku nagrania, zwykle wokal. Nie usuwa go całkiem i może zabrać coś jeszcze.",
 "Esta grabación es mono: no se puede bajar la voz.": "To nagranie jest mono: nie da się ściszyć wokalu.",
+"Clic en un oído": "Klik w jednym uchu",
+"Oído del clic": "Ucho z klikiem",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Graj do swojego podkładu: muzyka po jednej stronie, klik po drugiej.",
+"Abre una canción en el reproductor para ponerle clic.": "Otwórz utwór w odtwarzaczu, aby dodać do niego klik."
 });

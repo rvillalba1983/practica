@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Zang zachter",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Maakt zachter wat in het midden van de opname zit, meestal de zang. Die verdwijnt niet helemaal en er kan iets anders mee verdwijnen.",
 "Esta grabación es mono: no se puede bajar la voz.": "Deze opname is mono: de zang kan niet zachter.",
+"Clic en un oído": "Klik in één oor",
+"Oído del clic": "Oor voor de klik",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Speel mee met je backingtrack: muziek aan de ene kant, klik aan de andere.",
+"Abre una canción en el reproductor para ponerle clic.": "Open een nummer in de speler om er een klik aan toe te voegen."
 });

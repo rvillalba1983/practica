@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Punguza sauti ya mwimbaji",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Hupunguza kilicho katikati ya rekodi, ambacho kwa kawaida ni sauti ya mwimbaji. Haiiondoi kabisa na inaweza kupunguza kitu kingine.",
 "Esta grabación es mono: no se puede bajar la voz.": "Rekodi hii ni mono: sauti ya mwimbaji haiwezi kupunguzwa.",
+"Clic en un oído": "Kliki katika sikio moja",
+"Oído del clic": "Sikio la kliki",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Piga juu ya muziki wako wa kuambatana: muziki upande mmoja na kliki upande mwingine.",
+"Abre una canción en el reproductor para ponerle clic.": "Fungua wimbo kwenye kichezaji ili uuwekee kliki."
 });

@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Coboară vocea",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Coboară ce se aude în centrul înregistrării, de obicei vocea. Nu o scoate de tot și poate lua și altceva.",
 "Esta grabación es mono: no se puede bajar la voz.": "Această înregistrare este mono: vocea nu poate fi coborâtă.",
+"Clic en un oído": "Click într-o ureche",
+"Oído del clic": "Urechea pentru click",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Cântă peste negativul tău: muzica pe o parte și clickul pe cealaltă.",
+"Abre una canción en el reproductor para ponerle clic.": "Deschide un cântec în player ca să-i pui click."
 });

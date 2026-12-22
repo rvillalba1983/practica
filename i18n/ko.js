@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "보컬 줄이기",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "녹음의 가운데에 있는 소리, 보통 보컬을 줄입니다. 완전히 없애지는 못하고 다른 소리도 조금 줄 수 있습니다.",
 "Esta grabación es mono: no se puede bajar la voz.": "이 녹음은 모노라서 보컬을 줄일 수 없습니다.",
+"Clic en un oído": "한쪽 귀에만 클릭",
+"Oído del clic": "클릭 귀",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "반주에 맞춰 연주하세요. 한쪽에는 음악, 다른 쪽에는 클릭.",
+"Abre una canción en el reproductor para ponerle clic.": "클릭을 넣으려면 플레이어에서 곡을 여세요."
 });

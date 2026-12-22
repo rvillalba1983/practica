@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Senk vokalen",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Senker det som ligger midt i opptaket, som oftest vokalen. Den forsvinner ikke helt, og noe annet kan bli med.",
 "Esta grabación es mono: no se puede bajar la voz.": "Opptaket er i mono: vokalen kan ikke senkes.",
+"Clic en un oído": "Klikk i ett øre",
+"Oído del clic": "Øre for klikket",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Spill til backingsporet ditt: musikken på én side og klikket på den andre.",
+"Abre una canción en el reproductor para ponerle clic.": "Åpne en låt i spilleren for å legge på klikk."
 });

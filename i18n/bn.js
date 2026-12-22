@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "গায়কের গলা কমান",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "রেকর্ডিংয়ের মাঝখানের শব্দ কমায়, যা সাধারণত গায়কের গলা। পুরোপুরি যায় না, অন্য কিছুও কমতে পারে।",
 "Esta grabación es mono: no se puede bajar la voz.": "এই রেকর্ডিংটি মনো: গায়কের গলা কমানো যাবে না।",
+"Clic en un oído": "এক কানে ক্লিক",
+"Oído del clic": "ক্লিকের কান",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "নিজের ব্যাকিং ট্র্যাকের সঙ্গে বাজান: এক পাশে সঙ্গীত, অন্য পাশে ক্লিক।",
+"Abre una canción en el reproductor para ponerle clic.": "ক্লিক যোগ করতে প্লেয়ারে একটি গান খুলুন।"
 });

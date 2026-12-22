@@ -142,4 +142,8 @@ I18N.add({
 "Bajar la voz": "Laske laulua",
 "Baja lo que suena en el centro de la grabación, que suele ser la voz. No la quita del todo y puede llevarse algo más.": "Laskee sitä, mikä on äänitteen keskellä, yleensä laulua. Se ei poistu kokonaan, ja mukana voi lähteä muutakin.",
 "Esta grabación es mono: no se puede bajar la voz.": "Tämä äänite on mono: laulua ei voi laskea.",
+"Clic en un oído": "Klikki toiseen korvaan",
+"Oído del clic": "Klikin korva",
+"Toca encima de tu base: la música por un lado y el clic por el otro.": "Soita taustanauhan päälle: musiikki toisella puolella ja klikki toisella.",
+"Abre una canción en el reproductor para ponerle clic.": "Avaa kappale soittimessa lisätäksesi siihen klikin."
 });

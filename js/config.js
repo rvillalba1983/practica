@@ -8,7 +8,7 @@ window.MusicaApp = {
   instalarTitulo: 'Instala Practica en tu ordenador o móvil; funciona sin conexión',
 
   // Utilidades que salen, en este orden (ids de Musica.registrar)
-  herramientas: ['reproductor', 'tempo', 'grabar'],
+  herramientas: ['reproductor', 'tempo', 'clic', 'grabar'],
 
   notacion: null,                   // 'latina' (Do Re Mi), 'anglo' (C D E) o null = según el idioma
   velocidadMin: 0.25,               // velocidad más lenta (25 %)
