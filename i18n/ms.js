@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klik di sebelah telinga",
 "Oído del clic": "Telinga untuk klik",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Main dengan muzik latar anda: muzik di sebelah sisi, klik di sisi lain.",
-"Abre una canción en el reproductor para ponerle clic.": "Buka lagu dalam pemain untuk menambah klik."
+"Abre una canción en el reproductor para ponerle clic.": "Buka lagu dalam pemain untuk menambah klik.",
+"Abrir canción o vídeo": "Buka lagu atau video",
+"Vídeo con tu toma": "Video dengan rakaman anda"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klikk az egyik fülbe",
 "Oído del clic": "Klikk füle",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Játssz a zenei alapodra: egyik oldalon a zene, a másikon a klikk.",
-"Abre una canción en el reproductor para ponerle clic.": "Nyiss meg egy dalt a lejátszóban, hogy klikket adj hozzá."
+"Abre una canción en el reproductor para ponerle clic.": "Nyiss meg egy dalt a lejátszóban, hogy klikket adj hozzá.",
+"Abrir canción o vídeo": "Dal vagy videó megnyitása",
+"Vídeo con tu toma": "Videó a felvételeddel"
 });

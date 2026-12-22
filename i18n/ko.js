@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "한쪽 귀에만 클릭",
 "Oído del clic": "클릭 귀",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "반주에 맞춰 연주하세요. 한쪽에는 음악, 다른 쪽에는 클릭.",
-"Abre una canción en el reproductor para ponerle clic.": "클릭을 넣으려면 플레이어에서 곡을 여세요."
+"Abre una canción en el reproductor para ponerle clic.": "클릭을 넣으려면 플레이어에서 곡을 여세요.",
+"Abrir canción o vídeo": "노래나 영상 열기",
+"Vídeo con tu toma": "내 녹음이 담긴 영상"
 });

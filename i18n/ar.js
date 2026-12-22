@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "النقرة في أذن واحدة",
 "Oído del clic": "أذن النقرة",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "اعزف فوق المرافقة المسجّلة: الموسيقى في جهة والنقرة في الأخرى.",
-"Abre una canción en el reproductor para ponerle clic.": "افتح أغنية في المشغّل لتضيف إليها نقرة."
+"Abre una canción en el reproductor para ponerle clic.": "افتح أغنية في المشغّل لتضيف إليها نقرة.",
+"Abrir canción o vídeo": "فتح أغنية أو فيديو",
+"Vídeo con tu toma": "فيديو مع تسجيلك"
 });

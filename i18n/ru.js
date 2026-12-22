@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Клик в одном ухе",
 "Oído del clic": "Ухо для клика",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Играйте под свою минусовку: музыка с одной стороны, клик с другой.",
-"Abre una canción en el reproductor para ponerle clic.": "Откройте песню в плеере, чтобы добавить к ней клик."
+"Abre una canción en el reproductor para ponerle clic.": "Откройте песню в плеере, чтобы добавить к ней клик.",
+"Abrir canción o vídeo": "Открыть песню или видео",
+"Vídeo con tu toma": "Видео с вашей записью"
 });

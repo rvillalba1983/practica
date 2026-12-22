@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "片耳だけにクリック",
 "Oído del clic": "クリックの耳",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "バッキングトラックに合わせて演奏：片側に音楽、反対側にクリック。",
-"Abre una canción en el reproductor para ponerle clic.": "クリックを付けるには、プレーヤーで曲を開いてください。"
+"Abre una canción en el reproductor para ponerle clic.": "クリックを付けるには、プレーヤーで曲を開いてください。",
+"Abrir canción o vídeo": "曲や動画を開く",
+"Vídeo con tu toma": "あなたの録音入りの動画"
 });

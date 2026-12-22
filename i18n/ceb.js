@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Click sa usa ka dalunggan",
 "Oído del clic": "Dalunggan sa click",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Pagtugtog uban sa imong backing track: musika sa usa ka kilid, click sa pikas.",
-"Abre una canción en el reproductor para ponerle clic.": "Ablihi ang usa ka kanta sa player aron butangan og click."
+"Abre una canción en el reproductor para ponerle clic.": "Ablihi ang usa ka kanta sa player aron butangan og click.",
+"Abrir canción o vídeo": "Ablihi ang kanta o video",
+"Vídeo con tu toma": "Video uban sa imong rekording"
 });

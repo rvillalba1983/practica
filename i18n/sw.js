@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Kliki katika sikio moja",
 "Oído del clic": "Sikio la kliki",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Piga juu ya muziki wako wa kuambatana: muziki upande mmoja na kliki upande mwingine.",
-"Abre una canción en el reproductor para ponerle clic.": "Fungua wimbo kwenye kichezaji ili uuwekee kliki."
+"Abre una canción en el reproductor para ponerle clic.": "Fungua wimbo kwenye kichezaji ili uuwekee kliki.",
+"Abrir canción o vídeo": "Fungua wimbo au video",
+"Vídeo con tu toma": "Video yenye rekodi yako"
 });

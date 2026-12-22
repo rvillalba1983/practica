@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klick i ena örat",
 "Oído del clic": "Öra för klicket",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Spela till din bakgrund: musiken på ena sidan och klicket på den andra.",
-"Abre una canción en el reproductor para ponerle clic.": "Öppna en låt i spelaren för att lägga på klick."
+"Abre una canción en el reproductor para ponerle clic.": "Öppna en låt i spelaren för att lägga på klick.",
+"Abrir canción o vídeo": "Öppna låt eller video",
+"Vídeo con tu toma": "Video med din inspelning"
 });

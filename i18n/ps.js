@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "په یوه غوږ کې کلیک",
 "Oído del clic": "د کلیک غوږ",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "د خپل شاليد ټرېک سره وغږوئ: موسیقي په یوه اړخ او کلیک په بل کې.",
-"Abre una canción en el reproductor para ponerle clic.": "د کلیک زیاتولو لپاره په غږوونکي کې سندره پرانیزئ."
+"Abre una canción en el reproductor para ponerle clic.": "د کلیک زیاتولو لپاره په غږوونکي کې سندره پرانیزئ.",
+"Abrir canción o vídeo": "سندره یا ویډیو پرانیزئ",
+"Vídeo con tu toma": "ستاسو له ثبت سره ویډیو"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klikki toiseen korvaan",
 "Oído del clic": "Klikin korva",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Soita taustanauhan päälle: musiikki toisella puolella ja klikki toisella.",
-"Abre una canción en el reproductor para ponerle clic.": "Avaa kappale soittimessa lisätäksesi siihen klikin."
+"Abre una canción en el reproductor para ponerle clic.": "Avaa kappale soittimessa lisätäksesi siihen klikin.",
+"Abrir canción o vídeo": "Avaa kappale tai video",
+"Vídeo con tu toma": "Video, jossa on oma ottosi"
 });

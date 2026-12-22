@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klik n'otu ntị",
 "Oído del clic": "Ntị klik",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Kpọọ n'elu egwu nkwado gị: egwu n'otu akụkụ, klik n'akụkụ nke ọzọ.",
-"Abre una canción en el reproductor para ponerle clic.": "Mepee abụ na ngwa ọkpụkpọ ka itinye ya klik."
+"Abre una canción en el reproductor para ponerle clic.": "Mepee abụ na ngwa ọkpụkpọ ka itinye ya klik.",
+"Abrir canción o vídeo": "Mepee egwu ma ọ bụ vidiyo",
+"Vídeo con tu toma": "Vidiyo nwere ndekọ gị"
 });

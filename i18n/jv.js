@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Klik ing kuping siji",
 "Oído del clic": "Kuping kanggo klik",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Dolanan nganggo iringan sampeyan: musik ing sisih siji, klik ing sisih liyane.",
-"Abre una canción en el reproductor para ponerle clic.": "Bukak lagu ing pamuter kanggo nambah klik."
+"Abre una canción en el reproductor para ponerle clic.": "Bukak lagu ing pamuter kanggo nambah klik.",
+"Abrir canción o vídeo": "Bukak lagu utawa vidéo",
+"Vídeo con tu toma": "Vidéo karo rekamanmu"
 });

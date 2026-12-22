@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Kíìlì nínú etí kan",
 "Oído del clic": "Etí kíìlì",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Ṣeré lórí orin ìtìlẹ́yìn rẹ: orin ní ẹ̀gbẹ́ kan, kíìlì ní èkejì.",
-"Abre una canción en el reproductor para ponerle clic.": "Ṣí orin kan nínú ẹ̀rọ orin láti fi kíìlì sí i."
+"Abre una canción en el reproductor para ponerle clic.": "Ṣí orin kan nínú ẹ̀rọ orin láti fi kíìlì sí i.",
+"Abrir canción o vídeo": "Ṣí orin tàbí fídíò",
+"Vídeo con tu toma": "Fídíò pẹ̀lú ìgbàsílẹ̀ rẹ"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Ukuchofa endlebeni eyodwa",
 "Oído del clic": "Indlebe yokuchofa",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Dlala phezu komculo wakho wokusekela: umculo ngakolunye uhlangothi, ukuchofa ngakolunye.",
-"Abre una canción en el reproductor para ponerle clic.": "Vula ingoma kusidlali ukuze ufake ukuchofa."
+"Abre una canción en el reproductor para ponerle clic.": "Vula ingoma kusidlali ukuze ufake ukuchofa.",
+"Abrir canción o vídeo": "Vula ingoma noma ividiyo",
+"Vídeo con tu toma": "Ividiyo enokurekhoda kwakho"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "နားတစ်ဖက်တည်းမှာ ကလစ်သံ",
 "Oído del clic": "ကလစ်သံ နား",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "သင့်နောက်ခံတေးနှင့်အတူ တီးပါ။ တစ်ဖက်မှာ ဂီတ၊ အခြားတစ်ဖက်မှာ ကလစ်သံ။",
-"Abre una canción en el reproductor para ponerle clic.": "ကလစ်သံ ထည့်ရန် ပလေယာတွင် သီချင်းတစ်ပုဒ် ဖွင့်ပါ။"
+"Abre una canción en el reproductor para ponerle clic.": "ကလစ်သံ ထည့်ရန် ပလေယာတွင် သီချင်းတစ်ပုဒ် ဖွင့်ပါ။",
+"Abrir canción o vídeo": "သီချင်း သို့မဟုတ် ဗီဒီယို ဖွင့်ရန်",
+"Vídeo con tu toma": "သင့်အသံသွင်းချက်ပါ ဗီဒီယို"
 });

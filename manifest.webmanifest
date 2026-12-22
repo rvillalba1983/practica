@@ -13,7 +13,7 @@
   "categories": ["music", "utilities"],
   "share_target": {
     "action": "./?compartir", "method": "POST", "enctype": "multipart/form-data",
-    "params": { "files": [{ "name": "audio", "accept": ["audio/*", ".opus", ".ogg", ".oga", ".m4a", ".mp3", ".wav", ".aac", ".flac", ".weba"] }] }
+    "params": { "files": [{ "name": "audio", "accept": ["audio/*", "video/*", ".mp4", ".webm", ".mov", ".opus", ".ogg", ".oga", ".m4a", ".mp3", ".wav", ".aac", ".flac", ".weba"] }] }
   },
   "icons": [
     { "src": "img/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -21,7 +21,7 @@
     { "src": "img/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "file_handlers": [
-    { "action": "./", "accept": { "audio/*": [".mp3", ".m4a", ".wav", ".ogg", ".flac", ".aac", ".opus"] } }
+    { "action": "./", "accept": { "audio/*": [".mp3", ".m4a", ".wav", ".ogg", ".flac", ".aac", ".opus"], "video/*": [".mp4", ".webm", ".mov"] } }
   ],
   "shortcuts": [
     { "name": "Grabar encima", "url": "./#h-grabar", "icons": [{ "src": "img/iconos/icono-192.png", "sizes": "192x192", "type": "image/png" }] },

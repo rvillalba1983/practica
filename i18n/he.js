@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "קליק באוזן אחת",
 "Oído del clic": "האוזן של הקליק",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "לנגן מעל הפלייבק שלך: המוזיקה בצד אחד והקליק בצד השני.",
-"Abre una canción en el reproductor para ponerle clic.": "יש לפתוח שיר בנגן כדי להוסיף לו קליק."
+"Abre una canción en el reproductor para ponerle clic.": "יש לפתוח שיר בנגן כדי להוסיף לו קליק.",
+"Abrir canción o vídeo": "פתיחת שיר או סרטון",
+"Vídeo con tu toma": "סרטון עם ההקלטה שלך"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Tiếng click một bên tai",
 "Oído del clic": "Tai nghe click",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Chơi trên nhạc nền của bạn: nhạc một bên, click bên kia.",
-"Abre una canción en el reproductor para ponerle clic.": "Mở một bài trong trình phát để thêm click."
+"Abre una canción en el reproductor para ponerle clic.": "Mở một bài trong trình phát để thêm click.",
+"Abrir canción o vídeo": "Mở bài hát hoặc video",
+"Vídeo con tu toma": "Video kèm bản thu của bạn"
 });

@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "ክሊክ በአንድ ጆሮ",
 "Oído del clic": "የክሊክ ጆሮ",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "በማጀቢያህ ላይ ተጫወት፦ ሙዚቃ በአንድ ጎን፣ ክሊክ በሌላው።",
-"Abre una canción en el reproductor para ponerle clic.": "ክሊክ ለመጨመር በማጫወቻው ውስጥ ዘፈን ክፈት።"
+"Abre una canción en el reproductor para ponerle clic.": "ክሊክ ለመጨመር በማጫወቻው ውስጥ ዘፈን ክፈት።",
+"Abrir canción o vídeo": "ዘፈን ወይም ቪዲዮ ይክፈቱ",
+"Vídeo con tu toma": "ከእርስዎ ቅጂ ጋር ያለ ቪዲዮ"
 });

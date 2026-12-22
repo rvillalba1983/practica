@@ -145,5 +145,7 @@ I18N.add({
 "Clic en un oído": "Tek kulakta klik",
 "Oído del clic": "Klik kulağı",
 "Toca encima de tu base: la música por un lado y el clic por el otro.": "Altyapının üzerine çal: müzik bir tarafta, klik diğer tarafta.",
-"Abre una canción en el reproductor para ponerle clic.": "Klik eklemek için oynatıcıda bir şarkı aç."
+"Abre una canción en el reproductor para ponerle clic.": "Klik eklemek için oynatıcıda bir şarkı aç.",
+"Abrir canción o vídeo": "Şarkı veya video aç",
+"Vídeo con tu toma": "Senin kaydınla video"
 });
