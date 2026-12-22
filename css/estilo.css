@@ -68,9 +68,9 @@ svg { stroke-linecap: round; stroke-linejoin: round; }
 .instalar-app { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borde); background: var(--panel2); color: var(--crema); font-weight: 600; }
 .instalar-app img { border-radius: 6px; }
 @media (max-width: 640px) {
-  .indice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .indice::-webkit-scrollbar { display: none; }
-  .ind { flex: none; }
+  .indice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }      /* sin deslizar de lado: se ven todas */
+  .ind { padding: 9px 11px; border-radius: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+  .ind > span:last-child { min-width: 0; }
 }
 
 /* ---------- idioma ---------- */
