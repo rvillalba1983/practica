@@ -199,7 +199,9 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .crono { font: 500 1.3rem 'DM Mono', monospace; min-width: 5ch; }
 .grabando .crono { color: var(--cinta); }
 .balance { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--suave); max-width: 460px; }
-.balance input { flex: 1; }
+.balance input { flex: 1; min-width: 0; }
+.balance .bal { display: flex; flex-direction: column; align-items: center; }
+.balance output { font-size: .8rem; font-variant-numeric: tabular-nums; min-width: 5ch; text-align: center; }
 .tomas li { background: var(--panel2); border: 1px solid var(--borde); border-radius: 12px; padding: 10px 12px; }
 .tomas li.sonando { border-color: var(--vu); }
 .toma-cab { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }

@@ -158,6 +158,44 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     M.aviso(tr('Retraso medido') + ': ' + Math.round(med * 1000) + ' ms');
   }
 
+  // ---------- acople ----------
+  // «Oírme» con el altavoz: el micro recoge lo que sale y se queda un pitido que no para. Señas: casi todo
+  // en una sola nota, o el micro a tope. Para no confundirlo con una nota larga se calla «Oírme» un momento: si el
+  // micro baja de golpe era acople y se queda apagado; si no, vuelve.
+  function vigilarAcople(g) {
+    const ctx = M.ctx(), an = ctx.createAnalyser();
+    an.fftSize = 2048; an.smoothingTimeConstant = 0; g.c.mic.connect(an);
+    const f = new Float32Array(an.frequencyBinCount), x = new Float32Array(an.fftSize);
+    const nivel = () => { an.getFloatTimeDomainData(x); let e = 0; for (let i = 0; i < x.length; i++) e += x[i] * x[i]; return Math.sqrt(e / x.length); };
+    const unaNota = () => {
+      an.getFloatFrequencyData(f);
+      let k = 0, todo = 0, pico = 0;
+      const p = i => Math.pow(10, f[i] / 10);
+      for (let i = 1; i < f.length; i++) { todo += p(i); if (f[i] > f[k] || !k) k = i; }
+      for (let i = Math.max(1, k - 3); i <= Math.min(f.length - 1, k + 3); i++) pico += p(i);
+      return pico > todo * 0.6;
+    };
+    let veces = 0, antes = 0, probando = 0, descanso = 0;
+    const cada = setInterval(() => {
+      const t = ctx.currentTime, n = nivel();
+      if (probando) {
+        const baja = n < antes * 0.35;
+        if (!baja && t < probando) return;   // hasta 1 s: por Bluetooth lo que ya salió tarda en dejar de llegar
+        probando = 0;
+        if (baja) {
+          parar();
+          ui.oirme.checked = false; M.ajustes.set('oirme', false);
+          M.aviso('✕ ' + tr('Oírme mientras grabo (solo con auriculares)'), 6000);
+        } else { g.eco.gain.setTargetAtTime(0.9, t, 0.02); descanso = t + 5; }
+        return;
+      }
+      veces = t > descanso && (n > 0.5 || (n > 0.05 && unaNota())) ? veces + 1 : 0;
+      if (veces >= 8) { veces = 0; antes = n; g.eco.gain.setTargetAtTime(0, t, 0.01); probando = t + 1; }
+    }, 50);
+    function parar() { clearInterval(cada); try { g.eco.disconnect(); g.c.mic.disconnect(an); } catch (e) {} }
+    return parar;
+  }
+
   // ---------- grabar ----------
   let grabando = null, reloj = 0, medidor = null;
   async function empezar() {
@@ -177,7 +215,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     } catch (e) { M.microfono.soltar('grabar'); M.aviso(tr('No se puede grabar en este navegador.'), 6000); return; }
     // oírse (con auriculares)
     let eco = null;
-    if (ui.oirme.checked) { eco = ctx.createGain(); eco.gain.value = 0.9; c.mic.connect(eco); eco.connect(M.salida); }
+    if (ui.oirme.checked) { eco = ctx.createGain(); eco.gain.value = 0.9; c.mic.connect(eco); }   // suena al acabar el pitido: si no, el pitido daría vueltas
     // nivel del micro
     const an = ctx.createAnalyser(); an.fftSize = 1024; c.mic.connect(an);
     const datos = new Float32Array(an.fftSize);
@@ -192,6 +230,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
       if (grabando !== g0) return;
       g0.inicio = performance.now();
     }
+    if (eco) { eco.connect(M.salida); g0.acople = vigilarAcople(g0); }
     if (conCancion) await P.tocar();
     M.despierto(true);
     ui.grabar.classList.add('rojo');
@@ -219,6 +258,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     const g = grabando; if (!g) return;
     grabando = null;
     clearTimeout(reloj); cancelAnimationFrame(medidor);
+    if (g.acople) g.acople();   // también calla «Oírme», para que el pitido final no dé vueltas
     if (g.conCancion) P.pausa();
     let pitFin = null;
     if (g.pit) {
@@ -280,6 +320,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     };
     try { await M.db.guardar('tomas', toma); }
     catch (e) { M.aviso(tr('No queda sitio en este aparato para guardar la toma: se descarga.'), 6000); M.descargar(toma.mic, nombreArchivo(toma) + '.wav'); return; }
+    if (+ui.balance.value < 10) ponerBalance(50);   // la toma recién hecha tiene que oírse
     M.aviso(tr('Toma guardada') + (latPit != null ? ' · ' + tr('Cuadrado con el pitido') + ': ' + Math.round(latPit * 1000) + ' ms' : ''));
     // sin medida ninguna todavía: cómo hacerlo con auriculares (basta una vez)
     if (g.pit && latPit == null && !medidoComun()) M.aviso(tr('El micro no oyó el pitido. Con auriculares, acerca uno al micro al empezar: basta con hacerlo una vez.'), 8000);
@@ -292,6 +333,8 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     const ctx = M.ctx();
     return blob.arrayBuffer().then(ab => new Promise((ok, mal) => { const p = ctx.decodeAudioData(ab, ok, mal); if (p && p.then) p.then(ok, mal); }));
   }
+  function pintarBalance() { const v = +ui.balance.value; ui.balCa.textContent = 100 - v + ' %'; ui.balYo.textContent = v + ' %'; }
+  function ponerBalance(v) { ui.balance.value = v; M.ajustes.set('balance', v); pintarBalance(); }
   function balance() { const v = +ui.balance.value / 100; return { cancion: Math.min(1, 2 * (1 - v)), yo: Math.min(1, 2 * v) }; }
 
   async function escuchar(t, li) {
@@ -438,9 +481,11 @@ registerProcessor('practica-captura', PracticaCaptura);`;
   <p class="nota">Máximo 10 minutos por toma</p>
   <p class="nota">Empieza a sonar la canción desde donde esté (o desde A si repites un trozo) y se graba a la vez lo que toques o cantes.</p>
   <label class="si"><input type="checkbox" id="oirme"> <span>Oírme mientras grabo (solo con auriculares)</span></label>
+  ${window.Grabacion && Grabacion.enchufarPitido ? `<label class="si"><input type="checkbox" class="gr-pit"> <span>Pitido para cuadrar</span></label>
+  <p class="nota">Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.</p>` : ''}
 
   <h3 class="sub">Tus tomas</h3>
-  <div class="balance"><span>Canción</span><input type="range" id="balance" min="0" max="100" value="50" aria-label="Balance entre la canción y tu toma"><span>Tú</span></div>
+  <div class="balance"><span class="bal"><span>Canción</span><output id="balCa" translate="no"></output></span><input type="range" id="balance" min="0" max="100" value="50" aria-label="Balance entre la canción y tu toma"><span class="bal"><span>Tú</span><output id="balYo" translate="no"></output></span></div>
   <ul class="tomas" id="tomas"></ul>
   <p class="nota" id="tomasVacio"></p>
 
@@ -449,20 +494,20 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     <p class="nota">Si tu toma suena un poco detrás de la canción, mide el retraso: quita los auriculares, sube el volumen y deja el aparato en silencio unos segundos.</p>
     <p><button type="button" class="boton" id="bMedir">Medir el retraso</button> <span id="retrasoTxt" class="nota"></span></p>
     <div class="fila-fina"><label for="ajuste">Ajuste a mano</label><input type="range" id="ajuste" min="-150" max="150" step="5" value="0"><output id="ajusteTxt" translate="no">0 ms</output></div>
-    ${window.Grabacion && Grabacion.enchufarPitido ? `<label class="si"><input type="checkbox" class="gr-pit"> <span>Pitido para cuadrar</span></label>
-    <p class="nota">Suena un momento al empezar y al acabar para cuadrar lo tuyo con la base. No queda en la grabación.</p>` : ''}
   </details>
 </div>`;
     const $ = id => cuerpo.querySelector('#' + id);
     ui = { zona: $('zonaGrabar'), grabar: $('bGrabar'), grabarTxt: $('bGrabarTxt'), nivel: $('nivel'), crono: $('crono'), oirme: $('oirme'),
-      balance: $('balance'), lista: $('tomas'), vacio: $('tomasVacio'), medir: $('bMedir'), retrasoTxt: $('retrasoTxt'), ajuste: $('ajuste'), ajusteTxt: $('ajusteTxt') };
+      balance: $('balance'), balCa: $('balCa'), balYo: $('balYo'), lista: $('tomas'), vacio: $('tomasVacio'), medir: $('bMedir'), retrasoTxt: $('retrasoTxt'), ajuste: $('ajuste'), ajusteTxt: $('ajusteTxt') };
     ui.grabar.addEventListener('click', () => (grabando ? parar() : empezar()));
     if (window.Grabacion && Grabacion.enchufarPitido) Grabacion.enchufarPitido(cuerpo);
     ui.oirme.checked = M.ajustes.get('oirme', false);
     ui.oirme.addEventListener('change', () => M.ajustes.set('oirme', ui.oirme.checked));
-    ui.balance.value = M.ajustes.get('balance', 50);
+    // un toque sin querer al bajar por la página lo dejaba a cero para siempre y la toma no se oía: a un extremo no se recuerda
+    const bal = M.ajustes.get('balance', 50);
+    ponerBalance(bal < 10 || bal > 90 ? 50 : bal);
     ui.balance.addEventListener('input', () => {
-      M.ajustes.set('balance', +ui.balance.value);
+      M.ajustes.set('balance', +ui.balance.value); pintarBalance();
       if (sonandoToma) { const b = balance(); sonandoToma.gYo.gain.value = b.yo; sonandoToma.gCa.gain.value = b.cancion; }
     });
     ui.medir.addEventListener('click', medir);
