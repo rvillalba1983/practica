@@ -5,6 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 
 ## [Sin publicar]
 
+### Corregido
+- «Tus tomas»: el balance podía quedarse todo en la canción (un toque sin querer se recordaba para siempre) y la toma no se oía ni en la mezcla ni en el vídeo. Ahora se ve el tanto por ciento de cada lado, un extremo no se recuerda y al guardar una toma nunca se queda a cero.
+- «Oírme mientras grabo» sin auriculares se acoplaba y dejaba un pitido continuo: ahora se detecta y se apaga solo, y no suena durante el pitido de cuadrar.
+- El interruptor «Pitido para cuadrar» está a la vista, junto a «Oírme mientras grabo».
+
 ### Añadido
 - «Vídeo con tu toma»: al grabar encima de un vídeo, junta la imagen original con la mezcla (con el balance elegido) en un MP4 para compartir o guardar. Sigue la velocidad, los saltos y las vueltas de cuando grabaste.
 - Vídeo: al abrir un vídeo se ve su imagen a la vez que el sonido, también al frenar, saltar y repetir un trozo. Se puede ver en grande, ocultar, y se queda en pequeño en una esquina al bajar por la página. Practica sale también al compartir un vídeo desde otra app (Android, instalada).
