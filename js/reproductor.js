@@ -406,13 +406,13 @@
 
   // Lito, 20-dic: abrir lo que hay en «Mis grabaciones» (lo grabado en un metrónomo, en Afina…) para frenarlo,
   // cambiarle el tono o repetir un trozo. Se abre como un archivo WAV más y queda en Mis canciones.
-  async function elegirDeMis() {
+  async function elegirDeMis(alElegir, texto) {   // alElegir(toma, grabación): quien la pide se queda con ella (notas.js)
     const G = window.Grabacion;
     const l = await G.biblioteca.lista().catch(() => []);
     const d = document.createElement('dialog');
     d.className = 'de-mis';
     d.innerHTML = `<form method="dialog"><h2>🎧 ${tr('Mis grabaciones')}</h2>
-      <p class="nota">${tr('Elige una para frenarla, cambiarle el tono o repetir un trozo.')}</p>
+      <p class="nota">${texto || tr('Elige una para frenarla, cambiarle el tono o repetir un trozo.')}</p>
       <p class="nota vacia"${l.length ? ' hidden' : ''}>${tr('Aún no hay grabaciones.')}</p><ul></ul>
       <button type="submit" class="boton">${tr('Cerrar')}</button></form>`;
     const ul = d.querySelector('ul');
@@ -425,6 +425,7 @@
       b.addEventListener('click', async () => {
         d.close();
         const t = await G.biblioteca.cargar(m.id); if (!t) return;
+        if (alElegir) { alElegir(t, m); return; }
         const wav = M.aWav([t.pcm], t.sr);
         abrirArchivo(new File([wav], (m.nombre || tr('Grabación')).replace(/[\\/:*?"<>|]+/g, ' ') + '.wav', { type: 'audio/wav' }));
       });
@@ -434,6 +435,8 @@
     d.addEventListener('close', () => d.remove());
     d.showModal();
   }
+
+  P.elegirDeMis = elegirDeMis;
 
   async function abrirGuardada(id) {
     const reg = await M.db.uno('canciones', id);

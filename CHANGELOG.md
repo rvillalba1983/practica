@@ -11,6 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El interruptor «Pitido para cuadrar» está a la vista, junto a «Oírme mientras grabo».
 
 ### Añadido
+- «Pasar a notas»: tararea una melodía (o toca la guitarra nota a nota) y sale en notas y en tablatura, para oír la voz y la guitarra a la vez, con zona del mástil y cejilla a elegir. Hasta un minuto por tarareo; lo grabado queda en Mis grabaciones. De momento solo en español e inglés.
 - «Vídeo con tu toma»: al grabar encima de un vídeo, junta la imagen original con la mezcla (con el balance elegido) en un MP4 para compartir o guardar. Sigue la velocidad, los saltos y las vueltas de cuando grabaste.
 - Vídeo: al abrir un vídeo se ve su imagen a la vez que el sonido, también al frenar, saltar y repetir un trozo. Se puede ver en grande, ocultar, y se queda en pequeño en una esquina al bajar por la página. Practica sale también al compartir un vídeo desde otra app (Android, instalada).
 - Pitido para cuadrar: al grabar encima suena un pitido corto antes y después, que mide el retraso y se recorta solo. Se puede apagar en «Ajustar el retraso».
