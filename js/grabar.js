@@ -235,7 +235,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     M.despierto(true);
     ui.grabar.classList.add('rojo');
     ui.grabarTxt.textContent = tr('Parar y guardar');
-    ui.zona.classList.add('grabando');
+    ui.zona.classList.add('grabando'); M.emitir('grabando', true);
     const pintar = () => {
       if (!grabando) return;
       an.getFloatTimeDomainData(datos);
@@ -272,7 +272,7 @@ registerProcessor('practica-captura', PracticaCaptura);`;
     M.despierto(false);
     ui.grabar.classList.remove('rojo');
     ui.grabarTxt.textContent = tr('Grabar');
-    ui.zona.classList.remove('grabando');
+    ui.zona.classList.remove('grabando'); M.emitir('grabando', false);
     ui.nivel.style.setProperty('--nivel', 0);
     // con el pitido: retraso medido, deriva corregida y las pistas recortadas entre los dos pitidos
     let latPit = null, quitado = 0;

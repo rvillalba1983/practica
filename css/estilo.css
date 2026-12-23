@@ -308,3 +308,16 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .nt-si small { white-space: nowrap; color: var(--suave); }
 .nt-crono.entrada { color: var(--ambar); font-weight: 700; }
 .nt-barra { stroke: var(--suave); stroke-width: 1.5; opacity: .55; fill: none; }
+
+/* ---------- una utilidad por pantalla (menu-abajo.js) ---------- */
+.con-menu { --mab-fondo: #0E1218; --mab-tinta: #C9C1B1; --mab-aqui: rgba(228, 87, 46, .28); --mab-aqui-tinta: #fff; --mab-punto: #FF6A3D; }
+/* la canción, a mano en las demás utilidades (mini.js) */
+.mini { position: fixed; z-index: 47; inset: auto 0 var(--menu-alto, 0px); background: var(--panel2); border-top: 1px solid var(--borde); padding-bottom: 0; }
+.mini-pos { position: absolute; top: -1px; inset-inline-start: 0; height: 3px; width: 0; background: var(--cinta); }
+.mini-fila { display: flex; align-items: center; gap: 12px; max-width: 980px; margin: 0 auto; padding: 6px 14px; }
+.mini-tocar { flex: none; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--crema); color: var(--noche); cursor: pointer; }
+.mini-tocar svg { width: 24px; height: 24px; fill: currentColor; }
+.mini-ir { flex: 1; min-width: 0; min-height: 48px; display: flex; flex-direction: column; justify-content: center; color: var(--crema); text-decoration: none; line-height: 1.25; }
+.mini-ir b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-ir span { color: var(--suave); font: 500 .85rem/1.2 'DM Mono', monospace; }
+@media (pointer: coarse), (max-width: 760px) { .con-menu #utilidades :is(#atajosV button, .enlace, summary) { min-height: 42px; } }

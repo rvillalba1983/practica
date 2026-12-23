@@ -675,7 +675,7 @@
     ['dragover', 'drop'].forEach(t => document.addEventListener(t, e => {
       if (!e.dataTransfer || ![...(e.dataTransfer.types || [])].includes('Files')) return;
       e.preventDefault();
-      if (t === 'drop') { const f = e.dataTransfer.files[0]; if (f) { M.ctx(); abrirArchivo(f); document.getElementById('h-reproductor').scrollIntoView({ behavior: 'smooth' }); } }
+      if (t === 'drop') { const f = e.dataTransfer.files[0]; if (f) { M.ctx(); abrirArchivo(f); M.abrirSeccion('reproductor'); } }
     }));
     // abrir con… (PWA instalada en el ordenador)
     if ('launchQueue' in window) window.launchQueue.setConsumer(async p => { if (p.files && p.files[0]) abrirArchivo(await p.files[0].getFile()); });
@@ -683,7 +683,7 @@
     // en Mis grabaciones): se abre también aquí, en el reproductor.
     if (window.Recibir) window.Recibir.alRecibir(r => {
       abrirArchivo(r.file);
-      const s = document.getElementById('h-reproductor'); if (s) s.scrollIntoView({ behavior: 'smooth' });
+      if (M.abrirSeccion) M.abrirSeccion('reproductor');
     });
 
     ui.tocar.addEventListener('click', P.alternar);
