@@ -8,12 +8,15 @@
  * acordes se escriben como se tocan, contando la cejilla, igual que los trastes. El círculo enseña los tonos de verdad.
  * Con metrónomo: suena un compás de entrada y el clic (a 4 kHz, por encima de lo que mira melodia.js, para que no estorbe
  * aunque lo coja el micro), y las notas se cuadran con cuadrar.js. cosa.compas = {tipo, bpm, uno, si}; sin él, ritmo libre.
+ * Si lo grabado es una guitarra con acordes (op.que === 'acordes'), aquí solo se graba o se elige: lo demás es de notas-acordes.js.
  */
 (function () {
   'use strict';
   const M = window.Musica, P = window.Practica, G = window.Grabacion;
   const tr = t => (window.I18N && t ? I18N.t(t) : t);
-  const MAX = 60;                 // segundos por tarareo
+  const deAcordes = () => op.que === 'acordes';
+  const maximo = () => (deAcordes() ? 300 : 60);      // segundos: una melodía o una guitarra con acordes
+  const conMetro = () => op.metro && !deAcordes();
   const PX = 84, IZQ = 30;       // píxeles por segundo y sitio para los nombres de las cuerdas
   const ALTO_VOZ = 170, CUERDA = 20, CAB = 46;
 
@@ -25,19 +28,24 @@
   let tab = null, oct = 0, son = null, buf = null;
   let elegida = -1, atras = [];   // nota elegida para corregir y pasos para deshacer
   let tonos = [], tono = null, acordes = [], elegido = -1, cambios = {};   // tono null: el más probable; cambios: acordes puestos a mano
-  const op = Object.assign({ zona: 'abajo', cejilla: 0, voz: 0.8, guitarra: 0.8, acordes: 0.5, estilo: 'sencillo', afin: '', metro: false, bpm: 90, tipo: '4/4' }, M.ajustes.get('notas', {}));
+  const op = Object.assign({ que: 'melodia', zona: 'abajo', cejilla: 0, voz: 0.8, guitarra: 0.8, acordes: 0.5, estilo: 'sencillo', afin: '', metro: false, bpm: 90, tipo: '4/4' }, M.ajustes.get('notas', {}));
   const guardarOp = () => M.ajustes.set('notas', op);
 
   function crear(cuerpo) {
     cuerpo.innerHTML = `
 <div class="notas">
-  <p class="nota">Una sola voz, sin música de fondo. Canta con ta, ta, ta, una sílaba por nota: así se separan mejor. También vale una guitarra tocada nota a nota.</p>
+  <div class="fila-botones" id="ntQue" role="group" aria-label="Qué quieres pasar">
+    <button type="button" class="boton" data-q="melodia">Una melodía</button>
+    <button type="button" class="boton" data-q="acordes">Guitarra con acordes</button>
+  </div>
+  <p class="nota" id="ntAyudaAcordes">Una guitarra sola, rasgueada o arpegiada, sin voz ni otros instrumentos. Salen los acordes y el momento en que entra cada uno. Hasta cinco minutos.</p>
+  <p class="nota" id="ntAyudaMel">Una sola voz, sin música de fondo. Canta con ta, ta, ta, una sílaba por nota: así se separan mejor. También vale una guitarra tocada nota a nota.</p>
   <div class="grabar-fila">
     <button type="button" class="boton-grabar" id="ntGrabar"><span class="punto" aria-hidden="true"></span><span id="ntGrabarTxt">Grabar tarareo</span></button>
     <span class="nt-crono" id="ntCrono" translate="no" hidden></span>
     <div class="nivel" id="ntNivel" aria-hidden="true" hidden><i></i></div>
   </div>
-  <div class="nt-metro">
+  <div class="nt-metro" id="ntMetroCaja">
     <label class="nt-si"><input type="checkbox" id="ntMetro"> <span>Con metrónomo, para que salga a compás</span></label>
     <div id="ntMetroOp" hidden>
       <div class="nt-ajustes">
@@ -53,6 +61,7 @@
   </div>
   <p class="carga" id="ntEstado" role="status" hidden></p>
   <p id="ntFallo" hidden><button type="button" class="boton" id="ntOirFallo">▶ <span>Oír lo grabado</span></button> <span class="nota" id="ntDb"></span></p>
+  <div id="ntResAcordes" hidden></div>
   <div id="ntResultado" hidden>
     <p class="titulo-cancion" id="ntNombre" dir="auto" translate="no"></p>
     <p class="nota" id="ntCuantas"></p>
@@ -112,7 +121,10 @@
   </div>
 </div>`;
     const $ = id => cuerpo.querySelector('#' + id);
-    ui = { grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), nivel: $('ntNivel'), fallo: $('ntFallo'), db: $('ntDb'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), editar: $('ntEditar'), elegida: $('ntElegida'), volAc: $('ntVolAc'), estilo: $('ntEstilo'), zonaAc: $('ntAcordes'), rueda: $('ntRueda'), ayudaAc: $('ntAyudaAc'), opciones: $('ntOpciones'), tonos: $('ntTonos'), quintas: $('ntQuintas'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis'), metro: $('ntMetro'), metroOp: $('ntMetroOp'), bpm: $('ntBpm'), tipo: $('ntTipo'), afin: $('ntAfin'), cuadrar: $('ntCuadrar'), cuadrarFila: $('ntCuadrarFila'), compas: $('ntCompas'), llevar: $('ntLlevar'), guardado: $('ntGuardado') };
+    ui = { que: $('ntQue'), ayudaAcordes: $('ntAyudaAcordes'), ayudaMel: $('ntAyudaMel'), metroCaja: $('ntMetroCaja'), grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), nivel: $('ntNivel'), fallo: $('ntFallo'), db: $('ntDb'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), editar: $('ntEditar'), elegida: $('ntElegida'), volAc: $('ntVolAc'), estilo: $('ntEstilo'), zonaAc: $('ntAcordes'), rueda: $('ntRueda'), ayudaAc: $('ntAyudaAc'), opciones: $('ntOpciones'), tonos: $('ntTonos'), quintas: $('ntQuintas'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis'), metro: $('ntMetro'), metroOp: $('ntMetroOp'), bpm: $('ntBpm'), tipo: $('ntTipo'), afin: $('ntAfin'), cuadrar: $('ntCuadrar'), cuadrarFila: $('ntCuadrarFila'), compas: $('ntCompas'), llevar: $('ntLlevar'), guardado: $('ntGuardado') };
+    P.acordes.crear($('ntResAcordes'), { sonido, estado, op, guardarOp, fallo });
+    ui.que.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b && !cap && !abriendo && b.dataset.q !== op.que) { ponQue(b.dataset.q); limpio(); } });
+    ponQue(op.que);
     ui.llevar.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b && cosa) LLEVAR[b.dataset.l](); });
     ui.cejilla.innerHTML = '<option value="0">' + tr('Sin cejilla') + '</option>' + [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" translate="no">${n}</option>`).join('');
     ui.afin.innerHTML = Tablatura.AFINACIONES.map(([id, n]) => `<option value="${id}"${/^(Drop|Open|DAD)/.test(n) ? ' translate="no"' : ''}>${n}</option>`).join('');
@@ -125,7 +137,7 @@
     ui.voz.value = op.voz; ui.guitarra.value = op.guitarra; ui.zona.value = op.zona; ui.cejilla.value = op.cejilla;
     ui.grabar.addEventListener('click', () => (cap ? parar() : grabar()));
     ui.mis.hidden = !G;
-    ui.mis.addEventListener('click', () => { M.ctx(); P.elegirDeMis((t, m) => abrir(t.pcm, t.sr, m.nombre, m.id, t.datos && t.datos.notas, t.datos && t.datos.compasNotas), tr('Elige un tarareo o una melodía de guitarra nota a nota.')); });
+    ui.mis.addEventListener('click', () => { M.ctx(); P.elegirDeMis((t, m) => deMis(t, m), tr(deAcordes() ? 'Elige una guitarra con acordes.' : 'Elige un tarareo o una melodía de guitarra nota a nota.')); });
     $('ntArchivo').addEventListener('change', async e => {
       const f = e.target.files[0]; e.target.value = '';
       if (!f) return;
@@ -172,6 +184,22 @@
     botonOir();
   }
 
+  // melodía o guitarra con acordes
+  function ponQue(q) {
+    op.que = q; guardarOp();
+    ui.que.querySelectorAll('[data-q]').forEach(b => { const si = b.dataset.q === q; b.classList.toggle('primario', si); b.setAttribute('aria-pressed', si); });
+    ui.ayudaMel.hidden = ui.metroCaja.hidden = deAcordes(); ui.ayudaAcordes.hidden = !deAcordes();
+    ui.grabarTxt.textContent = textoGrabar();
+  }
+  const textoGrabar = () => tr(deAcordes() ? 'Grabar guitarra' : 'Grabar tarareo');
+  function limpio() { trabajo++; callar(); P.acordes.cerrar(); cosa = null; ui.res.hidden = ui.fallo.hidden = true; estado(''); }
+  // si ya se corrigió como melodía o como acordes, se abre como estaba
+  function deMis(t, m) {
+    const d = t.datos || {};
+    if (d.acordes && !d.notas) ponQue('acordes'); else if (d.notas && !d.acordes) ponQue('melodia');
+    abrir(t.pcm, t.sr, m.nombre, m.id, deAcordes() ? d.acordes : d.notas, d.compasNotas);
+  }
+
   const estado = t => { ui.estado.textContent = t || ''; ui.estado.hidden = !t; };
   function botonOir() { ui.oir.textContent = son ? '⏹ ' + tr('Parar') : '▶ ' + tr('Oír todo junto'); }
 
@@ -179,21 +207,21 @@
   async function grabar() {
     if (abriendo) return;
     const ctx = M.ctx();
-    P.pausa(); callar();
+    P.pausa(); callar(); P.acordes.callar();
     abriendo = true;
-    try { cap = await G.grabar({ ctx, maxSeg: MAX + (op.metro ? Cuadrar.medidas(op).compas + 0.2 : 0), alLimite: () => { M.aviso(tr('Máximo un minuto por tarareo')); parar(); } }); }
+    try { cap = await G.grabar({ ctx, maxSeg: maximo() + (conMetro() ? Cuadrar.medidas(op).compas + 0.2 : 0), alLimite: () => { M.aviso(tr(deAcordes() ? 'Máximo cinco minutos por grabación' : 'Máximo un minuto por tarareo')); parar(); } }); }
     catch (e) { estado(tr((e && e.message) || String(e))); return; }
     finally { abriendo = false; }
     estado('');
     ui.grabar.classList.add('rojo'); ui.grabarTxt.textContent = tr('Parar');
     ui.crono.hidden = ui.nivel.hidden = false; ui.fallo.hidden = true;
     medir(cap.flujo);
-    metro = op.metro ? metronomo() : null;
+    metro = conMetro() ? metronomo() : null;
     const tic = () => {
       if (!cap) return;
       const falta = metro ? metro.uno - ctx.currentTime : 0;
       ui.crono.classList.toggle('entrada', falta > 0);
-      ui.crono.textContent = falta > 0 ? Math.min(metro.pulsos, metro.pulsos + 1 - Math.ceil(falta / metro.pulso)) + ' / ' + metro.pulsos : G.mmss(cap.segundos()) + ' / 1:00';
+      ui.crono.textContent = falta > 0 ? Math.min(metro.pulsos, metro.pulsos + 1 - Math.ceil(falta / metro.pulso)) + ' / ' + metro.pulsos : G.mmss(cap.segundos()) + ' / ' + G.mmss(maximo());
     };
     tic(); reloj = setInterval(tic, metro ? 60 : 250);
     M.despierto(true);
@@ -203,7 +231,7 @@
   function metronomo() {
     const ctx = M.ctx(), g = ctx.createGain(), c = { tipo: op.tipo, bpm: op.bpm }, m = Cuadrar.medidas(c), t0 = ctx.currentTime + 0.2;
     g.connect(M.salida);
-    for (let i = 0; i * m.pulso < MAX + m.compas; i++) {
+    for (let i = 0; i * m.pulso < maximo() + m.compas; i++) {
       const o = ctx.createOscillator(), e = ctx.createGain(), t = t0 + i * m.pulso, uno = i % m.pulsos === 0;
       o.frequency.value = uno ? 5200 : 4000;
       e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(uno ? 0.5 : 0.3, t + 0.002); e.gain.exponentialRampToValueAtTime(0.0005, t + 0.045);
@@ -230,7 +258,7 @@
   async function parar() {
     const c = cap; if (!c) return;
     cap = null; clearInterval(reloj);
-    ui.grabar.classList.remove('rojo'); ui.grabarTxt.textContent = tr('Grabar tarareo'); ui.crono.hidden = ui.nivel.hidden = true;
+    ui.grabar.classList.remove('rojo'); ui.grabarTxt.textContent = textoGrabar(); ui.crono.hidden = ui.nivel.hidden = true;
     M.despierto(false);
     const m = metro; metro = null; if (m) m.parar();
     const t = await c.parar();
@@ -242,8 +270,8 @@
       t.mic = t.mic.slice(quita);
       compas = { tipo: m.tipo, bpm: m.bpm, uno: uno - quita / t.sr, si: true };
     }
-    const nombre = tr('Tarareo') + ' ' + new Date().toLocaleString(window.I18N ? I18N.lang : 'es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const id = G.biblioteca.guardar({ nombre, pcm: t.mic, sr: t.sr, datos: compas ? { compasNotas: compas, bpm: compas.bpm } : null }).catch(e => { console.warn(e); M.aviso(tr('No queda sitio para guardar el tarareo en Mis grabaciones.')); return null; });
+    const nombre = tr(deAcordes() ? 'Guitarra' : 'Tarareo') + ' ' + new Date().toLocaleString(window.I18N ? I18N.lang : 'es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const id = G.biblioteca.guardar({ nombre, pcm: t.mic, sr: t.sr, datos: compas ? { compasNotas: compas, bpm: compas.bpm } : null }).catch(e => { console.warn(e); M.aviso(tr(deAcordes() ? 'No queda sitio para guardar la grabación en Mis grabaciones.' : 'No queda sitio para guardar el tarareo en Mis grabaciones.')); return null; });
     abrir(t.mic, t.sr, nombre, id, null, compas);
   }
 
@@ -252,8 +280,11 @@
   async function abrir(pcm, sr, nombre, id, hecho, compas) {
     const yo = ++trabajo;
     callar();
-    if (pcm.length > MAX * sr) { pcm = pcm.slice(0, MAX * sr); M.aviso(tr('Solo se usa el primer minuto')); }
+    const max = maximo() * sr;
+    if (pcm.length > max) { pcm = pcm.slice(0, max); M.aviso(tr(deAcordes() ? 'Solo se usan los cinco primeros minutos' : 'Solo se usa el primer minuto')); }
     ui.res.hidden = ui.fallo.hidden = true;
+    if (deAcordes()) { cosa = null; P.acordes.abrir({ pcm, sr, nombre, id }, hecho); return; }
+    P.acordes.cerrar();
     estado(tr('Buscando las notas…'));
     let r;
     if (hecho && hecho.notas && hecho.notas.length) r = Object.assign({}, hecho);
@@ -261,10 +292,7 @@
     catch (e) { console.error(e); if (yo === trabajo) estado(tr('No se han podido sacar las notas.')); return; }
     if (yo !== trabajo) return;
     if (!r.notas.length) {
-      const pico = picoDe(pcm);
-      estado(tr(pico < SORDO ? MUDO : 'No se oye ninguna nota clara. Prueba más cerca del micrófono y sin música de fondo.'));
-      fallida = { pcm, sr }; ui.fallo.hidden = false;
-      ui.db.textContent = tr('Volumen recogido') + ': ' + Math.round(20 * Math.log10(pico + 1e-5)) + ' dB';
+      fallo({ pcm, sr }, 'No se oye ninguna nota clara. Prueba más cerca del micrófono y sin música de fondo.');
       return;
     }
     const c = cosa = { notas: r.notas, desvio: r.desvio, linea: r.linea, paso: r.paso, inicio: r.inicio, seg: r.seg, pcm, sr, nombre, id: null, compas: compas ? Object.assign({}, compas, hecho && hecho.compas) : null }; buf = null;
@@ -283,6 +311,13 @@
     pintar();
   }
 
+  // no ha salido nada: se dice por qué y se deja oír lo que se grabó
+  function fallo(audio, texto) {
+    const pico = picoDe(audio.pcm);
+    estado(tr(pico < SORDO ? MUDO : texto));
+    fallida = audio; ui.fallo.hidden = false;
+    ui.db.textContent = tr('Volumen recogido') + ': ' + Math.round(20 * Math.log10(pico + 1e-5)) + ' dB';
+  }
   const picoDe = x => { let p = 0; for (let i = 0; i < x.length; i++) p = Math.max(p, Math.abs(x[i])); return p; };
   function sonido(pcm, sr) {      // para oírlo, subido de volumen
     const b = M.ctx().createBuffer(1, pcm.length, sr), d = b.getChannelData(0), p = picoDe(pcm), k = p ? Math.min(60, 0.7 / p) : 1;
@@ -574,7 +609,7 @@
     id: 'notas',
     titulo: 'Pasar a notas',
     icono: '<svg viewBox="0 0 24 24"><path d="M3 9h18M3 14h18M3 19h18" stroke-width="1.4"/><circle cx="8" cy="14" r="2.4" fill="currentColor" stroke="none"/><path d="M10.4 14V4l6 2" stroke-width="1.8"/><circle cx="17" cy="19" r="2.4" fill="currentColor" stroke="none"/></svg>',
-    resumen: 'Tararea una melodía y sale en notas, en tablatura de guitarra y con acordes que le van bien.',
+    resumen: 'Tararea una melodía y sale en notas, en tablatura de guitarra y con acordes que le van bien. O graba una guitarra y salen sus acordes.',
     crear
   });
 })();

@@ -10,7 +10,7 @@ Web: https://rvillalba1983.github.io/practica/
 
 Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-comun)
 (`/musica-comun/v1/base/` y `/musica-comun/v1/utilidades/`). Lo propio de Practica:
-`js/config.js` (window.MusicaApp), `js/reproductor.js`, `js/tempo.js`, `js/grabar.js`, `js/notas.js`, `css/estilo.css`,
+`js/config.js` (window.MusicaApp), `js/reproductor.js`, `js/tempo.js`, `js/grabar.js`, `js/notas.js`, `js/notas-acordes.js`, `css/estilo.css`,
 `img/` e `i18n/` (diccionarios: clave = texto en español).
 
 `js/lib/signalsmith-stretch.js` es [Signalsmith Stretch](https://signalsmith-audio.co.uk/code/stretch/)
