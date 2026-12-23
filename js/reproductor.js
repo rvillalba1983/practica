@@ -429,7 +429,15 @@
         const wav = M.aWav([t.pcm], t.sr);
         abrirArchivo(new File([wav], (m.nombre || tr('Grabación')).replace(/[\\/:*?"<>|]+/g, ' ') + '.wav', { type: 'audio/wav' }));
       });
-      li.appendChild(b); ul.appendChild(li);
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'borrar'; x.textContent = '×'; x.setAttribute('aria-label', tr('Borrar') + ': ' + m.nombre);
+      x.addEventListener('click', async () => {
+        if (!confirm(tr('¿Borrar esta toma?') + '\n' + m.nombre)) return;
+        try { await G.biblioteca.borrar(m.id); } catch (e) { console.warn(e); return; }
+        li.remove();
+        d.querySelector('.vacia').hidden = !!ul.children.length;
+      });
+      li.append(b, x); ul.appendChild(li);
     });
     document.body.appendChild(d);
     d.addEventListener('close', () => d.remove());
