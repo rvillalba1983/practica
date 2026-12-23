@@ -271,7 +271,7 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .nt-volumenes, .nt-ajustes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 14px; max-width: 560px; }
 .nt-volumenes label, .nt-ajustes label { display: grid; gap: 4px; font-weight: 600; }
 .nt-volumenes input { width: 100%; accent-color: var(--cinta); min-height: 32px; }
-.nt-ajustes select { width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel2); color: var(--crema); }
+.nt-ajustes select, .nt-ajustes input { width: 100%; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel2); color: var(--crema); }
 #ntResultado { margin-top: 18px; }
 @media (max-width: 480px) { .nt-ajustes { grid-template-columns: minmax(0, 1fr); } }
 #ntFallo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -299,3 +299,12 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .qt.cabe text { fill: var(--noche); }
 .qt.elegido path { stroke: var(--crema); stroke-width: 4; }
 .qt:focus-visible path { stroke: var(--vu); stroke-width: 4; }
+
+/* Pasar a notas: metrónomo, compás y afinación (23-dic) */
+.nt-metro { margin: 12px 0; }
+.nt-si { display: flex; align-items: center; gap: 4px 10px; min-height: 44px; cursor: pointer; }
+.nt-si[hidden] { display: none; }
+.nt-si input { width: 22px; height: 22px; flex: none; accent-color: var(--ambar); }
+.nt-si small { white-space: nowrap; color: var(--suave); }
+.nt-crono.entrada { color: var(--ambar); font-weight: 700; }
+.nt-barra { stroke: var(--suave); stroke-width: 1.5; opacity: .55; fill: none; }

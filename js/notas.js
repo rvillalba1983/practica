@@ -6,6 +6,8 @@
  * a la voz (desvio), porque casi nadie tararea justo en el La 440. Con cejilla la tablatura cambia pero suena igual.
  * Las notas se corrigen a mano (con deshacer). Los tonos y los acordes son de armonizar.js, sobre las notas corregidas; los
  * acordes se escriben como se tocan, contando la cejilla, igual que los trastes. El círculo enseña los tonos de verdad.
+ * Con metrónomo: suena un compás de entrada y el clic (a 4 kHz, por encima de lo que mira melodia.js, para que no estorbe
+ * aunque lo coja el micro), y las notas se cuadran con cuadrar.js. cosa.compas = {tipo, bpm, uno, si}; sin él, ritmo libre.
  */
 (function () {
   'use strict';
@@ -23,7 +25,7 @@
   let tab = null, oct = 0, son = null, buf = null;
   let elegida = -1, atras = [];   // nota elegida para corregir y pasos para deshacer
   let tonos = [], tono = null, acordes = [], elegido = -1, cambios = {};   // tono null: el más probable; cambios: acordes puestos a mano
-  const op = Object.assign({ zona: 'abajo', cejilla: 0, voz: 0.8, guitarra: 0.8, acordes: 0.5, estilo: 'sencillo' }, M.ajustes.get('notas', {}));
+  const op = Object.assign({ zona: 'abajo', cejilla: 0, voz: 0.8, guitarra: 0.8, acordes: 0.5, estilo: 'sencillo', afin: '', metro: false, bpm: 90, tipo: '4/4' }, M.ajustes.get('notas', {}));
   const guardarOp = () => M.ajustes.set('notas', op);
 
   function crear(cuerpo) {
@@ -34,6 +36,16 @@
     <button type="button" class="boton-grabar" id="ntGrabar"><span class="punto" aria-hidden="true"></span><span id="ntGrabarTxt">Grabar tarareo</span></button>
     <span class="nt-crono" id="ntCrono" translate="no" hidden></span>
     <div class="nivel" id="ntNivel" aria-hidden="true" hidden><i></i></div>
+  </div>
+  <div class="nt-metro">
+    <label class="nt-si"><input type="checkbox" id="ntMetro"> <span>Con metrónomo, para que salga a compás</span></label>
+    <div id="ntMetroOp" hidden>
+      <div class="nt-ajustes">
+        <label><span>Pulsos por minuto</span><input type="number" id="ntBpm" min="40" max="200" step="1" inputmode="numeric"></label>
+        <label><span>Compás</span><select id="ntTipo" translate="no"><option>2/4</option><option>3/4</option><option>4/4</option><option>6/8</option></select></label>
+      </div>
+      <p class="nota">Primero suena un compás de entrada y luego cantas tú. Mejor con auriculares.</p>
+    </div>
   </div>
   <div class="fila-botones">
     <button type="button" class="boton" id="ntMis"><span aria-hidden="true">🎧</span> <span>Abrir de Mis grabaciones</span></button>
@@ -65,7 +77,9 @@
       <label><span>Guitarra</span><input type="range" id="ntGuitarra" min="0" max="1" step="0.05"></label>
       <label><span>Acordes</span><input type="range" id="ntVolAc" min="0" max="1" step="0.05"></label>
     </div>
+    <label class="nt-si" id="ntCuadrarFila" hidden><input type="checkbox" id="ntCuadrar"> <span>Cuadrar a compás</span> <small id="ntCompas" translate="no"></small></label>
     <div class="nt-ajustes">
+      <label><span>Afinación</span><select id="ntAfin"></select></label>
       <label><span>Dónde tocarla</span><select id="ntZona"><option value="abajo">Primeros trastes</option><option value="medio">Mitad del mástil</option><option value="pocas">En pocas cuerdas</option></select></label>
       <label><span>Cejilla</span><select id="ntCejilla"></select></label>
     </div>
@@ -98,13 +112,20 @@
   </div>
 </div>`;
     const $ = id => cuerpo.querySelector('#' + id);
-    ui = { grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), nivel: $('ntNivel'), fallo: $('ntFallo'), db: $('ntDb'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), editar: $('ntEditar'), elegida: $('ntElegida'), volAc: $('ntVolAc'), estilo: $('ntEstilo'), zonaAc: $('ntAcordes'), rueda: $('ntRueda'), ayudaAc: $('ntAyudaAc'), opciones: $('ntOpciones'), tonos: $('ntTonos'), quintas: $('ntQuintas'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis'), llevar: $('ntLlevar'), guardado: $('ntGuardado') };
+    ui = { grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), nivel: $('ntNivel'), fallo: $('ntFallo'), db: $('ntDb'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), editar: $('ntEditar'), elegida: $('ntElegida'), volAc: $('ntVolAc'), estilo: $('ntEstilo'), zonaAc: $('ntAcordes'), rueda: $('ntRueda'), ayudaAc: $('ntAyudaAc'), opciones: $('ntOpciones'), tonos: $('ntTonos'), quintas: $('ntQuintas'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis'), metro: $('ntMetro'), metroOp: $('ntMetroOp'), bpm: $('ntBpm'), tipo: $('ntTipo'), afin: $('ntAfin'), cuadrar: $('ntCuadrar'), cuadrarFila: $('ntCuadrarFila'), compas: $('ntCompas'), llevar: $('ntLlevar'), guardado: $('ntGuardado') };
     ui.llevar.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b && cosa) LLEVAR[b.dataset.l](); });
     ui.cejilla.innerHTML = '<option value="0">' + tr('Sin cejilla') + '</option>' + [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" translate="no">${n}</option>`).join('');
+    ui.afin.innerHTML = Tablatura.AFINACIONES.map(([id, n]) => `<option value="${id}"${/^(Drop|Open|DAD)/.test(n) ? ' translate="no"' : ''}>${n}</option>`).join('');
+    ui.afin.value = op.afin; ui.metro.checked = op.metro; ui.metroOp.hidden = !op.metro; ui.bpm.value = op.bpm; ui.tipo.value = op.tipo;
+    ui.metro.addEventListener('change', () => { op.metro = ui.metro.checked; ui.metroOp.hidden = !op.metro; guardarOp(); });
+    ui.bpm.addEventListener('change', () => { op.bpm = Math.max(40, Math.min(200, Math.round(+ui.bpm.value) || 90)); ui.bpm.value = op.bpm; guardarOp(); });
+    ui.tipo.addEventListener('change', () => { op.tipo = ui.tipo.value; guardarOp(); });
+    ui.afin.addEventListener('change', () => { op.afin = ui.afin.value; guardarOp(); callar(); pintar(); apuntar(); });
+    ui.cuadrar.addEventListener('change', () => cuadrar(ui.cuadrar.checked));
     ui.voz.value = op.voz; ui.guitarra.value = op.guitarra; ui.zona.value = op.zona; ui.cejilla.value = op.cejilla;
     ui.grabar.addEventListener('click', () => (cap ? parar() : grabar()));
     ui.mis.hidden = !G;
-    ui.mis.addEventListener('click', () => { M.ctx(); P.elegirDeMis((t, m) => abrir(t.pcm, t.sr, m.nombre, m.id, t.datos && t.datos.notas), tr('Elige un tarareo o una melodía de guitarra nota a nota.')); });
+    ui.mis.addEventListener('click', () => { M.ctx(); P.elegirDeMis((t, m) => abrir(t.pcm, t.sr, m.nombre, m.id, t.datos && t.datos.notas, t.datos && t.datos.compasNotas), tr('Elige un tarareo o una melodía de guitarra nota a nota.')); });
     $('ntArchivo').addEventListener('change', async e => {
       const f = e.target.files[0]; e.target.value = '';
       if (!f) return;
@@ -160,16 +181,35 @@
     const ctx = M.ctx();
     P.pausa(); callar();
     abriendo = true;
-    try { cap = await G.grabar({ ctx, maxSeg: MAX, alLimite: () => { M.aviso(tr('Máximo un minuto por tarareo')); parar(); } }); }
+    try { cap = await G.grabar({ ctx, maxSeg: MAX + (op.metro ? Cuadrar.medidas(op).compas + 0.2 : 0), alLimite: () => { M.aviso(tr('Máximo un minuto por tarareo')); parar(); } }); }
     catch (e) { estado(tr((e && e.message) || String(e))); return; }
     finally { abriendo = false; }
     estado('');
     ui.grabar.classList.add('rojo'); ui.grabarTxt.textContent = tr('Parar');
     ui.crono.hidden = ui.nivel.hidden = false; ui.fallo.hidden = true;
     medir(cap.flujo);
-    const tic = () => { if (cap) ui.crono.textContent = G.mmss(cap.segundos()) + ' / 1:00'; };
-    tic(); reloj = setInterval(tic, 250);
+    metro = op.metro ? metronomo() : null;
+    const tic = () => {
+      if (!cap) return;
+      const falta = metro ? metro.uno - ctx.currentTime : 0;
+      ui.crono.classList.toggle('entrada', falta > 0);
+      ui.crono.textContent = falta > 0 ? Math.min(metro.pulsos, metro.pulsos + 1 - Math.ceil(falta / metro.pulso)) + ' / ' + metro.pulsos : G.mmss(cap.segundos()) + ' / 1:00';
+    };
+    tic(); reloj = setInterval(tic, metro ? 60 : 250);
     M.despierto(true);
+  }
+  // clics hasta el final del minuto, ya apuntados: no dependen de que la página vaya fina
+  let metro = null;
+  function metronomo() {
+    const ctx = M.ctx(), g = ctx.createGain(), c = { tipo: op.tipo, bpm: op.bpm }, m = Cuadrar.medidas(c), t0 = ctx.currentTime + 0.2;
+    g.connect(M.salida);
+    for (let i = 0; i * m.pulso < MAX + m.compas; i++) {
+      const o = ctx.createOscillator(), e = ctx.createGain(), t = t0 + i * m.pulso, uno = i % m.pulsos === 0;
+      o.frequency.value = uno ? 5200 : 4000;
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(uno ? 0.5 : 0.3, t + 0.002); e.gain.exponentialRampToValueAtTime(0.0005, t + 0.045);
+      o.connect(e); e.connect(g); o.start(t); o.stop(t + 0.05);
+    }
+    return Object.assign(c, m, { uno: t0 + m.compas, parar() { g.disconnect(); } });
   }
   // barra con lo que oye el micro; si en 3 s no llega nada, se dice sin esperar al final
   function medir(flujo) {
@@ -192,16 +232,24 @@
     cap = null; clearInterval(reloj);
     ui.grabar.classList.remove('rojo'); ui.grabarTxt.textContent = tr('Grabar tarareo'); ui.crono.hidden = ui.nivel.hidden = true;
     M.despierto(false);
+    const m = metro; metro = null; if (m) m.parar();
     const t = await c.parar();
     if (t.mic.length < 0.5 * t.sr) { estado(tr('La grabación es demasiado corta.')); return; }
+    let compas = null;
+    if (m) {      // fuera el compás de entrada, menos un pulso por si la melodía empieza antes del uno
+      const uno = m.uno - t.inicio + (t.latencia || 0), quita = Math.max(0, Math.round((uno - m.pulso * 1.2) * t.sr));
+      if (t.mic.length - quita < 0.5 * t.sr) { estado(tr('La grabación es demasiado corta.')); return; }
+      t.mic = t.mic.slice(quita);
+      compas = { tipo: m.tipo, bpm: m.bpm, uno: uno - quita / t.sr, si: true };
+    }
     const nombre = tr('Tarareo') + ' ' + new Date().toLocaleString(window.I18N ? I18N.lang : 'es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const id = G.biblioteca.guardar({ nombre, pcm: t.mic, sr: t.sr }).catch(e => { console.warn(e); M.aviso(tr('No queda sitio para guardar el tarareo en Mis grabaciones.')); return null; });
-    abrir(t.mic, t.sr, nombre, id);
+    const id = G.biblioteca.guardar({ nombre, pcm: t.mic, sr: t.sr, datos: compas ? { compasNotas: compas, bpm: compas.bpm } : null }).catch(e => { console.warn(e); M.aviso(tr('No queda sitio para guardar el tarareo en Mis grabaciones.')); return null; });
+    abrir(t.mic, t.sr, nombre, id, null, compas);
   }
 
   // ---------- analizar ----------
-  // id: el de Mis grabaciones (o la promesa de tenerlo); hecho: lo que se apuntó con ella la última vez
-  async function abrir(pcm, sr, nombre, id, hecho) {
+  // id: el de Mis grabaciones (o la promesa de tenerlo); hecho: lo que se apuntó con ella la última vez; compas: el del metrónomo
+  async function abrir(pcm, sr, nombre, id, hecho, compas) {
     const yo = ++trabajo;
     callar();
     if (pcm.length > MAX * sr) { pcm = pcm.slice(0, MAX * sr); M.aviso(tr('Solo se usa el primer minuto')); }
@@ -219,12 +267,13 @@
       ui.db.textContent = tr('Volumen recogido') + ': ' + Math.round(20 * Math.log10(pico + 1e-5)) + ' dB';
       return;
     }
-    const c = cosa = { notas: r.notas, desvio: r.desvio, linea: r.linea, paso: r.paso, inicio: r.inicio, seg: r.seg, pcm, sr, nombre, id: null }; buf = null;
+    const c = cosa = { notas: r.notas, desvio: r.desvio, linea: r.linea, paso: r.paso, inicio: r.inicio, seg: r.seg, pcm, sr, nombre, id: null, compas: compas ? Object.assign({}, compas, hecho && hecho.compas) : null }; buf = null;
     elegida = elegido = -1; atras = []; tono = null; cambios = {};
+    if (c.compas && !hecho) { c.compas.uno += Cuadrar.fase(c.notas, c.compas); if (c.compas.si) c.notas = Cuadrar.notas(c.notas, c.compas); }
     if (hecho && r.tono !== undefined) {
       c.tocada = true;
       tono = r.tono; cambios = r.cambios || {};
-      op.zona = ui.zona.value = r.zona; op.cejilla = r.cejilla; ui.cejilla.value = r.cejilla; op.estilo = r.estilo;
+      op.zona = ui.zona.value = r.zona; op.cejilla = r.cejilla; ui.cejilla.value = r.cejilla; op.estilo = r.estilo; op.afin = ui.afin.value = r.afin || '';
     }
     Promise.resolve(id).then(x => { c.id = x || null; if (c === cosa) { if (c.tocada) apuntar(); pintarGuardado(); } });
     estado('');
@@ -267,7 +316,7 @@
       N[elegida].m = m;
     } else if (que === 'parte') {
       if (n.d < 0.12) return;
-      N.splice(elegida, 1, { t: n.t, d: n.d / 2 - 0.02, m: n.m }, { t: n.t + n.d / 2, d: n.d / 2, m: n.m });
+      N.splice(elegida, 1, { t: n.t, d: n.d / 2 - (n.r ? 0 : 0.02), m: n.m }, { t: n.t + n.d / 2, d: n.d / 2, m: n.m });
     } else if (que === 'une') {
       if (!sig) return;
       N.splice(elegida, 2, { t: n.t, d: sig.t + sig.d - n.t, m: n.d >= sig.d ? n.m : sig.m });
@@ -281,6 +330,13 @@
     elegida = Math.min(elegida, N.length - 1);
     pintar(); apuntar();
     if (que !== 'borra') notaSola(elegida);
+  }
+  function cuadrar(si) {
+    const c = cosa; if (!c || !c.compas) return;
+    callar(); atras = [];                                  // deshacer no mezcla lo cuadrado con lo libre
+    c.compas.si = si; cambios = {}; elegido = -1;
+    c.notas = si ? Cuadrar.notas(c.notas, c.compas) : c.notas.map(n => (n.r ? { t: n.r[0], d: n.r[1], m: n.m } : n));
+    pintar(); apuntar();
   }
   function marcar(mover) {
     const n = cosa.notas[elegida];
@@ -298,9 +354,12 @@
   const nombreAc = a => Posturas.nombre(a.pc - op.cejilla, a.q);     // como se toca, con la cejilla puesta
   const elTono = () => tonos.find(t => tono && t.pc === tono.pc && t.menor === tono.menor) || tonos[0];
   const nombreTono = (pc, menor) => Posturas.nombre(pc, menor ? 'm' : '');
+  const enCompas = () => (cosa.compas && cosa.compas.si ? Object.assign({ uno: cosa.compas.uno }, Cuadrar.medidas(cosa.compas)) : null);
+  const cuerdas = () => Tablatura.afinacion(op.afin), aire = () => cuerdas().slice().reverse();
+  const postura = a => Posturas.de(a.pc - op.cejilla, a.q, aire());
   function armonizar() {
     tonos = Armonizar.tonos(cosa.notas);
-    acordes = op.estilo === 'no' ? [] : Armonizar.acordes(cosa.notas, elTono(), op.estilo).map(a => Object.assign(a, cambios[op.estilo + clave(a)]));
+    acordes = op.estilo === 'no' ? [] : Armonizar.acordes(cosa.notas, elTono(), op.estilo, enCompas()).map(a => Object.assign(a, cambios[op.estilo + clave(a)]));
     if (elegido >= acordes.length) elegido = -1;
   }
   function pintarArmonia() {
@@ -308,7 +367,7 @@
     ui.estilo.querySelectorAll('[data-a]').forEach(b => { const si = b.dataset.a === op.estilo; b.classList.toggle('primario', si); b.setAttribute('aria-pressed', si); });
     ui.zonaAc.hidden = !acordes.length;
     ui.ayudaAc.textContent = tr('Toca un acorde para oírlo o cambiarlo por otro.') + (op.cejilla ? ' ' + tr('Los acordes están escritos como se tocan con la cejilla puesta.') : '');
-    ui.rueda.innerHTML = acordes.map((a, i) => `<li><button type="button" data-ac="${i}" class="nt-ac${i === elegido ? ' elegida' : ''}" aria-pressed="${i === elegido}"><b>${nombreAc(a)}</b>${Posturas.dibujo(Posturas.de(a.pc - op.cejilla, a.q))}</button></li>`).join('');
+    ui.rueda.innerHTML = acordes.map((a, i) => `<li><button type="button" data-ac="${i}" class="nt-ac${i === elegido ? ' elegida' : ''}" aria-pressed="${i === elegido}"><b>${nombreAc(a)}</b>${Posturas.dibujo(postura(a))}</button></li>`).join('');
     const a = acordes[elegido];
     ui.opciones.hidden = !a;
     if (a) ui.opciones.innerHTML = Armonizar.opciones(t).map(b => `<button type="button" class="boton${b.pc === a.pc && b.q === a.q ? ' primario' : ''}" data-pc="${b.pc}" data-q="${b.q}" translate="no">${nombreAc(b)}</button>`).join('');
@@ -325,7 +384,7 @@
     sonarAcorde(acordes[i]);
   }
   function rasguear(a, o) {
-    Posturas.midis(Posturas.de(a.pc - op.cejilla, a.q), op.cejilla).forEach((m, i) => Nylon.pulsar(m + cosa.desvio, { t: o.t + i * 0.022, vol: o.vol, dur: o.dur, destino: o.destino }));
+    Posturas.midis(postura(a), op.cejilla, aire()).forEach((m, i) => Nylon.pulsar(m + cosa.desvio, { t: o.t + i * 0.022, vol: o.vol, dur: o.dur, destino: o.destino }));
   }
   async function sonarAcorde(a) {
     if (!a) return;
@@ -339,7 +398,7 @@
   function pintar() {
     if (!cosa) return;
     armonizar();
-    const ms = cosa.notas.map(n => n.m), o = { cejilla: op.cejilla, zona: op.zona };
+    const ms = cosa.notas.map(n => n.m), o = { cejilla: op.cejilla, zona: op.zona, afinacion: cuerdas() }, barra = enCompas();
     const cabe = Tablatura.octava(ms, o);
     oct = cabe || 0;
     tab = cabe == null ? null : Tablatura.digitar(ms.map(m => m + 12 * oct), o);
@@ -356,6 +415,9 @@
     cosa.t0 = t0;
     let s = `<svg width="${Math.ceil(ancho)}" height="${alto}" viewBox="0 0 ${Math.ceil(ancho)} ${alto}" translate="no" aria-hidden="true">`;
     for (let c = 0; c < 6; c++) s += `<path class="nt-cuerda" d="M${IZQ} ${yT + c * CUERDA}H${ancho}"/>`;
+    ui.cuadrarFila.hidden = !cosa.compas;
+    if (cosa.compas) { ui.cuadrar.checked = cosa.compas.si; ui.compas.textContent = cosa.compas.tipo + ' · ' + cosa.compas.bpm; }
+    if (barra) for (let t = barra.uno + Math.ceil((t0 - barra.uno) / barra.compas) * barra.compas; X(t) < ancho; t += barra.compas) s += `<path class="nt-barra" d="M${(X(t) - 5).toFixed(1)} 0V${ALTO_VOZ}M${(X(t) - 5).toFixed(1)} ${yT}v${CUERDA * 5}"/>`;
     cosa.notas.forEach((n, i) => {
       const x = X(n.t), w = Math.max(8, n.d * PX - 2), p = tab && tab[i];
       s += `<g class="nt-nota" data-i="${i}"><rect class="nt-toque" x="${x - 4}" y="0" width="${Math.max(24, w + 6)}" height="${ALTO_VOZ}"/><rect class="nt-toque" x="${x - 4}" y="${yT - 14}" width="${Math.max(24, w + 6)}" height="${alto - yT + 14}"/>`
@@ -375,7 +437,7 @@
     }
     s += `<path class="nt-voz" d="${d}"/>`;
     s += `<g class="nt-nombres"><rect class="nt-hueco" x="0" y="${yT - 12}" width="${IZQ - 4}" height="${alto}"/>`;
-    Tablatura.GUITARRA.forEach((a, c) => { s += `<text x="2" y="${yT + c * CUERDA + 5}">${M.notas.clase(a % 12)}</text>`; });
+    cuerdas().forEach((a, c) => { s += `<text x="2" y="${yT + c * CUERDA + 5}">${M.notas.clase(a % 12)}</text>`; });
     s += `</g><path class="nt-cabeza" d="M0 0V${alto}" hidden/></svg>`;
     ui.caja.innerHTML = s;
     ui.caja.setAttribute('aria-label', tr('Notas y tablatura') + ': ' + cosa.notas.map(n => M.notas.clase(n.m % 12)).join(' '));
@@ -397,7 +459,7 @@
   function guardarNotas(c) {
     clearTimeout(espera);
     return G.biblioteca.anotar(c.id, { notas: { v: 1, notas: c.notas, desvio: c.desvio, linea: c.linea.map(x => Math.round(x * 100) / 100), paso: c.paso, inicio: c.inicio, seg: c.seg,
-      tono, cambios, zona: op.zona, cejilla: op.cejilla, estilo: op.estilo } }).catch(e => { console.warn(e); M.aviso(tr('No se han podido guardar los cambios.')); });
+      tono, cambios, zona: op.zona, cejilla: op.cejilla, estilo: op.estilo, afin: op.afin, compas: c.compas } }).catch(e => { console.warn(e); M.aviso(tr('No se han podido guardar los cambios.')); });
   }
   function pintarGuardado() {
     const si = !!cosa.id;
@@ -407,12 +469,13 @@
   }
   const archivo = () => cosa.nombre.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'notas';
   // nombre(a): cómo se escribe cada acorde (con la cejilla puesta, o el de verdad)
-  const escrita = (ancho, nombre) => Tablatura.texto(cosa.notas, tab, { ancho, acordes: acordes.map(a => ({ t: a.t, nombre: nombre(a) })) });
-  const conTitulo = () => cosa.nombre + (op.cejilla ? '\n' + tr('Cejilla') + ': ' + op.cejilla : '') + '\n\n' + escrita(60, nombreAc) + '\n';
+  const escrita = (ancho, nombre) => Tablatura.texto(cosa.notas, tab, { ancho, compas: enCompas(), nombres: Tablatura.letras(cuerdas()), acordes: acordes.map(a => ({ t: a.t, nombre: nombre(a) })) });
+  const nombreAfin = () => tr(Tablatura.AFINACIONES.find(a => a[0] === op.afin)[1]);
+  const conTitulo = () => cosa.nombre + (enCompas() ? '\n' + cosa.compas.tipo + ' · ' + cosa.compas.bpm + ' BPM' : '') + (op.afin ? '\n' + tr('Afinación') + ': ' + nombreAfin() : '') + (op.cejilla ? '\n' + tr('Cejilla') + ': ' + op.cejilla : '') + '\n\n' + escrita(60, nombreAc) + '\n';
   const LLEVAR = {
     async guardar() {
       const c = cosa;
-      try { c.id = await G.biblioteca.guardar({ nombre: c.nombre, pcm: c.pcm, sr: c.sr }); } catch (e) { console.warn(e); M.aviso(tr('No queda sitio para guardar el tarareo en Mis grabaciones.')); return; }
+      try { c.id = await G.biblioteca.guardar({ nombre: c.nombre, pcm: c.pcm, sr: c.sr, datos: c.compas ? { compasNotas: c.compas, bpm: c.compas.bpm } : null }); } catch (e) { console.warn(e); M.aviso(tr('No queda sitio para guardar el tarareo en Mis grabaciones.')); return; }
       if (c !== cosa) return;
       if (G.biblioteca.anotar) await guardarNotas(c);
       if (c === cosa) pintarGuardado();
@@ -422,18 +485,19 @@
     },
     texto() { G.compartir(new Blob([conTitulo()], { type: 'text/plain' }), archivo() + '.txt'); },
     midi() {
-      const t0 = cosa.notas[0].t, fin = cosa.notas[cosa.notas.length - 1];
+      // a compás: la primera barra del MIDI es la de verdad
+      const k = enCompas(), uno = cosa.notas[0].t, t0 = k ? k.uno + Math.floor((uno - k.uno) / k.compas + 1e-6) * k.compas : uno, fin = cosa.notas[cosa.notas.length - 1];
       const pistas = [{ nombre: tr('Melodía'), programa: 24, notas: cosa.notas.map(n => ({ t: n.t - t0, d: n.d, m: n.m + 12 * oct })) }];
       if (acordes.length) pistas.push({ nombre: tr('Acordes'), programa: 24, notas: acordes.flatMap((a, i) => {
         const hasta = acordes[i + 1] ? acordes[i + 1].t : fin.t + fin.d;
-        return Posturas.midis(Posturas.de(a.pc - op.cejilla, a.q), op.cejilla).map(m => ({ t: Math.max(0, a.t - t0), d: Math.max(0.1, hasta - a.t), m, v: 60 }));
+        return Posturas.midis(postura(a), op.cejilla, aire()).map(m => ({ t: Math.max(0, a.t - t0), d: Math.max(0.1, hasta - a.t), m, v: 60 }));
       }) });
-      M.descargar(MidiArchivo.crear({ nombre: cosa.nombre, pistas }), archivo() + '.mid');
+      M.descargar(MidiArchivo.crear({ nombre: cosa.nombre, pistas, bpm: k ? cosa.compas.bpm * (k.partes === 6 ? 1.5 : 1) : 0, compas: k ? cosa.compas.tipo.split('/').map(Number) : null }), archivo() + '.mid');
     },
     // una canción nueva de Directo; si se vuelve a enviar la misma grabación, se pone al día
     async directo() {
       const c = cosa, t = elTono(), fin = c.notas[c.notas.length - 1];
-      const cancion = { id: 'notas-' + (c.id || Date.now().toString(36)), titulo: c.nombre, tonica: t.pc, menor: t.menor, capo: op.cejilla, formas: !!op.cejilla,
+      const cancion = { id: 'notas-' + (c.id || Date.now().toString(36)), titulo: c.nombre, tonica: t.pc, menor: t.menor, capo: op.cejilla, formas: !!op.cejilla, afinacion: op.afin, ...(enCompas() ? { bpm: c.compas.bpm, compas: c.compas.tipo } : {}),
         duracion: Math.max(1, Math.round(fin.t + fin.d - c.notas[0].t)), cifrado: escrita(32, a => Posturas.nombre(a.pc, a.q)), creada: Date.now(), cambiada: Date.now() };
       Enlaces.abrir('directo', {}, 'd=' + await Enlaces.empaquetar({ app: 'directo', version: 1, canciones: [cancion] }));
     },
@@ -442,7 +506,7 @@
       if (c.tocada && !confirm(tr('Se pierde lo que has corregido. ¿Volver a detectar las notas?'))) return;
       clearTimeout(espera);
       if (c.id && G.biblioteca.anotar) G.biblioteca.anotar(c.id, { notas: null }).catch(() => {});
-      abrir(c.pcm, c.sr, c.nombre, c.id);
+      abrir(c.pcm, c.sr, c.nombre, c.id, null, c.compas && Object.assign({}, c.compas, { si: true }));
     }
   };
 
