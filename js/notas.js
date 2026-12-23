@@ -4,6 +4,8 @@
  * El análisis es de melodia.js y el recorrido por el mástil de tablatura.js (comunes). Aquí: grabar o elegir el audio, dibujar
  * la voz, las notas y la tablatura en la misma línea de tiempo, y oír la voz y la guitarra a la vez. La guitarra se afina
  * a la voz (desvio), porque casi nadie tararea justo en el La 440. Con cejilla la tablatura cambia pero suena igual.
+ * Las notas se corrigen a mano (con deshacer). Los tonos y los acordes son de armonizar.js, sobre las notas corregidas; los
+ * acordes se escriben como se tocan, contando la cejilla, igual que los trastes. El círculo enseña los tonos de verdad.
  */
 (function () {
   'use strict';
@@ -11,7 +13,7 @@
   const tr = t => (window.I18N && t ? I18N.t(t) : t);
   const MAX = 60;                 // segundos por tarareo
   const PX = 84, IZQ = 30;       // píxeles por segundo y sitio para los nombres de las cuerdas
-  const ALTO_VOZ = 170, CUERDA = 20, CAB = 26;
+  const ALTO_VOZ = 170, CUERDA = 20, CAB = 46;
 
   const SORDO = 0.0015;            // pico por debajo del cual el micro no está recogiendo nada
   const MUDO = 'El micrófono casi no recoge sonido. Mira que no esté tapado y que no haya otra app usándolo, y quita los auriculares Bluetooth.';
@@ -19,7 +21,9 @@
   let ui = {}, cap = null, abriendo = false, reloj = 0, trabajo = 0;
   let cosa = null;                // {pcm, sr, nombre, notas, desvio, linea, paso, inicio, seg}
   let tab = null, oct = 0, son = null, buf = null;
-  const op = Object.assign({ zona: 'abajo', cejilla: 0, voz: 0.8, guitarra: 0.8 }, M.ajustes.get('notas', {}));
+  let elegida = -1, atras = [];   // nota elegida para corregir y pasos para deshacer
+  let tonos = [], tono = null, acordes = [], elegido = -1, cambios = {};   // tono null: el más probable; cambios: acordes puestos a mano
+  const op = Object.assign({ zona: 'abajo', cejilla: 0, voz: 0.8, guitarra: 0.8, acordes: 0.5, estilo: 'sencillo' }, M.ajustes.get('notas', {}));
   const guardarOp = () => M.ajustes.set('notas', op);
 
   function crear(cuerpo) {
@@ -41,23 +45,50 @@
     <p class="titulo-cancion" id="ntNombre" dir="auto" translate="no"></p>
     <p class="nota" id="ntCuantas"></p>
     <div class="nt-caja" id="ntCaja" tabindex="0" role="group" aria-label="Notas y tablatura"></div>
-    <p class="nota">Arriba, tu voz y las notas. Abajo, la tablatura: cada número es un traste. Toca una nota para oírla.</p>
+    <p class="nota">Arriba, tu voz y las notas. Abajo, los acordes y la tablatura: cada número es un traste. Toca una nota para oírla.</p>
+    <div class="nt-editar" id="ntEditar" role="group" aria-label="Corregir la nota">
+      <p class="nota" id="ntElegida" role="status"></p>
+      <div class="fila-botones">
+        <button type="button" class="boton" data-e="sube">↑ <span>Subir</span></button>
+        <button type="button" class="boton" data-e="baja">↓ <span>Bajar</span></button>
+        <button type="button" class="boton" data-e="parte">✂ <span>Partir en dos</span></button>
+        <button type="button" class="boton" data-e="une">⊔ <span>Unir con la siguiente</span></button>
+        <button type="button" class="boton" data-e="borra">✕ <span>Borrar nota</span></button>
+        <button type="button" class="boton" data-e="deshace">↶ <span>Deshacer</span></button>
+      </div>
+    </div>
     <div class="grabar-fila">
       <button type="button" class="boton primario grande" id="ntOir"></button>
     </div>
     <div class="nt-volumenes">
       <label><span>Tu voz</span><input type="range" id="ntVoz" min="0" max="1" step="0.05"></label>
       <label><span>Guitarra</span><input type="range" id="ntGuitarra" min="0" max="1" step="0.05"></label>
+      <label><span>Acordes</span><input type="range" id="ntVolAc" min="0" max="1" step="0.05"></label>
     </div>
     <div class="nt-ajustes">
       <label><span>Dónde tocarla</span><select id="ntZona"><option value="abajo">Primeros trastes</option><option value="medio">Mitad del mástil</option><option value="pocas">En pocas cuerdas</option></select></label>
       <label><span>Cejilla</span><select id="ntCejilla"></select></label>
     </div>
     <p class="nota" id="ntOctava" hidden></p>
+    <h3 class="sub">Acordes para tu melodía</h3>
+    <div class="fila-botones" id="ntEstilo" role="group" aria-label="Acordes para tu melodía">
+      <button type="button" class="boton" data-a="sencillo">Propuesta sencilla</button>
+      <button type="button" class="boton" data-a="color">Propuesta con más color</button>
+      <button type="button" class="boton" data-a="no">Sin acordes</button>
+    </div>
+    <div id="ntAcordes">
+      <ol class="nt-rueda" id="ntRueda" translate="no"></ol>
+      <p class="nota" id="ntAyudaAc"></p>
+      <div class="fila-botones" id="ntOpciones" hidden></div>
+    </div>
+    <h3 class="sub">Tonos en los que encaja</h3>
+    <p class="nota" id="ntTonos"></p>
+    <div class="nt-quintas" id="ntQuintas"></div>
+    <p class="nota">Iluminados, los tonos del círculo de quintas que tienen todas las notas de tu melodía. Toca otro para sacar los acordes en ese tono.</p>
   </div>
 </div>`;
     const $ = id => cuerpo.querySelector('#' + id);
-    ui = { grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), nivel: $('ntNivel'), fallo: $('ntFallo'), db: $('ntDb'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis') };
+    ui = { grabar: $('ntGrabar'), grabarTxt: $('ntGrabarTxt'), crono: $('ntCrono'), nivel: $('ntNivel'), fallo: $('ntFallo'), db: $('ntDb'), estado: $('ntEstado'), res: $('ntResultado'), nombre: $('ntNombre'), cuantas: $('ntCuantas'), caja: $('ntCaja'), oir: $('ntOir'), editar: $('ntEditar'), elegida: $('ntElegida'), volAc: $('ntVolAc'), estilo: $('ntEstilo'), zonaAc: $('ntAcordes'), rueda: $('ntRueda'), ayudaAc: $('ntAyudaAc'), opciones: $('ntOpciones'), tonos: $('ntTonos'), quintas: $('ntQuintas'), voz: $('ntVoz'), guitarra: $('ntGuitarra'), zona: $('ntZona'), cejilla: $('ntCejilla'), octava: $('ntOctava'), mis: $('ntMis') };
     ui.cejilla.innerHTML = '<option value="0">' + tr('Sin cejilla') + '</option>' + [1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" translate="no">${n}</option>`).join('');
     ui.voz.value = op.voz; ui.guitarra.value = op.guitarra; ui.zona.value = op.zona; ui.cejilla.value = op.cejilla;
     ui.grabar.addEventListener('click', () => (cap ? parar() : grabar()));
@@ -80,7 +111,29 @@
     ui.guitarra.addEventListener('input', () => { op.guitarra = +ui.guitarra.value; guardarOp(); if (son) son.gg.gain.setTargetAtTime(op.guitarra, M.ctx().currentTime, 0.03); });
     ui.zona.addEventListener('change', () => { op.zona = ui.zona.value; guardarOp(); pintar(); });
     ui.cejilla.addEventListener('change', () => { op.cejilla = +ui.cejilla.value; guardarOp(); callar(); pintar(); });
-    ui.caja.addEventListener('click', e => { const g = e.target.closest('[data-i]'); if (g) notaSola(+g.dataset.i); });
+    ui.volAc.value = op.acordes;
+    ui.volAc.addEventListener('input', () => { op.acordes = +ui.volAc.value; guardarOp(); if (son) son.ga.gain.setTargetAtTime(op.acordes, M.ctx().currentTime, 0.03); });
+    ui.caja.addEventListener('click', e => {
+      const a = e.target.closest('[data-ac]'), g = e.target.closest('[data-i]');
+      if (a) elegirAcorde(+a.dataset.ac); else if (g) { elegida = +g.dataset.i; marcar(); notaSola(elegida); }
+    });
+    ui.caja.addEventListener('keydown', e => {
+      const n = cosa ? cosa.notas.length : 0, k = { ArrowUp: 'sube', ArrowDown: 'baja', Delete: 'borra', Backspace: 'borra' }[e.key];
+      if (!n) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { elegida = Math.max(0, Math.min(n - 1, elegida + (e.key === 'ArrowRight' ? 1 : -1))); marcar(true); notaSola(elegida); }
+      else if ((e.ctrlKey || e.metaKey) && e.key === 'z') editar('deshace');
+      else if (k && elegida >= 0) editar(k); else return;
+      e.preventDefault();
+    });
+    ui.editar.addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) editar(b.dataset.e); });
+    ui.estilo.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; op.estilo = b.dataset.a; guardarOp(); callar(); elegido = -1; pintar(); });
+    ui.rueda.addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (b) elegirAcorde(+b.dataset.ac); });
+    ui.opciones.addEventListener('click', e => {
+      const b = e.target.closest('[data-pc]'), a = acordes[elegido]; if (!b || !a) return;
+      callar();
+      cambios[op.estilo + clave(a)] = { pc: +b.dataset.pc, q: b.dataset.q };
+      pintar(); sonarAcorde(acordes[elegido]);
+    });
     M.on('sonando', si => { if (si) callar(); });
     M.on('notacion', pintar);
     addEventListener('pagehide', callar);
@@ -88,7 +141,7 @@
   }
 
   const estado = t => { ui.estado.textContent = t || ''; ui.estado.hidden = !t; };
-  function botonOir() { ui.oir.textContent = son ? '⏹ ' + tr('Parar') : '▶ ' + tr('Oír voz y guitarra'); }
+  function botonOir() { ui.oir.textContent = son ? '⏹ ' + tr('Parar') : '▶ ' + tr('Oír todo junto'); }
 
   // ---------- grabar ----------
   async function grabar() {
@@ -154,6 +207,7 @@
       return;
     }
     cosa = Object.assign(r, { pcm, sr, nombre }); buf = null;
+    elegida = elegido = -1; atras = []; tono = null; cambios = {};
     estado('');
     ui.res.hidden = false;
     ui.nombre.textContent = nombre;
@@ -178,9 +232,94 @@
     s.onended = () => { if (srcFallo === s) srcFallo = null; };
   }
 
+  // ---------- corregir ----------
+  function editar(que) {
+    if (!cosa) return;
+    const L = cosa.notas, n = L[elegida];
+    if (que === 'deshace') {
+      if (!atras.length) return;
+      const a = atras.pop(); callar(); cosa.notas = a.notas; elegida = a.elegida; pintar(); return;
+    }
+    if (!n) return;
+    const sig = L[elegida + 1], N = L.map(x => Object.assign({}, x));
+    if (que === 'sube' || que === 'baja') {
+      const m = n.m + (que === 'sube' ? 1 : -1);
+      if (m < 28 || m > 96) return;
+      N[elegida].m = m;
+    } else if (que === 'parte') {
+      if (n.d < 0.12) return;
+      N.splice(elegida, 1, { t: n.t, d: n.d / 2 - 0.02, m: n.m }, { t: n.t + n.d / 2, d: n.d / 2, m: n.m });
+    } else if (que === 'une') {
+      if (!sig) return;
+      N.splice(elegida, 2, { t: n.t, d: sig.t + sig.d - n.t, m: n.d >= sig.d ? n.m : sig.m });
+    } else if (que === 'borra') {
+      if (L.length < 2) return;
+      N.splice(elegida, 1);
+    }
+    callar();
+    atras.push({ notas: L, elegida }); if (atras.length > 50) atras.shift();
+    cosa.notas = N;
+    elegida = Math.min(elegida, N.length - 1);
+    pintar();
+    if (que !== 'borra') notaSola(elegida);
+  }
+  function marcar(mover) {
+    const n = cosa.notas[elegida];
+    ui.caja.querySelectorAll('.nt-nota').forEach((g, i) => g.classList.toggle('elegida', i === elegida));
+    ui.elegida.textContent = n ? tr('Nota elegida') + ': ' + M.notas.clase(n.m % 12) : tr('Toca una nota para corregirla.');
+    ui.editar.querySelectorAll('[data-e]').forEach(b => {
+      const q = b.dataset.e;
+      b.disabled = q === 'deshace' ? !atras.length : !n || (q === 'une' && !cosa.notas[elegida + 1]) || (q === 'parte' && n.d < 0.12) || (q === 'borra' && cosa.notas.length < 2);
+    });
+    if (mover && n) ui.caja.scrollLeft = IZQ + (n.t - cosa.t0) * PX - ui.caja.clientWidth * 0.4;
+  }
+
+  // ---------- acordes y tonos ----------
+  const clave = a => '@' + a.t.toFixed(3);
+  const nombreAc = a => Posturas.nombre(a.pc - op.cejilla, a.q);     // como se toca, con la cejilla puesta
+  const elTono = () => tonos.find(t => tono && t.pc === tono.pc && t.menor === tono.menor) || tonos[0];
+  const nombreTono = (pc, menor) => Posturas.nombre(pc, menor ? 'm' : '');
+  function armonizar() {
+    tonos = Armonizar.tonos(cosa.notas);
+    acordes = op.estilo === 'no' ? [] : Armonizar.acordes(cosa.notas, elTono(), op.estilo).map(a => Object.assign(a, cambios[op.estilo + clave(a)]));
+    if (elegido >= acordes.length) elegido = -1;
+  }
+  function pintarArmonia() {
+    const t = elTono(), caben = tonos.filter(x => x.cabe);
+    ui.estilo.querySelectorAll('[data-a]').forEach(b => { const si = b.dataset.a === op.estilo; b.classList.toggle('primario', si); b.setAttribute('aria-pressed', si); });
+    ui.zonaAc.hidden = !acordes.length;
+    ui.ayudaAc.textContent = tr('Toca un acorde para oírlo o cambiarlo por otro.') + (op.cejilla ? ' ' + tr('Los acordes están escritos como se tocan con la cejilla puesta.') : '');
+    ui.rueda.innerHTML = acordes.map((a, i) => `<li><button type="button" data-ac="${i}" class="nt-ac${i === elegido ? ' elegida' : ''}" aria-pressed="${i === elegido}"><b>${nombreAc(a)}</b>${Posturas.dibujo(Posturas.de(a.pc - op.cejilla, a.q))}</button></li>`).join('');
+    const a = acordes[elegido];
+    ui.opciones.hidden = !a;
+    if (a) ui.opciones.innerHTML = Armonizar.opciones(t).map(b => `<button type="button" class="boton${b.pc === a.pc && b.q === a.q ? ' primario' : ''}" data-pc="${b.pc}" data-q="${b.q}" translate="no">${nombreAc(b)}</button>`).join('');
+    ui.tonos.innerHTML = (caben.length ? tr('Encaja en') + ': <b translate="no">' + caben.map(x => nombreTono(x.pc, x.menor)).join(' · ') + '</b>'
+      : tr('Ningún tono tiene todas las notas: puede haber alguna mal detectada.')) + '<br>' + tr('Acordes sacados en') + ': <b translate="no">' + nombreTono(t.pc, t.menor) + '</b>';
+    Quintas.pintar(ui.quintas, {
+      etiqueta: tr('Círculo de quintas'), nombre: nombreTono,
+      clase: (pc, menor) => (tonos.find(x => x.pc === pc && x.menor === menor).cabe ? 'cabe ' : '') + (t.pc === pc && t.menor === menor ? 'elegido' : ''),
+      alPulsar: (pc, menor) => { tono = { pc, menor }; cambios = {}; elegido = -1; callar(); pintar(); sonarAcorde({ pc, q: menor ? 'm' : '' }); }
+    });
+  }
+  function elegirAcorde(i) {
+    elegido = i; pintar();
+    sonarAcorde(acordes[i]);
+  }
+  function rasguear(a, o) {
+    Posturas.midis(Posturas.de(a.pc - op.cejilla, a.q), op.cejilla).forEach((m, i) => Nylon.pulsar(m + cosa.desvio, { t: o.t + i * 0.022, vol: o.vol, dur: o.dur, destino: o.destino }));
+  }
+  async function sonarAcorde(a) {
+    if (!a) return;
+    const ctx = M.ctx();
+    if (son) callar();
+    await Nylon.cargar().catch(() => {});
+    rasguear(a, { t: ctx.currentTime + 0.02, vol: 0.32, dur: 2 });
+  }
+
   // ---------- dibujar ----------
   function pintar() {
     if (!cosa) return;
+    armonizar();
     const ms = cosa.notas.map(n => n.m), o = { cejilla: op.cejilla, zona: op.zona };
     const cabe = Tablatura.octava(ms, o);
     oct = cabe || 0;
@@ -200,10 +339,14 @@
     for (let c = 0; c < 6; c++) s += `<path class="nt-cuerda" d="M${IZQ} ${yT + c * CUERDA}H${ancho}"/>`;
     cosa.notas.forEach((n, i) => {
       const x = X(n.t), w = Math.max(8, n.d * PX - 2), p = tab && tab[i];
-      s += `<g class="nt-nota" data-i="${i}"><rect class="nt-toque" x="${x - 4}" y="0" width="${Math.max(24, w + 6)}" height="${alto}"/>`
+      s += `<g class="nt-nota" data-i="${i}"><rect class="nt-toque" x="${x - 4}" y="0" width="${Math.max(24, w + 6)}" height="${ALTO_VOZ}"/><rect class="nt-toque" x="${x - 4}" y="${yT - 14}" width="${Math.max(24, w + 6)}" height="${alto - yT + 14}"/>`
         + `<rect class="nt-bloque" x="${x}" y="${Y(n.m) - grueso / 2}" width="${w}" height="${grueso}" rx="4"/>`
         + `<text class="nt-letra" x="${x}" y="${Y(n.m) + grueso / 2 + 14}">${M.notas.clase(n.m % 12)}</text>`
         + (p ? `<rect class="nt-hueco" x="${x - 1}" y="${yT + p.c * CUERDA - 9}" width="${p.f > 9 ? 21 : 12}" height="18"/><text class="nt-traste" x="${x}" y="${yT + p.c * CUERDA + 6}">${p.f}</text>` : '') + '</g>';
+    });
+    acordes.forEach((a, i) => {
+      const x = X(a.t), w = nombreAc(a).length * 10 + 12;
+      s += `<g class="nt-acorde${i === elegido ? ' elegida' : ''}" data-ac="${i}"><rect x="${x - 4}" y="${ALTO_VOZ + 2}" width="${w}" height="26" rx="7"/><text x="${x + 2}" y="${ALTO_VOZ + 20}">${nombreAc(a)}</text></g>`;
     });
     let d = '', sigue = false;
     for (let i = 0; i < cosa.linea.length; i += 3) {
@@ -212,7 +355,7 @@
       d += (sigue ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(m - cosa.desvio).toFixed(1); sigue = true;
     }
     s += `<path class="nt-voz" d="${d}"/>`;
-    s += `<g class="nt-nombres"><rect class="nt-hueco" x="0" y="${ALTO_VOZ + 8}" width="${IZQ - 4}" height="${alto}"/>`;
+    s += `<g class="nt-nombres"><rect class="nt-hueco" x="0" y="${yT - 12}" width="${IZQ - 4}" height="${alto}"/>`;
     Tablatura.GUITARRA.forEach((a, c) => { s += `<text x="2" y="${yT + c * CUERDA + 5}">${M.notas.clase(a % 12)}</text>`; });
     s += `</g><path class="nt-cabeza" d="M0 0V${alto}" hidden/></svg>`;
     ui.caja.innerHTML = s;
@@ -220,6 +363,7 @@
     ui.nombres = ui.caja.querySelector('.nt-nombres'); ui.cabeza = ui.caja.querySelector('.nt-cabeza');
     ui.caja.onscroll = () => ui.nombres.setAttribute('transform', 'translate(' + ui.caja.scrollLeft + ' 0)');
     ui.caja.onscroll();
+    marcar(); pintarArmonia();
   }
 
   // ---------- oír ----------
@@ -238,13 +382,19 @@
     await Nylon.cargar().catch(() => {});
     if (yo !== pidiendo || c !== cosa || son || cap) return;
     buf = buf || sonido(c.pcm, c.sr);
-    const gv = ctx.createGain(), gg = ctx.createGain(), src = ctx.createBufferSource();
-    gv.gain.value = op.voz; gg.gain.value = op.guitarra;
-    gv.connect(M.salida); gg.connect(M.salida);
+    const gv = ctx.createGain(), gg = ctx.createGain(), ga = ctx.createGain(), src = ctx.createBufferSource();
+    gv.gain.value = op.voz; gg.gain.value = op.guitarra; ga.gain.value = op.acordes;
+    gv.connect(M.salida); gg.connect(M.salida); ga.connect(M.salida);
     const t = ctx.currentTime + 0.12, fin = c.notas[c.notas.length - 1];
     src.buffer = buf; src.connect(gv); src.start(t, c.t0);
     c.notas.forEach(n => Nylon.pulsar(altura(n), { t: t + n.t - c.t0, dur: Math.max(0.4, n.d + 0.35), vol: 0.7, destino: gg }));
-    son = { gv, gg, src, t, dura: fin.t + fin.d + 0.5 - c.t0 };
+    // cada acorde al entrar, y otra vez con una nota si dura mucho
+    acordes.forEach((a, i) => {
+      const hasta = acordes[i + 1] ? acordes[i + 1].t : fin.t + fin.d + 0.4, golpes = [a.t];
+      c.notas.forEach(n => { if (n.t < hasta - 0.4 && n.t - golpes[golpes.length - 1] > 1.6) golpes.push(n.t); });
+      golpes.forEach((g, j) => rasguear(a, { t: t + g - c.t0, vol: j ? 0.22 : 0.32, dur: Math.min(3.2, (golpes[j + 1] || hasta) - g + 0.3), destino: ga }));
+    });
+    son = { gv, gg, ga, src, t, dura: fin.t + fin.d + 0.5 - c.t0 };
     botonOir();
     ui.cabeza.removeAttribute('hidden');
     M.despierto(true);
@@ -267,8 +417,8 @@
     pidiendo++;
     if (!son) return;
     const s = son, ctx = M.ctx(); son = null;
-    [s.gv, s.gg].forEach(g => { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, 0.02); });
-    setTimeout(() => { try { s.src.stop(); } catch (e) {} s.gv.disconnect(); s.gg.disconnect(); }, 150);
+    [s.gv, s.gg, s.ga].forEach(g => { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, 0.02); });
+    setTimeout(() => { try { s.src.stop(); } catch (e) {} s.gv.disconnect(); s.gg.disconnect(); s.ga.disconnect(); }, 150);
     ui.caja.querySelectorAll('.ahora').forEach(g => g.classList.remove('ahora'));
     if (ui.cabeza) ui.cabeza.setAttribute('hidden', '');
     M.despierto(false);
@@ -280,7 +430,7 @@
     id: 'notas',
     titulo: 'Pasar a notas',
     icono: '<svg viewBox="0 0 24 24"><path d="M3 9h18M3 14h18M3 19h18" stroke-width="1.4"/><circle cx="8" cy="14" r="2.4" fill="currentColor" stroke="none"/><path d="M10.4 14V4l6 2" stroke-width="1.8"/><circle cx="17" cy="19" r="2.4" fill="currentColor" stroke="none"/></svg>',
-    resumen: 'Tararea una melodía y sale en notas y en tablatura de guitarra.',
+    resumen: 'Tararea una melodía y sale en notas, en tablatura de guitarra y con acordes que le van bien.',
     crear
   });
 })();
