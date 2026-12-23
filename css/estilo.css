@@ -321,3 +321,11 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .mini-ir b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-ir span { color: var(--suave); font: 500 .85rem/1.2 'DM Mono', monospace; }
 @media (pointer: coarse), (max-width: 760px) { .con-menu #utilidades :is(#atajosV button, .enlace, summary) { min-height: 42px; } }
+
+/* Pasar a notas: acordes de una guitarra */
+.nt-tiempo { position: relative; list-style: none; margin: 12px 0 0; padding: 8px; max-height: 330px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; background: #10141A; border: 1px solid var(--borde); border-radius: 12px; }
+.nt-tiempo button { width: 100%; min-height: 52px; display: grid; place-content: center; justify-items: center; padding: 4px 2px; border-radius: 10px; border: 1px solid var(--borde); background: var(--panel2); color: var(--crema); }
+.nt-tiempo small { font: 500 .75rem 'DM Mono', monospace; color: var(--suave); }
+.nt-tiempo .elegida { border-color: var(--ambar); box-shadow: 0 0 0 1px var(--ambar); }
+.nt-tiempo .ahora { background: var(--vu); color: var(--noche); }
+.nt-tiempo .ahora small { color: var(--noche); }
