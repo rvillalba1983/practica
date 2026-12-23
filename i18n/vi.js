@@ -202,5 +202,19 @@ I18N.add({
 "Acordes sacados en": "Chords worked out in",
 "Ningún tono tiene todas las notas: puede haber alguna mal detectada.": "No key contains all the notes: one of them may have been detected wrongly.",
 "Círculo de quintas": "Circle of fifths",
-"Iluminados, los tonos del círculo de quintas que tienen todas las notas de tu melodía. Toca otro para sacar los acordes en ese tono.": "Lit up: the keys on the circle of fifths that contain every note of your melody. Tap another one to work out the chords in that key."
+"Iluminados, los tonos del círculo de quintas que tienen todas las notas de tu melodía. Toca otro para sacar los acordes en ese tono.": "Lit up: the keys on the circle of fifths that contain every note of your melody. Tap another one to work out the chords in that key.",
+"Guardar y llevar": "Save and take it with you",
+"Guardar en Mis grabaciones": "Save to My recordings",
+"Enviar a Directo": "Send to Directo",
+"Copiar la tablatura": "Copy the tab",
+"Tablatura en texto": "Tab as text",
+"Archivo MIDI": "MIDI file",
+"Volver a detectar las notas": "Detect the notes again",
+"No se han podido guardar los cambios.": "The changes couldn't be saved.",
+"Lo que corrijas se guarda solo con la grabación, en Mis grabaciones.": "Your corrections are saved automatically with the recording, in My recordings.",
+"Este audio no está en Mis grabaciones: si lo guardas, también se guarda lo que corrijas.": "This audio isn't in My recordings: if you save it, your corrections are saved too.",
+"Tablatura copiada": "Tab copied",
+"No se pudo copiar": "Couldn't copy",
+"Melodía": "Melody",
+"Se pierde lo que has corregido. ¿Volver a detectar las notas?": "Your corrections will be lost. Detect the notes again?"
 });
