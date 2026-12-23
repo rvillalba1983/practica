@@ -275,3 +275,27 @@ summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 #ntResultado { margin-top: 18px; }
 @media (max-width: 480px) { .nt-ajustes { grid-template-columns: minmax(0, 1fr); } }
 #ntFallo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+
+/* Pasar a notas: corregir, acordes y círculo de quintas (23-dic) */
+.nt-volumenes { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.nt-nota.elegida .nt-bloque { fill: var(--crema); opacity: 1; }
+.nt-nota.elegida .nt-letra { fill: var(--crema); font-weight: 700; }
+.nt-acorde { cursor: pointer; }
+.nt-acorde rect { fill: var(--panel2); stroke: var(--borde); }
+.nt-caja .nt-acorde text { font: 700 15px 'Instrument Sans', sans-serif; fill: var(--vu); }
+.nt-acorde.elegida rect { stroke: var(--ambar); }
+.nt-editar .fila-botones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.nt-editar .boton { padding: 8px 10px; }
+.nt-rueda { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-ac { display: grid; justify-items: center; gap: 2px; min-width: 82px; padding: 8px 4px 2px; border-radius: 12px; border: 1px solid var(--borde); background: var(--panel2); color: var(--crema); }
+.nt-ac.elegida { border-color: var(--ambar); box-shadow: 0 0 0 1px var(--ambar); }
+.nt-quintas { max-width: 340px; margin: 10px auto; direction: ltr; }
+.nt-quintas svg { display: block; width: 100%; height: auto; }
+.qt { cursor: pointer; outline: none; }
+.qt path { fill: var(--panel2); stroke: var(--panel); stroke-width: 2; }
+.qt text { font: 600 15px 'Instrument Sans', sans-serif; fill: var(--suave); pointer-events: none; }
+.qt.menor text { font-size: 13px; }
+.qt.cabe path { fill: var(--ambar); }
+.qt.cabe text { fill: var(--noche); }
+.qt.elegido path { stroke: var(--crema); stroke-width: 4; }
+.qt:focus-visible path { stroke: var(--vu); stroke-width: 4; }
