@@ -216,5 +216,13 @@ I18N.add({
 "Tablatura copiada": "Tab copied",
 "No se pudo copiar": "Couldn't copy",
 "Melodía": "Melody",
-"Se pierde lo que has corregido. ¿Volver a detectar las notas?": "Your corrections will be lost. Detect the notes again?"
+"Se pierde lo que has corregido. ¿Volver a detectar las notas?": "Your corrections will be lost. Detect the notes again?",
+"Con metrónomo, para que salga a compás": "With metronome, so it comes out in time",
+"Pulsos por minuto": "Beats per minute",
+"Compás": "Time signature",
+"Primero suena un compás de entrada y luego cantas tú. Mejor con auriculares.": "You hear one bar of count-in, then you sing. Best with headphones.",
+"Cuadrar a compás": "Snap to the beat",
+"Afinación": "Tuning",
+"Normal": "Standard",
+"Un tono abajo": "Whole step down"
 });
