@@ -13,6 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 - El interruptor «Pitido para cuadrar» está a la vista, junto a «Oírme mientras grabo».
 
 ### Añadido
+- Una herramienta por pantalla, con menú fijo abajo en el móvil y cabecera pequeña. La canción sigue sonando al cambiar y queda a mano en una tira con tocar / parar (`js/mini.js`).
 - «Pasar a notas»: metrónomo opcional al grabar (la melodía sale cuadrada a compás, con barras, y se puede volver al ritmo libre) y ocho afinaciones de guitarra.
 - «Pasar a notas»: lo corregido se guarda solo con la grabación, la tablatura se copia o se guarda como texto y como MIDI, y se envía a Directo como canción nueva.
 - «Pasar a notas»: las notas se corrigen a mano (subir, bajar, partir, unir, borrar y deshacer), salen dos propuestas de acordes que se oyen con la melodía y se pueden cambiar, y el círculo de quintas enseña en qué tonos encaja. De momento solo en español e inglés.
