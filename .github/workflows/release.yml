@@ -10,7 +10,7 @@ jobs:
   borrador:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Comprobar CHANGELOG
         run: grep -q "## \[${{ inputs.version }}\]" CHANGELOG.md || { echo "Falta la entrada [${{ inputs.version }}] en CHANGELOG.md"; exit 1; }
       - name: Auditoría (sin CRÍTICOS)
