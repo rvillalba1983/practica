@@ -22,7 +22,7 @@ jobs:
         with: {path: ., format: spdx-json, output-file: sbom.spdx.json, upload-artifact: false}
       - name: Notas desde el CHANGELOG
         run: awk -v v="## [${{ inputs.version }}]" 'index($0,v)==1{p=1;next} /^## \[/{p=0} p' CHANGELOG.md > notas.md
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ inputs.version }}
           name: v${{ inputs.version }}
